@@ -15,6 +15,7 @@ import {
   type EvidenceFrames,
 } from '@/lib/mediacrater/evidenceFrames';
 import type { Violation } from '@/lib/mediacrater/scoreCalculator';
+import { useI18n } from '@/lib/i18n/use-i18n';
 
 export function ViolationFrames({
   violation,
@@ -25,6 +26,7 @@ export function ViolationFrames({
 }) {
   const [open, setOpen] = useState(false);
   const [index, setIndex] = useState(0);
+  const { t } = useI18n();
 
   const shots = evidence
     ? evidenceTimestamps(violation).filter((ts) => evidence[ts])
@@ -52,12 +54,12 @@ export function ViolationFrames({
                 setIndex(shotIndex);
                 setOpen(true);
               }}
-              aria-label={`Enlarge video frame at ${ts}`}
+              aria-label={t('frames.enlarge', { time: ts })}
               className="block cursor-zoom-in rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               <img
                 src={frameData[ts]}
-                alt={`Video frame at ${ts}`}
+                alt={t('frames.alt', { time: ts })}
                 className="h-24 w-auto rounded-md border border-border object-cover"
               />
             </button>
@@ -86,18 +88,18 @@ export function ViolationFrames({
         >
           <DialogHeader className="pr-8">
             <DialogTitle className="text-base">
-              Frame at {activeTimestamp}
+              {t('frames.title', { time: activeTimestamp })}
             </DialogTitle>
             <DialogDescription>
-              {activeIndex + 1} of {total}
-              {total > 1 ? '. Use the left and right arrow keys to switch frames.' : ''}
+              {t('frames.position', { index: activeIndex + 1, total })}
+              {total > 1 ? t('frames.arrowsHint') : ''}
             </DialogDescription>
           </DialogHeader>
 
           <div className="relative flex items-center justify-center">
             <img
               src={frameData[activeTimestamp]}
-              alt={`Video frame at ${activeTimestamp}`}
+              alt={t('frames.alt', { time: activeTimestamp })}
               className="max-h-[70vh] w-auto max-w-full rounded-md object-contain"
             />
 
@@ -106,7 +108,7 @@ export function ViolationFrames({
                 <button
                   type="button"
                   onClick={() => step(-1)}
-                  aria-label="Previous frame"
+                  aria-label={t('frames.previous')}
                   className="absolute left-2 top-1/2 -translate-y-1/2 rounded-full bg-background/80 p-2 shadow hover:bg-background focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 >
                   <ChevronLeft className="size-5" />
@@ -114,7 +116,7 @@ export function ViolationFrames({
                 <button
                   type="button"
                   onClick={() => step(1)}
-                  aria-label="Next frame"
+                  aria-label={t('frames.next')}
                   className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-background/80 p-2 shadow hover:bg-background focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 >
                   <ChevronRight className="size-5" />

@@ -16,6 +16,8 @@
 //     tutorial" popup and the interactive tour).
 //   - data-tour="scan-box" marks the scan block for the tour. It changes
 //     nothing visually.
+//
+// CHANGES (language): text comes from lib/i18n (EN / FR / ES).
 
 'use client';
 
@@ -71,6 +73,8 @@ import {
   shouldAutoOpenOnboarding,
 } from '@/lib/onboarding/useOnboardingRow';
 
+import { useI18n } from '@/lib/i18n/use-i18n';
+
 interface UserProfile
   extends WorkspaceProfile {
   id: string;
@@ -86,14 +90,21 @@ interface UserProfile
 }
 
 
+function LoadingText() {
+  const { t } = useI18n();
+  return (
+    <p className="text-muted-foreground text-sm">
+      {t('common.loading')}
+    </p>
+  );
+}
+
 export default function DashboardPage() {
   return (
     <Suspense
       fallback={
         <AppShell userEmail={null}>
-          <p className="text-muted-foreground text-sm">
-            Loading...
-          </p>
+          <LoadingText />
         </AppShell>
       }
     >
@@ -108,6 +119,8 @@ function DashboardContent() {
 
   const searchParams =
     useSearchParams();
+
+  const { t } = useI18n();
 
   const getSigninRedirectUrl = () => {
     const scanUrl =
@@ -353,7 +366,7 @@ function DashboardContent() {
         userEmail={null}
       >
         <p className="text-muted-foreground text-sm">
-          Loading your dashboard...
+          {t('dashboard.loading')}
         </p>
       </AppShell>
     );
@@ -382,18 +395,18 @@ function DashboardContent() {
         <div className="mb-6 flex items-center justify-between gap-4 px-4 py-3 rounded-lg border border-green-200 dark:border-green-800 bg-green-50 dark:bg-green-900/20">
           <p className="text-sm text-green-800 dark:text-green-400">
             <span className="font-semibold">
-              You're all set!
+              {t('dashboard.allSet')}
             </span>
 
             {profile?.plan &&
             profile.plan !==
               'free'
-              ? ` You're now on the ${profile.plan
-                  .charAt(0)
-                  .toUpperCase()}${profile.plan.slice(
-                  1
-                )} plan.`
-              : ' Your plan has been updated.'}
+              ? t('dashboard.nowOnPlan', {
+                  plan: `${profile.plan
+                    .charAt(0)
+                    .toUpperCase()}${profile.plan.slice(1)}`,
+                })
+              : t('dashboard.planUpdated')}
           </p>
 
           <button
@@ -403,7 +416,7 @@ function DashboardContent() {
               )
             }
             className="text-green-800 dark:text-green-400 hover:opacity-70 text-sm"
-            aria-label="Dismiss"
+            aria-label={t('common.dismiss')}
           >
             ✕
           </button>
@@ -412,12 +425,11 @@ function DashboardContent() {
 
       <div className="mb-8">
         <h1 className="text-2xl font-bold">
-          Dashboard
+          {t('dashboard.title')}
         </h1>
 
         <p className="text-muted-foreground text-sm mt-1">
-          Logged in as{' '}
-          {user?.email}
+          {t('dashboard.loggedInAs', { email: user?.email ?? '' })}
         </p>
       </div>
 
@@ -426,7 +438,7 @@ function DashboardContent() {
         data-tour="scan-box"
       >
         <h2 className="text-lg font-bold mb-4">
-          Run Ad Compliance Scan
+          {t('dashboard.runScan')}
         </h2>
 
         <ScanWorkspace
@@ -466,14 +478,14 @@ function DashboardContent() {
         <div className="bg-card border border-border rounded-xl p-6 flex items-center justify-between gap-4">
           <div>
             <p className="font-semibold text-sm">
-              Scan History
+              {t('dashboard.historyTitle')}
             </p>
 
             <p className="text-xs text-muted-foreground mt-0.5">
               {profile
                 ?.scan_history
-                ? 'Every scan you run is saved automatically.'
-                : 'Available on paid plans. Automatically saves every scan you run.'}
+                ? t('dashboard.historySaved')
+                : t('dashboard.historyPaid')}
             </p>
           </div>
 
@@ -483,8 +495,8 @@ function DashboardContent() {
           >
             {profile
               ?.scan_history
-              ? 'View History'
-              : 'Learn more'}
+              ? t('dashboard.viewHistory')
+              : t('dashboard.learnMore')}
           </Link>
         </div>
       )}

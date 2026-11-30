@@ -27,6 +27,11 @@
 //   - the "Recommended" badge goes on the plan the person was recommended in
 //     onboarding, when there is one. Everyone else still sees it on
 //     RECOMMENDED_PLAN_ID.
+//
+// CHANGES (language): all text follows the app language (lib/i18n), with an
+// EN / FR / ES toggle under the title since this page uses the site header.
+// Plan names (Startup, Established...) are product names and stay as is.
+// Stripe Checkout picks its own language from the browser.
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
@@ -56,6 +61,9 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
+import { LanguageToggle } from '@/components/language-toggle';
+import { useDocumentLanguage, useI18n, type TFunction } from '@/lib/i18n/use-i18n';
+import type { MessageKey } from '@/lib/i18n/translate';
 
 // ---------------------------------------------------------------------------
 // Settings you may want to change
@@ -105,103 +113,76 @@ function changeKind(
 
 const campaigns = (plan: Plan) => Math.floor(plan.scans / ADS_PER_CAMPAIGN);
 
-const INCLUDED_IN_EVERY_PLAN = [
-  'Video & image scanning',
-  'All platforms supported',
-  'Violation timestamps & fixes',
-  'Regular and Deep scans',
-  'Audio analysis',
-  'Priority support',
+const INCLUDED_IN_EVERY_PLAN: MessageKey[] = [
+  'buy.includedItems.scanning',
+  'buy.includedItems.platforms',
+  'buy.includedItems.timestamps',
+  'buy.includedItems.scanTypes',
+  'buy.includedItems.audio',
+  'buy.includedItems.support',
 ];
 
-const EXTENSION_FEATURES = [
-  'Unlimited individual downloads',
-  'Batch ZIP downloads',
-  'Local creative library storage',
+const EXTENSION_FEATURES: MessageKey[] = [
+  'buy.extensionItems.downloads',
+  'buy.extensionItems.zip',
+  'buy.extensionItems.library',
 ];
 
-const COMPARISON_ROWS: { label: string; value: (plan: Plan) => string }[] = [
-  { label: 'Price per month', value: (p) => `$${p.price}` },
-  { label: 'Price per year (2 months free)', value: (p) => (p.monthlyOnly ? 'Monthly only' : `$${yearlyPrice(p)}`) },
-  { label: 'Scans per month', value: (p) => String(p.scans) },
-  { label: 'Scans per year (yearly plans)', value: (p) => (p.monthlyOnly ? 'n/a' : String(p.scans * 12)) },
-  { label: `Deep scans (${DEEP_SCAN_COST} scans each)`, value: (p) => `up to ${deepScans(p)}` },
-  { label: 'Price per scan', value: (p) => `$${perScan(p)}` },
-  { label: `Campaigns of ${ADS_PER_CAMPAIGN} ads`, value: (p) => `about ${campaigns(p)}` },
-];
+function comparisonRows(
+  t: TFunction,
+  money: (value: string) => string
+): { key: string; label: string; value: (plan: Plan) => string }[] {
+  return [
+    { key: 'priceMonth', label: t('buy.rowPriceMonth'), value: (p) => t('buy.price', { price: p.price }) },
+    {
+      key: 'priceYear',
+      label: t('buy.rowPriceYear'),
+      value: (p) => (p.monthlyOnly ? t('buy.monthlyOnly') : t('buy.price', { price: yearlyPrice(p) })),
+    },
+    { key: 'scansMonth', label: t('buy.rowScansMonth'), value: (p) => String(p.scans) },
+    {
+      key: 'scansYear',
+      label: t('buy.rowScansYear'),
+      value: (p) => (p.monthlyOnly ? t('buy.notApplicable') : String(p.scans * 12)),
+    },
+    { key: 'deep', label: t('buy.rowDeep', { cost: DEEP_SCAN_COST }), value: (p) => t('buy.upTo', { count: deepScans(p) }) },
+    { key: 'perScan', label: t('buy.rowPerScan'), value: (p) => t('buy.price', { price: money(perScan(p)) }) },
+    {
+      key: 'campaigns',
+      label: t('buy.rowCampaigns', { ads: ADS_PER_CAMPAIGN }),
+      value: (p) => t('buy.about', { count: campaigns(p) }),
+    },
+  ];
+}
 
 // ---------------------------------------------------------------------------
 // FAQ (some answers depend on whether the free trial is live)
 // ---------------------------------------------------------------------------
 
-function buildFaq(trialLive: boolean): { question: string; answer: string }[] {
+function buildFaq(trialLive: boolean, t: TFunction): { question: string; answer: string }[] {
   const items: { question: string; answer: string }[] = [
     {
-      question: 'What counts as one scan?',
-      answer:
-        `A regular scan checks one ad (a video or an image) against one platform's policies and uses 1 scan, regardless of length or file size. ` +
-        `A deep scan is a more thorough analysis and uses ${DEEP_SCAN_COST} scans. ` +
-        `So a plan with 20 scans gives you 20 regular scans, or 10 deep scans, or a mix. ` +
-        `Videos must be under 2 minutes. If a scan fails, you are not charged.`,
+      question: t('buy.faq.scanQ'),
+      answer: t('buy.faq.scanA', { cost: DEEP_SCAN_COST }),
     },
   ];
 
   if (trialLive) {
     items.push({
-      question: 'How does the free trial work?',
-      answer:
-        `New accounts get ${TRIAL_DAYS} days and ${TRIAL_SCANS} scans, with no credit card. ` +
-        `The trial ends when the ${TRIAL_DAYS} days pass or the ${TRIAL_SCANS} scans are used, whichever comes first. ` +
-        `Free trials are limited to one per person: our automated systems check for accounts linked by device or network.`,
+      question: t('buy.faq.trialQ'),
+      answer: t('buy.faq.trialA', { days: TRIAL_DAYS, scans: TRIAL_SCANS }),
     });
   }
 
   items.push(
-    {
-      question: 'Do unused scans roll over?',
-      answer:
-        'On monthly plans, no: your scans are refreshed to the full amount of your plan each time your billing period renews, and unused scans do not carry over. ' +
-        'On yearly plans, yes within your year: unused scans carry over from month to month until your year ends. When a yearly plan renews, it starts again and leftover scans are not kept.',
-    },
-    {
-      question: 'How do yearly plans work?',
-      answer:
-        'Startup, Established and Scaler can be paid yearly. A yearly plan costs 10 monthly payments (two months free) and is billed once a year. Agency is monthly only. You get the plan\'s monthly scans right away, then the same amount on the same day of each following month. ' +
-        'Unused scans stay on your account until your year ends. If you cancel, the plan stays active until the end of the year you paid for and the monthly scans keep arriving, but the remaining months are not refunded. ' +
-        'During the year you can upgrade to a larger yearly plan (the unused time is credited); other changes take effect when the year ends.',
-    },
-    {
-      question: 'What happens if I switch plans?',
-      answer:
-        "Upgrading to a bigger plan takes effect immediately. Your card on file is charged the new plan's price minus a credit for the unused time on your current plan, " +
-        "a new billing period starts today, and you get the new plan's scans right away (your scan count is replaced, not added to). " +
-        "Moving from a monthly plan to a yearly one works the same way: the unused monthly time is credited. " +
-        "Moving to a smaller plan is done on our secure checkout page: it starts a new billing period today, and unused time on the old plan is not credited, " +
-        "so switching close to your renewal date wastes the least. Either way you see a confirmation before anything is charged.",
-    },
-    {
-      question: 'What happens if I cancel?',
-      answer: trialLive
-        ? 'You keep your plan and your remaining scans until the end of the billing period you paid for. After that your account returns to the free plan with no scans left. The free trial cannot be restarted.'
-        : 'You keep your plan and your remaining scans until the end of the billing period you paid for. After that your account returns to the free plan.',
-    },
-    {
-      question: 'How do I cancel or update my card?',
-      answer:
-        'Use "Manage billing or cancel" on this page, or Manage Plan in Settings. It opens Stripe\'s secure billing portal.',
-    },
-    {
-      question: 'Which currency is used, and are taxes included?',
-      answer: `Prices are in ${CURRENCY}, per month on monthly plans and per year on yearly plans. Any applicable taxes are calculated and shown at checkout, before you pay.`,
-    },
-    {
-      question: 'Is my payment secure?',
-      answer: 'Yes. All payments are processed by Stripe. We never store or see your card details.',
-    },
-    {
-      question: 'I have another question.',
-      answer: `Email ${SUPPORT_EMAIL} and we will get back to you.`,
-    }
+    { question: t('buy.faq.rolloverQ'), answer: t('buy.faq.rolloverA') },
+    { question: t('buy.faq.yearlyQ'), answer: t('buy.faq.yearlyA') },
+    { question: t('buy.faq.switchQ'), answer: t('buy.faq.switchA') },
+    { question: t('buy.faq.cancelQ'), answer: trialLive ? t('buy.faq.cancelATrial') : t('buy.faq.cancelA') },
+    { question: t('buy.faq.cardQ'), answer: t('buy.faq.cardA') },
+    { question: t('buy.faq.currencyQ'), answer: t('buy.faq.currencyA', { currency: CURRENCY }) },
+    { question: t('buy.faq.secureQ'), answer: t('buy.faq.secureA') },
+    { question: t('buy.faq.otherQ'), answer: t('buy.faq.otherA', { email: SUPPORT_EMAIL }) }
   );
 
   return items;
@@ -246,6 +227,8 @@ function TrialNotice({
   endReason: string | null;
   scansRemaining: number | null;
 }) {
+  const { t } = useI18n();
+
   if (phase === 'trial') {
     const days = daysLeft ?? 0;
     return (
@@ -253,11 +236,13 @@ function TrialNotice({
         role="status"
         className="max-w-2xl mx-auto rounded-lg border border-border bg-primary/10 px-4 py-3 text-center text-sm text-primary"
       >
-        Your free trial: {days} day{days === 1 ? '' : 's'} left
-        {typeof scansRemaining === 'number'
-          ? `, ${scansRemaining} scan${scansRemaining === 1 ? '' : 's'} left`
-          : ''}
-        . Subscribe any time and your plan starts right away.
+        {t('buy.trialNotice', {
+          days: t('trial.days', { count: days }),
+          scans:
+            typeof scansRemaining === 'number'
+              ? t('buy.trialNoticeScans', { scans: t('trial.scans', { count: scansRemaining }) })
+              : '',
+        })}
       </div>
     );
   }
@@ -269,8 +254,8 @@ function TrialNotice({
         className="max-w-2xl mx-auto rounded-lg border border-[#fde68a] dark:border-[#4d2900] bg-amber-100 dark:bg-transparent px-4 py-3 text-center text-sm text-amber-700 dark:text-[#fbbf24]"
       >
         {endReason === 'linked'
-          ? 'A free trial has already been used on this device or network. Free trials are limited to one per person. Pick a plan to keep scanning.'
-          : 'Your free trial has ended. Pick a plan to keep scanning.'}
+          ? t('buy.trialLinked')
+          : t('buy.trialEnded')}
       </div>
     );
   }
@@ -284,6 +269,11 @@ function TrialNotice({
 
 export default function BuyScansPage() {
   const router = useRouter();
+  const { t, language, formatNumber } = useI18n();
+  useDocumentLanguage();
+  // "0.50" -> "0.50" / "0,50" (the plan helpers return fixed-point strings).
+  const money = (value: string) =>
+    formatNumber(Number(value), { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const [loading, setLoading] = useState(true);
   const [currentPlan, setCurrentPlan] = useState<string>('free');
   const [scansRemaining, setScansRemaining] = useState<number | null>(null);
@@ -342,7 +332,8 @@ export default function BuyScansPage() {
   // Evaluated on render (not at build time): the cancel answer changes after the cutover.
   const cutoverTime = Date.parse(TRIAL_CUTOVER_ISO);
   const trialLive = Number.isFinite(cutoverTime) && Date.now() >= cutoverTime;
-  const faqItems = buildFaq(trialLive);
+  const faqItems = buildFaq(trialLive, t);
+  const comparison = comparisonRows(t, money);
 
   // Bigger plan = upgraded in place (credit for unused time). Smaller plan = checkout page, no credit.
   const pendingIndex = pendingPlan ? PLANS.findIndex((p) => p.id === pendingPlan.id) : -1;
@@ -352,13 +343,15 @@ export default function BuyScansPage() {
       : 'checkout';
   const pendingIsUpgrade = pendingKind === 'inplace';
   const pendingYearly = pendingInterval === 'year';
-  let pendingTitle = 'Switch plan?';
+  let pendingTitle = t('buy.switchPlanTitle');
   if (pendingPlan) {
-    const suffix = pendingYearly ? ' (yearly)' : '';
+    const vars = { plan: pendingPlan.name };
     pendingTitle =
       pendingIsUpgrade && pendingIndex === currentIndex
-        ? `Switch ${pendingPlan.name} to yearly?`
-        : `${pendingIsUpgrade ? 'Upgrade' : 'Switch'} to ${pendingPlan.name}${suffix}?`;
+        ? t('buy.switchToYearlyTitle', vars)
+        : pendingIsUpgrade
+          ? t(pendingYearly ? 'buy.upgradeYearlyTitle' : 'buy.upgradeTitle', vars)
+          : t(pendingYearly ? 'buy.switchYearlyTitle' : 'buy.switchTitle', vars);
   }
 
   const handleSubscribe = async (planId: string, planInterval: Interval) => {
@@ -393,11 +386,12 @@ export default function BuyScansPage() {
         if (data.code === 'needs_authentication' && typeof data.checkoutUrl === 'string') {
           setFallbackCheckoutUrl(data.checkoutUrl);
         }
-        throw new Error(data.error || 'Failed to start checkout');
+        // Server text is English; in other languages show the translated message.
+        throw new Error(language === 'en' && data.error ? data.error : t('buy.checkoutFailed'));
       }
       window.location.href = data.url;
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.');
+      setError(err instanceof Error ? err.message : t('common.somethingWrong'));
       setLoadingPlan(null);
       setPendingPlan(null);
     }
@@ -422,7 +416,7 @@ export default function BuyScansPage() {
       const url = await getBillingPortalUrl();
       window.location.href = url;
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : 'Could not open the billing portal. Please try again.');
+      setError(err instanceof Error && language === 'en' ? err.message : t('buy.portalFailed'));
       setPortalLoading(false);
     }
   };
@@ -431,7 +425,7 @@ export default function BuyScansPage() {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
         <p role="status" className="text-muted-foreground font-medium">
-          Loading...
+          {t('buy.loading')}
         </p>
       </div>
     );
@@ -442,11 +436,14 @@ export default function BuyScansPage() {
       <Header />
       <main id="main-content" className="max-w-6xl mx-auto px-4 pt-32 pb-16 space-y-12">
         <div className="text-center space-y-3 max-w-2xl mx-auto">
-          <h1 className="text-3xl font-bold">Choose your plan</h1>
+          <h1 className="text-3xl font-bold">{t('buy.title')}</h1>
           {/* data-verse: Romans 8:28 */}
           <p data-verse="Romans 8:28" className="text-muted-foreground text-sm">
-            Pick a plan based on how many ad campaigns you run per month. Pay yearly and get 2 months free. Cancel anytime from this page.
+            {t('buy.subtitle')}
           </p>
+          <div className="flex justify-center pt-1">
+            <LanguageToggle />
+          </div>
         </div>
 
         <TrialNotice
@@ -468,7 +465,7 @@ export default function BuyScansPage() {
                   href={fallbackCheckoutUrl}
                   className="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-semibold hover:opacity-90 transition-opacity"
                 >
-                  Continue to secure checkout
+                  {t('buy.continueCheckout')}
                 </a>
               </div>
             )}
@@ -478,7 +475,7 @@ export default function BuyScansPage() {
         <div className="flex justify-center">
           <div
             role="group"
-            aria-label="Billing period"
+            aria-label={t('buy.billingPeriod')}
             className="inline-flex rounded-full border border-border bg-card p-1"
           >
             {(['month', 'year'] as Interval[]).map((option) => (
@@ -493,10 +490,10 @@ export default function BuyScansPage() {
                     : 'text-foreground/70 hover:text-foreground'
                 }`}
               >
-                {option === 'month' ? 'Monthly' : 'Yearly'}
+                {option === 'month' ? t('buy.monthly') : t('buy.yearly')}
                 {option === 'year' && (
                   <span className="ml-2 text-[11px] font-bold uppercase tracking-wide opacity-90">
-                    2 months free
+                    {t('buy.twoMonthsFree')}
                   </span>
                 )}
               </button>
@@ -509,8 +506,7 @@ export default function BuyScansPage() {
             role="status"
             className="max-w-2xl mx-auto rounded-lg border border-border bg-primary/10 px-4 py-3 text-center text-sm text-primary"
           >
-            You are on a yearly plan. You can upgrade to a larger yearly plan at any time and get a credit for the
-            unused time. Other changes, including Agency (monthly only), take effect when your year ends: use Manage billing, or email {SUPPORT_EMAIL}.
+            {t('buy.yearlyNotice', { email: SUPPORT_EMAIL })}
           </div>
         )}
 
@@ -525,17 +521,24 @@ export default function BuyScansPage() {
                 : 'checkout';
             const isBlocked = isSubscriber && kind === 'blocked' && !isCurrent;
 
-            let label = `Get ${plan.name}${planInterval === 'year' ? ' yearly' : plan.monthlyOnly && selectedInterval === 'year' ? ' monthly' : ''}`;
+            let label = t(
+              planInterval === 'year'
+                ? 'buy.getPlanYearly'
+                : plan.monthlyOnly && selectedInterval === 'year'
+                  ? 'buy.getPlanMonthly'
+                  : 'buy.getPlan',
+              { plan: plan.name }
+            );
             if (isSubscriber) {
               if (kind === 'inplace') {
-                label = index === currentIndex ? 'Switch to yearly' : `Upgrade to ${plan.name}`;
+                label = index === currentIndex ? t('buy.switchYearly') : t('buy.upgradeTo', { plan: plan.name });
               } else {
-                label = `Switch to ${plan.name}`;
+                label = t('buy.switchTo', { plan: plan.name });
               }
             }
-            if (isBlocked) label = 'At the end of your year';
-            if (loadingPlan === plan.id) label = 'Redirecting…';
-            if (isCurrent) label = 'Current plan';
+            if (isBlocked) label = t('buy.endOfYear');
+            if (loadingPlan === plan.id) label = t('buy.redirecting');
+            if (isCurrent) label = t('buy.currentPlan');
 
             return (
               <div
@@ -550,50 +553,50 @@ export default function BuyScansPage() {
               >
                 {isRecommended && (
                   <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-primary px-3 py-0.5 text-[11px] font-bold uppercase tracking-wide text-primary-foreground">
-                    Recommended
+                    {t('buy.recommended')}
                   </span>
                 )}
                 <h2 className="text-xs font-bold uppercase tracking-wide text-muted-foreground mb-1">{plan.name}</h2>
                 {planInterval === 'year' ? (
                   <>
                     <div className="flex items-baseline gap-1">
-                      <span className="text-3xl font-bold">${yearlyPrice(plan)}</span>
-                      <span className="text-xs text-muted-foreground">/yr {CURRENCY}</span>
+                      <span className="text-3xl font-bold">{t('buy.price', { price: yearlyPrice(plan) })}</span>
+                      <span className="text-xs text-muted-foreground">{t('buy.perYear', { currency: CURRENCY })}</span>
                     </div>
                     <p className="text-xs text-muted-foreground mt-1">
-                      ${yearlyPerMonth(plan)}/mo, billed once a year
+                      {t('buy.yearlyPerMonth', { price: money(yearlyPerMonth(plan)) })}
                     </p>
-                    <p className="text-xs text-muted-foreground mb-3">${yearlyPerScan(plan)} per scan</p>
+                    <p className="text-xs text-muted-foreground mb-3">{t('buy.perScan', { price: money(yearlyPerScan(plan)) })}</p>
                   </>
                 ) : (
                   <>
                     <div className="flex items-baseline gap-1">
-                      <span className="text-3xl font-bold">${plan.price}</span>
-                      <span className="text-xs text-muted-foreground">/mo {CURRENCY}</span>
+                      <span className="text-3xl font-bold">{t('buy.price', { price: plan.price })}</span>
+                      <span className="text-xs text-muted-foreground">{t('buy.perMonth', { currency: CURRENCY })}</span>
                     </div>
-                    <p className="text-xs text-muted-foreground mt-1 mb-3">${perScan(plan)} per scan</p>
+                    <p className="text-xs text-muted-foreground mt-1 mb-3">{t('buy.perScan', { price: money(perScan(plan)) })}</p>
                   </>
                 )}
                 {plan.monthlyOnly && selectedInterval === 'year' && (
-                  <p className="text-xs font-semibold text-muted-foreground mb-1">Monthly billing only</p>
+                  <p className="text-xs font-semibold text-muted-foreground mb-1">{t('buy.monthlyOnlyBilling')}</p>
                 )}
-                <p className="text-xs text-muted-foreground mb-4">{plan.description}</p>
+                <p className="text-xs text-muted-foreground mb-4">{t(`buy.planDescriptions.${plan.id}`)}</p>
                 <ul className="space-y-1.5 mb-5 text-xs">
                   {planInterval === 'year' ? (
                     <>
-                      <li className="font-semibold">{plan.scans} scans added every month</li>
+                      <li className="font-semibold">{t('buy.scansEveryMonth', { count: plan.scans })}</li>
                       <li className="text-muted-foreground">
-                        {plan.scans * 12} scans a year. Unused scans carry over until your year ends.
+                        {t('buy.scansPerYear', { count: plan.scans * 12 })}
                       </li>
                     </>
                   ) : (
-                    <li className="font-semibold">{plan.scans} scans / month</li>
+                    <li className="font-semibold">{t('buy.scansPerMonth', { count: plan.scans })}</li>
                   )}
                   <li className="text-muted-foreground">
-                    Up to {deepScans(plan)} deep scans ({DEEP_SCAN_COST} scans each)
+                    {t('buy.deepScans', { count: deepScans(plan), cost: DEEP_SCAN_COST })}
                   </li>
                   <li className="text-muted-foreground">
-                    About {campaigns(plan)} campaigns of {ADS_PER_CAMPAIGN} ads
+                    {t('buy.campaigns', { count: campaigns(plan), ads: ADS_PER_CAMPAIGN })}
                   </li>
                 </ul>
                 <button
@@ -621,14 +624,14 @@ export default function BuyScansPage() {
               disabled={portalLoading || loadingPlan !== null}
               className="min-h-[44px] px-4 text-sm font-medium text-primary underline underline-offset-2 hover:opacity-80 disabled:opacity-50"
             >
-              {portalLoading ? 'Opening…' : 'Manage billing or cancel'}
+              {portalLoading ? t('buy.opening') : t('buy.manageBilling')}
             </button>
           </div>
         )}
 
         <section aria-labelledby="compare-heading" className="space-y-4">
           <h2 id="compare-heading" className="text-xl font-bold text-center">
-            Compare plans
+            {t('buy.compare')}
           </h2>
           <div className="rounded-2xl border border-border shadow-sm overflow-hidden">
             <div className="overflow-x-auto">
@@ -637,7 +640,7 @@ export default function BuyScansPage() {
                   <tr className="bg-card">
                     <th scope="col" className="px-6 py-3 text-left border-r border-b border-border">
                       <span className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-                        Plan
+                        {t('buy.planColumn')}
                       </span>
                     </th>
                     {PLANS.map((plan) => (
@@ -654,8 +657,8 @@ export default function BuyScansPage() {
                   </tr>
                 </thead>
                 <tbody>
-                  {COMPARISON_ROWS.map((row, rowIdx) => (
-                    <tr key={row.label} className={rowIdx % 2 === 0 ? 'bg-card' : 'bg-secondary/40'}>
+                  {comparison.map((row, rowIdx) => (
+                    <tr key={row.key} className={rowIdx % 2 === 0 ? 'bg-card' : 'bg-secondary/40'}>
                       <th scope="row" className="px-6 py-3 text-left border-r border-border font-medium text-foreground/80">
                         {row.label}
                       </th>
@@ -677,28 +680,28 @@ export default function BuyScansPage() {
 
         <section aria-labelledby="included-heading" className="rounded-2xl border border-border bg-card p-6 sm:p-8">
           <h2 id="included-heading" className="text-xl font-bold text-center mb-6">
-            Included in every plan
+            {t('buy.included')}
           </h2>
           <div className="grid gap-8 sm:grid-cols-2">
             <div>
-              <h3 className="text-xs font-bold uppercase tracking-widest text-primary mb-3">Scanning</h3>
+              <h3 className="text-xs font-bold uppercase tracking-widest text-primary mb-3">{t('buy.scanning')}</h3>
               <ul className="space-y-2">
                 {INCLUDED_IN_EVERY_PLAN.map((item) => (
                   <li key={item} className="flex items-start gap-2 text-sm">
                     <Check className="w-4 h-4 mt-0.5 flex-shrink-0 text-emerald-500" strokeWidth={2.5} aria-hidden="true" />
-                    <span>{item}</span>
+                    <span>{t(item)}</span>
                   </li>
                 ))}
               </ul>
             </div>
             <div>
-              <h3 className="text-xs font-bold uppercase tracking-widest text-primary mb-1">Extension features</h3>
-              <p className="text-xs text-muted-foreground mb-3">Included with every paid Mediacrater plan</p>
+              <h3 className="text-xs font-bold uppercase tracking-widest text-primary mb-1">{t('buy.extensionFeatures')}</h3>
+              <p className="text-xs text-muted-foreground mb-3">{t('buy.extensionIncluded')}</p>
               <ul className="space-y-2">
                 {EXTENSION_FEATURES.map((item) => (
                   <li key={item} className="flex items-start gap-2 text-sm">
                     <Check className="w-4 h-4 mt-0.5 flex-shrink-0 text-emerald-500" strokeWidth={2.5} aria-hidden="true" />
-                    <span>{item}</span>
+                    <span>{t(item)}</span>
                   </li>
                 ))}
               </ul>
@@ -721,20 +724,20 @@ export default function BuyScansPage() {
             <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
             <path d="M7 11V7a5 5 0 0 1 10 0v4" />
           </svg>
-          Secure checkout via Stripe
+          {t('buy.secureStripe')}
           <span aria-hidden="true" className="text-border">·</span>
-          Cancel anytime
+          {t('buy.cancelAnytime')}
           <span aria-hidden="true" className="text-border">·</span>
-          Prices in {CURRENCY}
+          {t('buy.pricesIn', { currency: CURRENCY })}
         </p>
 
         <section aria-labelledby="faq-heading" className="max-w-2xl mx-auto bg-card border border-border rounded-2xl p-8">
           <h2 id="faq-heading" className="text-xl font-bold mb-2">
-            Frequently Asked Questions
+            {t('buy.faqTitle')}
           </h2>
           <div className="mt-4">
             {faqItems.map((item, i) => (
-              <FAQItem key={item.question} id={`faq-${i}`} question={item.question} answer={item.answer} />
+              <FAQItem key={`faq-${i}`} id={`faq-${i}`} question={item.question} answer={item.answer} />
             ))}
           </div>
         </section>
@@ -750,41 +753,44 @@ export default function BuyScansPage() {
           <DialogHeader>
             <DialogTitle>{pendingTitle}</DialogTitle>
             <DialogDescription>
-              {pendingIsUpgrade
-                ? 'Please read this before you continue. Your card on file is charged as soon as you confirm below.'
-                : 'Please read this before you continue. You will not be charged until you confirm on the next page.'}
+              {pendingIsUpgrade ? t('buy.readUpgrade') : t('buy.readSwitch')}
             </DialogDescription>
           </DialogHeader>
           {pendingPlan && (
             <ul className="list-disc pl-5 space-y-2 text-sm text-foreground">
               <li>
                 {pendingYearly
-                  ? `${pendingPlan.name} is $${yearlyPrice(pendingPlan)} ${CURRENCY} once a year ($${yearlyPerMonth(pendingPlan)} a month, 2 months free), with ${pendingPlan.scans} scans added every month.`
-                  : `${pendingPlan.name} is $${pendingPlan.price} ${CURRENCY} per month, with ${pendingPlan.scans} scans.`}
+                  ? t('buy.dialogYearlyPrice', {
+                      plan: pendingPlan.name,
+                      price: yearlyPrice(pendingPlan),
+                      currency: CURRENCY,
+                      perMonth: money(yearlyPerMonth(pendingPlan)),
+                      scans: pendingPlan.scans,
+                    })
+                  : t('buy.dialogMonthlyPrice', {
+                      plan: pendingPlan.name,
+                      price: pendingPlan.price,
+                      currency: CURRENCY,
+                      scans: pendingPlan.scans,
+                    })}
               </li>
-              <li>It starts today, with a new billing period{pendingYearly ? ' that lasts a year' : ''}.</li>
+              <li>{pendingYearly ? t('buy.dialogStartsYear') : t('buy.dialogStarts')}</li>
               {pendingYearly ? (
-                <li>
-                  You get {pendingPlan.scans} scans now and {pendingPlan.scans} more on the same day of each following
-                  month. Unused scans carry over until your year ends; when the year renews, leftovers are not kept.
-                </li>
+                <li>{t('buy.dialogYearlyScans', { scans: pendingPlan.scans })}</li>
               ) : (
-                <li>You get all {pendingPlan.scans} scans right away.</li>
+                <li>{t('buy.dialogMonthlyScans', { scans: pendingPlan.scans })}</li>
               )}
-              <li>Your scan count is replaced. Scans left on your current plan do not carry over.</li>
+              <li>{t('buy.dialogReplaced')}</li>
               {pendingIsUpgrade ? (
                 <>
-                  <li>
-                    You pay {pendingPlan.name}&apos;s price minus a credit for the unused time on your current plan.
-                    The exact amount, plus any taxes, is on your receipt.
-                  </li>
-                  <li>Your current plan is replaced; you are not charged twice.</li>
-                  <li>If your bank asks for extra confirmation, we will send you to our secure checkout page instead.</li>
+                  <li>{t('buy.dialogCredit', { plan: pendingPlan.name })}</li>
+                  <li>{t('buy.dialogNotTwice')}</li>
+                  <li>{t('buy.dialogBank')}</li>
                 </>
               ) : (
                 <>
-                  <li>Your current subscription is cancelled automatically once the new payment succeeds.</li>
-                  <li>Unused time on your current plan is not credited.</li>
+                  <li>{t('buy.dialogCancelled')}</li>
+                  <li>{t('buy.dialogNoCredit')}</li>
                 </>
               )}
             </ul>
@@ -796,7 +802,7 @@ export default function BuyScansPage() {
               disabled={loadingPlan !== null}
               className="min-h-[44px] px-4 py-2 rounded-lg border border-border text-sm font-semibold hover:bg-secondary transition-colors disabled:opacity-50"
             >
-              Cancel
+              {t('common.cancel')}
             </button>
             <button
               type="button"
@@ -805,8 +811,8 @@ export default function BuyScansPage() {
               className="min-h-[44px] px-4 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-semibold hover:opacity-90 transition-opacity disabled:opacity-50"
             >
               {loadingPlan !== null
-                ? pendingIsUpgrade ? 'Upgrading…' : 'Redirecting…'
-                : pendingIsUpgrade ? 'Upgrade and pay now' : 'Continue to checkout'}
+                ? pendingIsUpgrade ? t('buy.upgrading') : t('buy.redirecting')
+                : pendingIsUpgrade ? t('buy.upgradePay') : t('buy.continueToCheckout')}
             </button>
           </div>
         </DialogContent>

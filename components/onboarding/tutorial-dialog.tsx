@@ -27,6 +27,9 @@
 //
 // Mounted by app/dashboard/page.tsx once the dashboard has loaded, so the
 // tour's targets are on the page.
+//
+// CHANGES (language): text follows the app language; the tour is started in
+// the current language (lib/onboarding/tour.ts reads it when it starts).
 
 import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
@@ -46,8 +49,7 @@ import {
   shouldShowTutorialPrompt,
   useOnboardingRow,
 } from '@/lib/onboarding/useOnboardingRow';
-
-const VIDEO_TITLE = 'Mediacrater tutorial';
+import { useI18n } from '@/lib/i18n/use-i18n';
 
 const VIDEO_SRC = `https://www.youtube-nocookie.com/embed/${TUTORIAL_YOUTUBE_ID}?${new URLSearchParams({
   autoplay: '1', // the person pressed play, so start with sound
@@ -90,6 +92,7 @@ export function TutorialDialog() {
   const searchParams = useSearchParams();
   const wideScreen = useWideScreen();
   const trial = useTrialState();
+  const { t } = useI18n();
   // Known and not over. 'loading' waits, so the popup never opens first and
   // then finds out the trial-ended dialog is about to open on top of it.
   const trialAllowsPopup = trial.phase !== 'loading' && trial.phase !== 'ended';
@@ -166,15 +169,15 @@ export function TutorialDialog() {
     <Dialog open={open} onOpenChange={(next) => (next ? setOpen(true) : handleExploring())}>
       <DialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto sm:max-w-2xl">
         <DialogHeader>
-          <DialogTitle className="text-xl">Watch the tutorial</DialogTitle>
-          <DialogDescription>See how Mediacrater works before your first scan.</DialogDescription>
+          <DialogTitle className="text-xl">{t('onboarding.tutorial.title')}</DialogTitle>
+          <DialogDescription>{t('onboarding.tutorial.description')}</DialogDescription>
         </DialogHeader>
 
         <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-border bg-[var(--ink)]">
           {playing ? (
             <iframe
               src={VIDEO_SRC}
-              title={VIDEO_TITLE}
+              title={t('onboarding.tutorial.videoTitle')}
               allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
               allowFullScreen
               referrerPolicy="strict-origin-when-cross-origin"
@@ -184,14 +187,14 @@ export function TutorialDialog() {
             <button
               type="button"
               onClick={handlePlay}
-              aria-label="Play the Mediacrater tutorial"
+              aria-label={t('onboarding.tutorial.playLabel')}
               className="group absolute inset-0 flex h-full w-full flex-col items-center justify-center gap-4 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-ring"
             >
               <span className="flex items-center gap-3 rounded-full bg-primary px-6 py-3 text-base font-semibold text-primary-foreground shadow-lg transition-transform group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
                 <Play aria-hidden="true" className="h-5 w-5 fill-current" />
-                Play the tutorial
+                {t('onboarding.tutorial.play')}
               </span>
-              <span className="text-sm text-[var(--ink-muted)]">Plays here, from YouTube</span>
+              <span className="text-sm text-[var(--ink-muted)]">{t('onboarding.tutorial.fromYoutube')}</span>
             </button>
           )}
         </div>
@@ -202,7 +205,7 @@ export function TutorialDialog() {
             onClick={handleExploring}
             className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-border px-4 text-sm font-semibold text-foreground transition-colors hover:bg-secondary motion-reduce:transition-none"
           >
-            I&apos;m just exploring for now
+            {t('onboarding.tutorial.exploring')}
           </button>
           {wideScreen && (
             <button
@@ -210,7 +213,7 @@ export function TutorialDialog() {
               onClick={handleStartTour}
               className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 motion-reduce:transition-none"
             >
-              Start interactive tutorial
+              {t('onboarding.tutorial.startTour')}
             </button>
           )}
         </div>

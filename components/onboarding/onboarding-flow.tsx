@@ -23,6 +23,10 @@
 //   - a choice on the plan screen    -> status 'completed'
 //   - paid accounts are never shown a plan to buy; they finish after the
 //     last question
+//
+// CHANGES (language): text follows the app language (lib/i18n), the questions
+// are translated by lib/onboarding/localize.ts (saved answer ids unchanged),
+// and the header carries the EN / FR / ES toggle.
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -56,13 +60,14 @@ import { recommendPlan, type Answers } from '@/lib/onboarding/recommend';
 import { publishOnboardingRow } from '@/lib/onboarding/useOnboardingRow';
 import { OptionCard } from '@/components/onboarding/option-card';
 import { PlanScreen, type PlanScreenAction } from '@/components/onboarding/plan-screen';
+import { LanguageToggle } from '@/components/language-toggle';
+import { useDocumentLanguage, useI18n } from '@/lib/i18n/use-i18n';
+import { localizeQuestion } from '@/lib/onboarding/localize';
 
 interface ProfileSummary {
   plan: string;
   scansRemaining: number | null;
 }
-
-const SAVE_ERROR = 'We could not save that. Check your connection and try again.';
 
 // ---------------------------------------------------------------------------
 // Page frame: logo, "Skip for now", and the content column
@@ -77,6 +82,9 @@ function Frame({
   onSkip?: () => void;
   skipping?: boolean;
 }) {
+  const { t } = useI18n();
+  useDocumentLanguage();
+
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       <header className="flex h-16 shrink-0 items-center justify-between gap-4 border-b border-border px-4 sm:px-8">
@@ -89,16 +97,19 @@ function Frame({
           <span className="font-display text-[1.1rem] font-extrabold tracking-[-0.01em]">Mediacrater</span>
         </div>
 
-        {onSkip && (
-          <button
-            type="button"
-            onClick={onSkip}
-            disabled={skipping}
-            className="inline-flex min-h-[44px] items-center rounded-lg px-3 text-sm font-semibold text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground disabled:opacity-60 motion-reduce:transition-none"
-          >
-            {skipping ? 'Skipping…' : 'Skip for now'}
-          </button>
-        )}
+        <div className="flex items-center gap-2">
+          <LanguageToggle />
+          {onSkip && (
+            <button
+              type="button"
+              onClick={onSkip}
+              disabled={skipping}
+              className="inline-flex min-h-[44px] items-center rounded-lg px-3 text-sm font-semibold text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground disabled:opacity-60 motion-reduce:transition-none"
+            >
+              {skipping ? t('onboarding.skipping') : t('onboarding.skip')}
+            </button>
+          )}
+        </div>
       </header>
 
       <main id="main-content" className="flex-1 px-4 py-8 sm:px-8 sm:py-12">
@@ -110,10 +121,11 @@ function Frame({
 
 /** Shown while the page works out who is signed in and where they left off. */
 export function OnboardingLoading() {
+  const { t } = useI18n();
   return (
     <Frame>
       <p role="status" className="text-sm text-muted-foreground">
-        Loading…
+        {t('onboarding.loading')}
       </p>
     </Frame>
   );
@@ -124,10 +136,11 @@ export function OnboardingLoading() {
 // ---------------------------------------------------------------------------
 
 function Progress({ current, total }: { current: number; total: number }) {
+  const { t } = useI18n();
   return (
     <div className="mb-8">
       <p className="text-sm font-semibold text-muted-foreground" aria-live="polite">
-        Question {current} of {total}
+        {t('onboarding.progress', { current, total })}
       </p>
       <div className="mt-2 flex gap-1.5" aria-hidden="true">
         {Array.from({ length: total }, (_, index) => (
@@ -151,6 +164,8 @@ export function OnboardingFlow() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const stepParam = searchParams.get('step');
+  const { t, tOptional, language } = useI18n();
+  const SAVE_ERROR = t('onboarding.saveError');
 
   const [phase, setPhase] = useState<'loading' | 'ready' | 'unavailable'>('loading');
   const [row, setRow] = useState<OnboardingRow | null>(null);
@@ -434,7 +449,9 @@ export function OnboardingFlow() {
 
       const data = await response.json().catch(() => ({}));
       if (!response.ok) {
-        throw new Error(typeof data.error === 'string' ? data.error : 'Failed to start checkout');
+        throw new Error(
+          language === 'en' && typeof data.error === 'string' ? data.error : t('onboarding.checkoutFailed')
+        );
       }
 
       // Only ever follow a secure web address handed back by the server.
@@ -442,13 +459,13 @@ export function OnboardingFlow() {
       try {
         target = new URL(String(data.url));
       } catch {
-        throw new Error('Failed to start checkout');
+        throw new Error(t('onboarding.checkoutFailed'));
       }
-      if (target.protocol !== 'https:') throw new Error('Failed to start checkout');
+      if (target.protocol !== 'https:') throw new Error(t('onboarding.checkoutFailed'));
 
       window.location.href = target.toString();
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.');
+      setError(err instanceof Error ? err.message : t('common.somethingWrong'));
       setPlanBusy(null);
     }
   }
@@ -457,16 +474,16 @@ export function OnboardingFlow() {
   if (phase === 'unavailable') {
     return (
       <Frame>
-        <h1 className="font-display text-2xl font-extrabold tracking-tight">These questions are not available right now</h1>
+        <h1 className="font-display text-2xl font-extrabold tracking-tight">{t('onboarding.unavailableTitle')}</h1>
         <p className="mt-3 text-muted-foreground">
-          Nothing is wrong with your account. You can go straight to your dashboard and scan your ads.
+          {t('onboarding.unavailableBody')}
         </p>
         <button
           type="button"
           onClick={() => router.replace('/dashboard')}
           className="mt-6 inline-flex min-h-[48px] items-center justify-center rounded-lg bg-primary px-5 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
         >
-          Go to dashboard
+          {t('onboarding.goDashboard')}
         </button>
       </Frame>
     );
@@ -487,12 +504,12 @@ export function OnboardingFlow() {
               onClick={() => router.replace('/dashboard')}
               className="mt-5 inline-flex min-h-[44px] items-center rounded-lg border border-border px-4 text-sm font-semibold hover:bg-secondary"
             >
-              Go to dashboard
+              {t('onboarding.goDashboard')}
             </button>
           </>
         ) : (
           <p role="status" className="text-sm text-muted-foreground">
-            Saving your answers…
+            {t('onboarding.saving')}
           </p>
         )}
       </Frame>
@@ -522,7 +539,7 @@ export function OnboardingFlow() {
   }
 
   const questionId = activeStep as QuestionId;
-  const question = QUESTIONS[questionId];
+  const question = localizeQuestion(QUESTIONS[questionId], tOptional);
   const stepIndex = steps.indexOf(questionId);
   const selectedValue = answers[questionId];
   const hasAnswer = isValidAnswer(questionId, selectedValue);
@@ -560,7 +577,7 @@ export function OnboardingFlow() {
           they are never shown a plan to pick, so the promise would be untrue. */}
       {!isPaid && (
         <p className="mb-4 text-base font-semibold text-foreground">
-          Tell us about yourself and we&apos;ll help you pick the right plan
+          {t('onboarding.intro')}
         </p>
       )}
 
@@ -616,7 +633,7 @@ export function OnboardingFlow() {
             className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg px-2 text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground disabled:opacity-60 motion-reduce:transition-none"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            Back
+            {t('common.back')}
           </button>
         ) : (
           <span />
@@ -630,7 +647,7 @@ export function OnboardingFlow() {
             disabled={busy}
             className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-border bg-card px-4 text-sm font-semibold text-foreground transition-colors hover:bg-secondary disabled:opacity-60 motion-reduce:transition-none"
           >
-            Continue
+            {t('common.continue')}
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </button>
         )}

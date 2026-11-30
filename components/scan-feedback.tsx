@@ -10,6 +10,7 @@ import {
   ThumbsUp,
 } from 'lucide-react';
 import { supabase } from '@/lib/mediacrater/supabaseClient';
+import { useI18n } from '@/lib/i18n/use-i18n';
 
 const MAX_COMMENT_LENGTH = 1000;
 
@@ -38,6 +39,8 @@ export function ScanFeedback({
   items: ScanFeedbackItem[];
   isBatch: boolean;
 }) {
+  const { t, language } = useI18n();
+
   const [
     selectedCreativeId,
     setSelectedCreativeId,
@@ -150,7 +153,7 @@ export function ScanFeedback({
 
       if (!session?.access_token) {
         throw new Error(
-          'Your session has expired. Please sign in again.'
+          t('feedback.sessionExpired')
         );
       }
 
@@ -159,7 +162,7 @@ export function ScanFeedback({
 
       if (!baseUrl) {
         throw new Error(
-          'Feedback service is not configured.'
+          t('feedback.notConfigured')
         );
       }
 
@@ -194,13 +197,14 @@ export function ScanFeedback({
       if (!response.ok) {
         if (response.status === 429) {
           throw new Error(
-            'Too many feedback attempts. Please wait a minute and try again.'
+            t('feedback.tooMany')
           );
         }
 
+        // Server text is English; other languages get the translated message.
         throw new Error(
-          body?.error ||
-            'Unable to save your feedback. Please try again.'
+          (language === 'en' && body?.error) ||
+            t('feedback.saveFailed')
         );
       }
 
@@ -213,7 +217,7 @@ export function ScanFeedback({
     } catch (err: any) {
       setError(
         err?.message ||
-          'Unable to save your feedback. Please try again.'
+          t('feedback.saveFailed')
       );
     } finally {
       setSubmitting(false);
@@ -258,13 +262,11 @@ export function ScanFeedback({
 
           <div>
             <p className="font-semibold text-sm">
-              Thanks for the feedback
+              {t('feedback.thanksTitle')}
             </p>
 
             <p className="text-xs text-muted-foreground mt-1">
-              Your response was saved and
-              will help us improve future
-              scan results.
+              {t('feedback.thanksBody')}
             </p>
           </div>
         </div>
@@ -285,19 +287,18 @@ export function ScanFeedback({
             className="rounded-lg border border-green-200 dark:border-green-800 bg-green-50 dark:bg-green-900/20 p-3 text-sm text-green-800 dark:text-green-400"
             role="status"
           >
-            Feedback saved for this creative.
+            {t('feedback.savedForCreative')}
           </div>
         )}
           <p
             id="scan-feedback-title"
             className="font-semibold text-sm"
           >
-            Did we get this right?
+            {t('feedback.question')}
           </p>
 
           <p className="text-xs text-muted-foreground mt-1">
-            Your feedback helps us improve
-            the quality of future scan results.
+            {t('feedback.questionHelp')}
           </p>
         {isBatch &&
           items.length > 1 && (
@@ -314,9 +315,9 @@ export function ScanFeedback({
                   'submitted'
                     ? state.answer ===
                       true
-                      ? 'Yes'
-                      : 'No'
-                    : 'Pending';
+                      ? t('common.yes')
+                      : t('common.no')
+                    : t('feedback.pending');
 
                 return (
                   <button
@@ -380,7 +381,7 @@ export function ScanFeedback({
                   />
                 )}
 
-                Yes
+                {t('common.yes')}
               </button>
 
               <button
@@ -394,7 +395,7 @@ export function ScanFeedback({
                   aria-hidden="true"
                 />
 
-                No
+                {t('common.no')}
               </button>
             </div>
           ) : (
@@ -404,11 +405,11 @@ export function ScanFeedback({
                   htmlFor="scan-feedback-comment"
                   className="text-sm font-semibold"
                 >
-                  What did we get wrong?
+                  {t('feedback.whatWrong')}
                 </label>
 
                 <p className="text-xs text-muted-foreground mt-1">
-                  Optional, but specific details are especially useful.
+                  {t('feedback.whatWrongHelp')}
                 </p>
               </div>
 
@@ -429,7 +430,7 @@ export function ScanFeedback({
                 }
                 rows={4}
                 autoFocus
-                placeholder="For example: a violation was incorrect, something was missed, or the suggested fix wasn't useful."
+                placeholder={t('feedback.placeholder')}
                 className="w-full resize-y rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/20 disabled:cursor-not-allowed disabled:opacity-50"
                 disabled={submitting}
               />
@@ -454,7 +455,7 @@ export function ScanFeedback({
                     disabled={submitting}
                     className="px-3 py-2 rounded-lg text-sm font-semibold text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors disabled:cursor-not-allowed disabled:opacity-50"
                   >
-                    Back
+                    {t('common.back')}
                   </button>
 
                   <button
@@ -472,7 +473,7 @@ export function ScanFeedback({
                       />
                     )}
 
-                    Send feedback
+                    {t('feedback.send')}
                   </button>
                 </div>
               </div>

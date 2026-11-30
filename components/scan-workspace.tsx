@@ -1,6 +1,13 @@
 'use client';
 
 // components/scan-workspace.tsx
+//
+// CHANGES (language): every message people read comes from lib/i18n
+// (EN / FR / ES). Error matching still uses the server's English messages
+// (shouldStopBatch and the checks in handleAnalyze), which are unchanged.
+// The scan requests carry the chosen language (scanApi.ts / scanApiUrl.ts),
+// so AI findings come back in it; severity stays an English code and is
+// translated on screen (lib/i18n/scan-labels.ts).
 
 import { useEffect, useRef, useState } from 'react';
 import {
@@ -62,6 +69,8 @@ import { loadEvidence, saveEvidence } from '@/lib/mediacrater/evidenceStore';
 import { VideoTimeline, violationDomId } from '@/components/video-timeline';
 import { markAccountLocked, useAccountLocked } from '@/lib/mediacrater/useAccountLocked';
 import { markTrialEnded, useTrialState } from '@/lib/mediacrater/useTrialState';
+import { useI18n } from '@/lib/i18n/use-i18n';
+import { groupLabel, riskLabel, severityLabel } from '@/lib/i18n/scan-labels';
 
 const PLATFORMS = [
   { value: 'youtube', label: 'YouTube', icon: '/images/platform-icons/youtube.png' },
@@ -444,8 +453,16 @@ export function ScanWorkspace({
   const [canCancel, setCanCancel] =
     useState(true);
   
+  const { t, locale, language } = useI18n();
+
+  // The VPS writes its error messages in English. In English they are shown
+  // as sent (they can carry details); in other languages a translated message
+  // with the same meaning is shown instead.
+  const serverMessage = (message: string, fallback: Parameters<typeof t>[0]) =>
+    language === 'en' && message ? message : t(fallback);
+
   const [isAnalyzing, setIsAnalyzing] = useState(false);
-  const [progressText, setProgressText] = useState('Initializing...');
+  const [progressText, setProgressText] = useState(() => t('workspace.initializing'));
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
 
   const [results, setResults] = useState<PlatformResult[] | null>(null);
@@ -647,7 +664,7 @@ export function ScanWorkspace({
 
       setProgressText(
         backgroundScan.message ||
-          'Scan in progress...'
+          t('workspace.inProgress')
       );
 
       onResultsChange?.(
@@ -726,10 +743,10 @@ export function ScanWorkspace({
       setBanner((current) =>
         current ?? {
           tone: 'error',
-          title: backgroundScan.error?.title || 'Analysis failed',
+          title: backgroundScan.error?.title || t('workspace.failedTitle'),
            message:
             backgroundScan.error?.message ||
-             'Something went wrong. Please try again.',
+             t('common.somethingWrong'),
          }
       );
 
@@ -1240,11 +1257,11 @@ export function ScanWorkspace({
       setBanner({
         tone: 'warning',
         title:
-          'Paid plan required',
+          t('workspace.paidPlanTitle'),
         message:
-          'Batch scanning is available on paid plans. Free accounts can scan one creative at a time.',
+          t('workspace.batchPaidMessage'),
         actionLabel:
-          'Upgrade plan',
+          t('common.upgradePlan'),
         onAction: () =>
           window.location.assign(
             '/buy-scans'
@@ -1266,9 +1283,9 @@ export function ScanWorkspace({
       setBanner({
         tone: 'warning',
         title:
-          'Batch limit reached',
+          t('workspace.batchLimitTitle'),
         message:
-          `You can add up to ${maxFiles} creative${maxFiles === 1 ? '' : 's'} at a time.`,
+          t('workspace.batchLimitAdd', { count: maxFiles }),
       });
 
       return;
@@ -1355,10 +1372,10 @@ export function ScanWorkspace({
       setBanner({
         tone: 'error',
         title:
-          'URL not supported',
+          t('workspace.urlUnsupportedTitle'),
         message:
           error?.message ||
-          'This URL could not be resolved. Please use a direct image or video URL from a supported source.',
+          t('workspace.urlUnsupportedMessage'),
       });
     } finally {
       setResolvingUrl(false);
@@ -1395,11 +1412,11 @@ export function ScanWorkspace({
       setBanner({
         tone: 'warning',
         title:
-          'Paid plan required',
+          t('workspace.paidPlanTitle'),
         message:
-          'Batch scanning is available on paid plans. Free accounts can scan one creative at a time.',
+          t('workspace.batchPaidMessage'),
         actionLabel:
-          'Upgrade plan',
+          t('common.upgradePlan'),
         onAction: () =>
           window.location.assign(
             '/buy-scans'
@@ -1417,9 +1434,9 @@ export function ScanWorkspace({
       setBanner({
         tone: 'warning',
         title:
-          'Batch limit reached',
+          t('workspace.batchLimitTitle'),
         message:
-          `You can upload up to ${maxFiles} creative${maxFiles === 1 ? '' : 's'} at a time.`,
+          t('workspace.batchLimitUpload', { count: maxFiles }),
       });
 
       return;
@@ -1464,9 +1481,9 @@ export function ScanWorkspace({
         setBanner({
           tone: 'error',
           title:
-            'Video too long',
+            t('workspace.videoTooLongTitle'),
           message:
-            'Most platforms recommend 15-60 seconds for optimal engagement. Maximum allowed length is 2 minutes.',
+            t('workspace.videoTooLongMessage'),
         });
       } else if (
         error?.message ===
@@ -1475,9 +1492,9 @@ export function ScanWorkspace({
         setBanner({
           tone: 'error',
           title:
-            'File too large',
+            t('workspace.fileTooLargeTitle'),
           message:
-            'Ads are typically under 1 GB. Please compress your video first.',
+            t('workspace.fileTooLargeMessage'),
         });
       } else if (
         error?.message ===
@@ -1486,9 +1503,9 @@ export function ScanWorkspace({
         setBanner({
           tone: 'error',
           title:
-            'Image too large',
+            t('workspace.imageTooLargeTitle'),
           message:
-            'Images must be 20 MB or smaller. Please compress the image and try again.',
+            t('workspace.imageTooLargeMessage'),
         });
       } else if (
         error?.message ===
@@ -1497,17 +1514,17 @@ export function ScanWorkspace({
         setBanner({
           tone: 'error',
           title:
-            'Invalid file type',
+            t('workspace.invalidTypeTitle'),
           message:
-            'Please upload a valid video (MP4, MOV, WebM) or image (PNG, JPG, GIF) file.',
+            t('workspace.invalidTypeMessage'),
         });
       } else {
         setBanner({
           tone: 'error',
           title:
-            'Corrupt file',
+            t('workspace.corruptTitle'),
           message:
-            "Your content seems to be corrupt or we don't support this file type. Please upload another file or convert this file into a supported format.",
+            t('workspace.corruptMessage'),
         });
       }
 
@@ -1800,7 +1817,7 @@ export function ScanWorkspace({
 
   async function runBatchCooldown(
     signal: AbortSignal,
-    messagePrefix: string
+    message: (count: number) => string
   ) {
     if (mountedRef.current) {
       setCanCancel(true);
@@ -1813,7 +1830,7 @@ export function ScanWorkspace({
       remaining--
     ) {
       publishScanProgress(
-        `${messagePrefix} ${remaining} second${remaining === 1 ? '' : 's'}...`,
+        message(remaining),
         'running'
       );
 
@@ -1910,11 +1927,11 @@ export function ScanWorkspace({
 
       const label =
         isBatch
-          ? `Creative ${creativeIndex + 1} of ${executionCreatives.length}`
-          : 'Your creative';
+          ? t('workspace.labelBatch', { index: creativeIndex + 1, total: executionCreatives.length })
+          : t('workspace.labelSingle');
 
       publishScanProgress(
-        `${label}: preparing ${creative.kind}...`,
+        t(`workspace.stepPrepare.${creative.kind}`, { label }),
         'preparing'
       );
 
@@ -1966,7 +1983,7 @@ export function ScanWorkspace({
             canAnalyzeAudio
           ) {
             publishScanProgress(
-              `${label}: preparing audio track...`,
+              t('workspace.stepAudio', { label }),
               'preparing'
             );
 
@@ -1987,7 +2004,7 @@ export function ScanWorkspace({
             // METADATA: blank GPS, device, dates, XMP and data tracks in the
             // file before it leaves the browser (lossless, frames untouched).
             publishScanProgress(
-              `${label}: removing metadata...`,
+              t('workspace.stepMetadata', { label }),
               'preparing'
             );
 
@@ -2002,7 +2019,7 @@ export function ScanWorkspace({
               let lastPublishedPercent = -1;
 
               publishScanProgress(
-                `${label}: uploading video...`,
+                t('workspace.stepUpload', { label }),
                 'preparing'
               );
 
@@ -2019,7 +2036,7 @@ export function ScanWorkspace({
                       ) {
                         lastPublishedPercent = percent;
                         publishScanProgress(
-                          `${label}: uploading video (${percent}%)...`,
+                          t('workspace.stepUploadPercent', { label, percent }),
                           'preparing'
                         );
                       }
@@ -2204,7 +2221,7 @@ for (
 
           try {
             publishScanProgress(
-              `${label}: analyzing against ${platform.toUpperCase()} policies...`,
+              t('workspace.stepAnalyze', { label, platform: platform.toUpperCase() }),
               'running'
             );
 
@@ -2305,7 +2322,7 @@ for (
               }
 
               publishScanProgress(
-                `${label}: queued at position ${response.position}. Waiting for your turn...`,
+                t('workspace.stepQueued', { label, position: response.position }),
                 'running'
               );
 
@@ -2314,7 +2331,7 @@ for (
                 signal,
                 (position) =>
                   publishScanProgress(
-                    `${label}: queued at position ${position}. Waiting for your turn...`,
+                    t('workspace.stepQueued', { label, position }),
                     'running'
                   )
               );
@@ -2329,7 +2346,7 @@ for (
                 );
 
               publishScanProgress(
-                `${label}: analyzing against ${platform.toUpperCase()} policies...`,
+                t('workspace.stepAnalyze', { label, platform: platform.toUpperCase() }),
                 'running'
               );
 
@@ -2441,7 +2458,7 @@ for (
 
               if (uploadId) {
                 publishScanProgress(
-                  `${label}: preparing results...`,
+                  t('workspace.stepResults', { label }),
                   'running'
                 );
 
@@ -2538,7 +2555,12 @@ for (
           ) {
             await runBatchCooldown(
               signal,
-              `${label}: next platform scan starting in`
+              (count) =>
+                t('workspace.cooldownPlatform', {
+                  label,
+                  count,
+                  seconds: t('workspace.seconds', { count }),
+                })
             );
           }
         }
@@ -2567,7 +2589,7 @@ for (
                 creativeScanIds,
               error:
                 creativeError
-                  ? 'One or more scans for this creative could not be completed.'
+                  ? t('workspace.creativeIncomplete')
                   : null,
             }
           );
@@ -2600,7 +2622,7 @@ for (
               status: 'error',
               scanIds: [],
               error:
-                'This creative could not be prepared or completed.',
+                t('workspace.creativeFailed'),
             }
           );
         }
@@ -2645,7 +2667,13 @@ for (
 
         await runBatchCooldown(
           signal,
-          `Scan ${creativeIndex + 1} of ${executionCreatives.length} complete. Next scan starting in`
+          (count) =>
+            t('workspace.cooldownCreative', {
+              index: creativeIndex + 1,
+              total: executionCreatives.length,
+              count,
+              seconds: t('workspace.seconds', { count }),
+            })
         );
       }
     }
@@ -2711,7 +2739,7 @@ for (
       data: { session },
     } = await supabase.auth.getSession();
     if (!session) {
-      setBanner({ tone: 'error', title: 'Not logged in', message: 'Please sign in to run a scan.' });
+      setBanner({ tone: 'error', title: t('workspace.notLoggedInTitle'), message: t('workspace.notLoggedInMessage') });
       return;
     }
 
@@ -2722,13 +2750,13 @@ for (
         tone: 'warning',
         title:
           trial.endReason === 'linked'
-            ? 'Free trial already used on this device or network'
-            : 'Your free trial has ended',
+            ? t('workspace.trialLinkedTitle')
+            : t('workspace.trialEndedTitle'),
         message:
           trial.endReason === 'linked'
-            ? 'Free trials are limited to one per person. Our automated systems found that this device or network has already used one. Subscribe to continue, or contact support from Settings if you think this is a mistake.'
-            : 'Subscribe to keep scanning.',
-        actionLabel: 'See plans',
+            ? t('workspace.trialLinkedMessage')
+            : t('workspace.trialEndedMessage'),
+        actionLabel: t('common.seePlans'),
         onAction: () => window.location.assign('/buy-scans'),
       });
       return;
@@ -2741,11 +2769,11 @@ for (
       setBanner({
         tone: 'warning',
         title:
-          'Paid plan required',
+          t('workspace.paidPlanTitle'),
         message:
-          'Batch scanning is available on paid plans only.',
+          t('workspace.batchPaidOnlyMessage'),
         actionLabel:
-          'Upgrade plan',
+          t('common.upgradePlan'),
         onAction: () =>
           window.location.assign(
             '/buy-scans'
@@ -2761,9 +2789,9 @@ for (
       setBanner({
         tone: 'warning',
         title:
-          'Choose target platforms',
+          t('workspace.choosePlatformsTitle'),
         message:
-          'Every creative needs at least one target platform before analysis can start.',
+          t('workspace.choosePlatformsMessage'),
       });
 
       return;
@@ -2776,13 +2804,13 @@ for (
       setBanner({
         tone: 'warning',
         title:
-          'Not enough scans',
+          t('workspace.notEnoughTitle'),
         message:
           creatives.length > 1
-            ? `This batch requires ${totalCost} scans. You have ${scansRemaining} remaining. Reduce the selected platforms, use Regular Scan where appropriate, or upgrade your plan.`
-            : `This scan requires ${totalCost} scan${totalCost === 1 ? '' : 's'}. You have ${scansRemaining} remaining.`,
+            ? t('workspace.notEnoughBatch', { cost: totalCost, remaining: scansRemaining })
+            : t('workspace.notEnoughSingle', { count: totalCost, remaining: scansRemaining }),
         actionLabel:
-          'Upgrade plan',
+          t('common.upgradePlan'),
         onAction: () =>
           window.location.assign(
             '/buy-scans'
@@ -2824,7 +2852,7 @@ for (
 
     const operationId =
       beginBackgroundScan(
-        'Preparing analysis...',
+        t('workspace.preparingAnalysis'),
         initialBatchItems
       );
 
@@ -2870,7 +2898,7 @@ for (
         if (mountedRef.current) {
           setBanner({
             tone: 'error',
-            title: 'Analysis cancelled',
+            title: t('workspace.cancelledTitle'),
             message: '',
           });
         }
@@ -2890,7 +2918,7 @@ for (
             operationId,
             nextBanner.title,
             nextBanner.message ||
-              'Something went wrong. Please try again.'
+              t('common.somethingWrong')
           );
         }
 
@@ -2937,41 +2965,43 @@ for (
       if (isDuplicateScanError) {
         recordFailure({
           tone: 'error',
-          title: 'One scan at a time',
-          message: 'You already have a scan in progress. Please wait for it to finish before starting another.',
+          title: t('workspace.duplicateTitle'),
+          message: t('workspace.duplicateMessage'),
         });
       } else if (isTrialError) {
         markTrialEnded();
         recordFailure({
           tone: 'warning',
           title: message.includes('already used a free trial')
-            ? 'Free trial already used on this device or network'
-            : 'Your free trial has ended',
-          message,
-          actionLabel: 'See plans',
+            ? t('workspace.trialLinkedTitle')
+            : t('workspace.trialEndedTitle'),
+          message: message.includes('already used a free trial')
+            ? serverMessage(message, 'workspace.trialLinkedMessage')
+            : serverMessage(message, 'workspace.trialEndedMessage'),
+          actionLabel: t('common.seePlans'),
           onAction: () => window.location.assign('/buy-scans'),
         });
       } else if (isSharedQuotaError) {
         setSharedQuotaBlocked(true);
         recordFailure({
           tone: 'warning',
-          title: 'Free scans already used on this device or network',
-          message: 'The free scans for this device or network have been used up. Upgrade to keep scanning.',
-          actionLabel: 'Upgrade plan',
+          title: t('workspace.sharedTitle'),
+          message: t('workspace.sharedMessage'),
+          actionLabel: t('common.upgradePlan'),
           onAction: () => window.location.assign('/buy-scans'),
         });
       } else if (isRateLimitError) {
         recordFailure({
           tone: 'warning',
-          title: 'Scan limit reached',
-          message,
-          actionLabel: 'Buy tokens',
+          title: t('workspace.limitTitle'),
+          message: serverMessage(message, 'workspace.limitMessage'),
+          actionLabel: t('workspace.buyScans'),
           onAction: () => window.location.assign('/buy-scans'),
         });
       } else if (isAccountFlaggedError) {
         markAccountLocked();
         const notifiedDate = profile?.last_notified_at
-          ? new Date(profile.last_notified_at).toLocaleDateString(undefined, {
+          ? new Date(profile.last_notified_at).toLocaleDateString(locale, {
               month: 'long',
               day: 'numeric',
               year: 'numeric',
@@ -2979,49 +3009,49 @@ for (
           : null;
         recordFailure({
           tone: 'warning',
-          title: 'Action required',
-          message: `We've paused scanning on this account pending a policy review. ${
-            notifiedDate
-              ? `We sent an email to both account emails with further instruction on ${notifiedDate}.`
-              : 'Check your email for details.'
-          }`,
-          actionLabel: 'Upgrade plan',
+          title: t('common.actionRequired'),
+          message: t('workspace.flaggedMessage', {
+            detail: notifiedDate
+              ? t('workspace.flaggedEmailed', { date: notifiedDate })
+              : t('workspace.flaggedCheckEmail'),
+          }),
+          actionLabel: t('common.upgradePlan'),
           onAction: () => window.location.assign('/buy-scans'),
         });
       } else if (isAuthError) {
         recordFailure({
           tone: 'error',
-          title: 'Session expired',
-          message: 'Your session has expired. Please sign out and sign in again.',
+          title: t('workspace.sessionTitle'),
+          message: t('workspace.sessionMessage'),
         });
       } else if (isTokenError) {
         recordFailure({
           tone: 'warning',
-          title: 'Out of tokens',
-          message: 'You have no tokens remaining. Purchase more to continue scanning.',
-          actionLabel: 'Buy tokens',
+          title: t('workspace.outOfTokensTitle'),
+          message: t('workspace.outOfTokensMessage'),
+          actionLabel: t('workspace.buyScans'),
           onAction: () => window.location.assign('/buy-scans'),
         });
       } else if (isCorruptionError) {
         recordFailure({
           tone: 'error',
-          title: 'Corrupt file',
+          title: t('workspace.corruptTitle'),
           message:
-            "Your content seems to be corrupt or we don't support this file type. Please upload another file or convert this file into a supported format.",
+            t('workspace.corruptMessage'),
         });
       } else if (isParseError) {
         recordFailure({
           tone: 'error',
-          title: 'Analysis error',
+          title: t('workspace.parseTitle'),
           message:
-            'We returned an invalid response. This may be due to complex content or a temporary issue. Please try again or contact support if this persists.',
+            t('workspace.parseMessage'),
         });
       } else if (isAudioLockedError) {
         recordFailure({
           tone: 'warning',
-          title: 'Paid plan required',
-          message: 'Audio analysis is available on paid plans only. Upgrade to analyze spoken claims in your ads.',
-          actionLabel: 'Upgrade plan',
+          title: t('workspace.paidPlanTitle'),
+          message: t('workspace.audioPaidMessage'),
+          actionLabel: t('common.upgradePlan'),
           onAction: () => window.location.assign('/buy-scans'),
         });
       } else if (
@@ -3030,11 +3060,11 @@ for (
         recordFailure({
           tone: 'warning',
           title:
-            'Paid plan required',
+            t('workspace.paidPlanTitle'),
           message:
-            'Batch scanning is available on paid plans only.',
+            t('workspace.batchPaidOnlyMessage'),
           actionLabel:
-            'Upgrade plan',
+            t('common.upgradePlan'),
           onAction: () =>
             window.location.assign(
               '/buy-scans'
@@ -3046,19 +3076,19 @@ for (
         recordFailure({
           tone: 'error',
           title:
-            'Batch could not start',
+            t('workspace.batchStartTitle'),
           message:
-            'The batch could not be validated. Please start a new batch and try again.',
+            t('workspace.batchStartMessage'),
         });
       } else {
         const message =
           error instanceof Error && error.message
             ? error.message
-            : 'Something went wrong. Please try again or contact support.';
+            : t('workspace.failedMessage');
 
         recordFailure({
           tone: 'error',
-          title: 'Analysis failed',
+          title: t('workspace.failedTitle'),
           message,
         });
       }
@@ -3168,7 +3198,7 @@ function renderViolationCard(
   const location = v.timestamps?.length
     ? `⏱ ${v.timestamps.join(', ')}`
     : v.frames?.length
-    ? `Frames: ${v.frames.join(', ')}`
+    ? t('common.framesLine', { frames: v.frames.join(', ') })
     : null;
 
   return (
@@ -3192,15 +3222,15 @@ function renderViolationCard(
           {v.editingWorkaround && (
             <details className="mt-1.5">
               <summary className="cursor-pointer text-primary font-medium">
-                Can't reshoot? Try these editing fixes instead
+                {t('common.canReshoot')}
               </summary>
               <div className="mt-1 text-muted-foreground">└─ {v.editingWorkaround}</div>
             </details>
           )}
         </div>
       )}
-      <div className="text-xs text-muted-foreground mt-1.5 capitalize">
-        Severity: {v.severity || 'medium'}
+      <div className="text-xs text-muted-foreground mt-1.5 first-letter:uppercase">
+        {t('common.severityLine', { level: severityLabel(t, v.severity) })}
       </div>
     </div>
   );
@@ -3289,7 +3319,7 @@ const activeResultOption =
                     htmlFor="creative-url"
                     className="block text-sm font-semibold text-foreground mb-2"
                   >
-                    Paste a video or image URL
+                    {t('workspace.pasteUrl')}
                   </label>
 
                   <div className="flex flex-col sm:flex-row gap-2">
@@ -3330,29 +3360,29 @@ const activeResultOption =
                       className="rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       {resolvingUrl
-                        ? 'Checking...'
-                        : 'Add URL'}
+                        ? t('workspace.checking')
+                        : t('workspace.addUrl')}
                     </button>
                   </div>
                 </div>
 
                 <p className="font-medium text-foreground">
                   {canBatchScan
-                    ? 'Drop up to 5 videos or images here, or click to browse'
-                    : 'Drop a video or image here, or click to browse'}
+                    ? t('workspace.dropMany')
+                    : t('workspace.dropOne')}
                 </p>
 
                 <p className="text-sm text-muted-foreground mt-1">
-                  Supported: MP4, MOV, WebM, PNG, JPG, GIF
+                  {t('workspace.supported')}
                 </p>
 
                 <p className="text-xs text-muted-foreground mt-1">
-                  For best results, use videos at 720p or higher.
+                  {t('workspace.bestResults')}
                 </p>
 
                 {!canBatchScan && (
                   <p className="text-xs text-muted-foreground mt-2">
-                    Batch scanning is available on paid plans.
+                    {t('workspace.batchPaidOnly')}
                   </p>
                 )}
               </div>
@@ -3415,12 +3445,12 @@ const activeResultOption =
 
                             <p className="text-xs text-muted-foreground">
                               {isVideoCreative(creative)
-                                ? 'Video'
-                                : 'Image'}
+                                ? t('workspace.kindVideo')
+                                : t('workspace.kindImage')}
 
                               {creatives.length >
                                 1 &&
-                                ` · Batch position ${executionPosition}`}
+                                t('workspace.batchPosition', { position: executionPosition })}
                             </p>
                           </div>
 
@@ -3432,7 +3462,7 @@ const activeResultOption =
                               )
                             }
                             className="text-muted-foreground hover:text-foreground text-lg leading-none px-2"
-                            aria-label={`Remove ${creative.displayName}`}
+                            aria-label={t('workspace.remove', { name: creative.displayName })}
                           >
                             ×
                           </button>
@@ -3444,7 +3474,7 @@ const activeResultOption =
                   {creatives.length >
                     1 && (
                     <p className="text-xs text-muted-foreground">
-                      Images are processed before videos. Batch position follows execution order.
+                      {t('workspace.executionOrder')}
                     </p>
                   )}
                 </div>
@@ -3453,7 +3483,7 @@ const activeResultOption =
 <div>
   <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
     <p className="text-sm font-semibold">
-      Target Platform
+      {t('workspace.targetPlatform')}
     </p>
 
     {creatives.length > 1 && (
@@ -3492,7 +3522,7 @@ const activeResultOption =
           }
           className="px-2.5 py-1.5 rounded-lg border border-border text-xs font-semibold hover:bg-secondary disabled:opacity-50"
         >
-          Apply platform to all
+          {t('workspace.applyPlatformAll')}
         </button>
       </div>
     )}
@@ -3552,7 +3582,7 @@ const activeResultOption =
   </div>
 
   <p className="text-xs text-muted-foreground mt-2">
-    Choose one target platform per creative.
+    {t('workspace.onePlatform')}
   </p>
 </div>
 
@@ -3607,14 +3637,14 @@ const activeResultOption =
                           }
                           className="px-2.5 py-1.5 rounded-lg border border-border text-xs font-semibold hover:bg-secondary"
                         >
-                          Apply video settings to all
+                          {t('workspace.applyVideoAll')}
                         </button>
                       </div>
                     )}
 
                     <div>
                       <p className="text-sm font-semibold mb-2">
-                        Scan Type
+                        {t('workspace.scanType')}
                       </p>
 
                       <div className="space-y-2">
@@ -3637,11 +3667,11 @@ const activeResultOption =
 
                           <span>
                             <span className="block font-medium text-sm">
-                              Regular Scan
+                              {t('workspace.regularScan')}
                             </span>
 
                             <span className="block text-xs text-muted-foreground">
-                              Fast and optimized for standard commercials, "talking head" videos, and VSLs
+                              {t('workspace.regularScanHelp')}
                             </span>
                           </span>
                         </label>
@@ -3674,17 +3704,17 @@ const activeResultOption =
 
                           <span>
                             <span className="block font-medium text-sm">
-                              Deep Scan
+                              {t('workspace.deepScan')}
 
                               {!canDeepScan && (
                                 <span className="ml-1 text-[10px] font-semibold uppercase tracking-wide text-primary bg-primary/10 px-1.5 py-0.5 rounded">
-                                  Paid plan required
+                                  {t('workspace.paidRequired')}
                                 </span>
                               )}
                             </span>
 
                             <span className="block text-xs text-muted-foreground">
-                              Costs 2 scans and takes longer. We analyze your ad more carefully, step by step, to catch subtler issues a Regular scan can miss.
+                              {t('workspace.deepScanHelp')}
                             </span>
                           </span>
                         </label>
@@ -3723,16 +3753,16 @@ const activeResultOption =
                       />
 
                       <span className="font-medium">
-                        Analyze Audio Content
+                        {t('workspace.analyzeAudio')}
 
                         {!canAnalyzeAudio && (
                           <span className="ml-1 text-[10px] font-semibold uppercase tracking-wide text-primary bg-primary/10 px-1.5 py-0.5 rounded">
-                            Paid plan required
+                            {t('workspace.paidRequired')}
                           </span>
                         )}
                         {selectedVideoIsUrl && (
                           <span className="ml-1 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground bg-secondary px-1.5 py-0.5 rounded">
-                            File upload only
+                            {t('workspace.fileUploadOnly')}
                           </span>
                         )}
                       </span>
@@ -3782,28 +3812,23 @@ const activeResultOption =
               <>
                 <div className="flex items-center justify-between text-sm">
                   <span className="font-medium">
-                    Scan cost:{' '}
+                    {t('workspace.scanCost')}{' '}
                     <strong>
-                      {totalCost}{' '}
-                      scan
-                      {totalCost === 1
-                        ? ''
-                        : 's'}
+                      {t('workspace.scanCount', { count: totalCost })}
                     </strong>
                   </span>
 
                   {accountBlocked ? (
                     <span className="font-semibold text-red-700 dark:text-red-400">
-                      Action required
+                      {t('common.actionRequired')}
                     </span>
                   ) : sharedQuotaBlocked ? (
                     <span className="font-semibold text-red-700 dark:text-red-400">
-                      0 remaining (shared on this device or network)
+                      {t('workspace.sharedZero')}
                     </span>
                   ) : (
                     <span className="text-muted-foreground">
-                      {scansRemaining}{' '}
-                      remaining
+                      {t('workspace.remaining', { count: scansRemaining })}
                     </span>
                   )}
                 </div>
@@ -3819,8 +3844,8 @@ const activeResultOption =
                   id="Philippians 4:13" className="w-full bg-primary text-primary-foreground py-3 rounded-lg font-semibold hover:bg-primary/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {creatives.length > 1
-                    ? 'Analyze Batch'
-                    : 'Analyze Ad'}
+                    ? t('workspace.analyzeBatch')
+                    : t('workspace.analyzeAd')}
                 </button>
               </>
             )}
@@ -3834,31 +3859,29 @@ const activeResultOption =
               <h3 className="font-bold">
                 {backgroundScan.batchItems
                  .length > 1
-                 ? 'Analyzing Your Batch...'
-                 : 'Analyzing Your Ad...'}
+                 ? t('workspace.analyzingBatch')
+                 : t('workspace.analyzingAd')}
               </h3>
               {canCancel && (
                 <button
                   onClick={handleCancelAnalysis}
                   className="px-3 py-1.5 text-sm rounded-lg border border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-colors"
                 >
-                  Cancel
+                  {t('common.cancel')}
                 </button>
               )}
             </div>
             <div className="w-10 h-10 border-4 border-primary border-t-transparent rounded-full animate-spin mb-4" />
             <p className="text-sm font-medium">{progressText}</p>
             <p className="text-xs text-muted-foreground mt-2 max-w-lg">
-              Scan in progress, keep this tab open, do not refresh the page.
-              It is safe to leave this page, your
-              results will be ready shortly.
+              {t('workspace.keepTabOpen')}
             </p>
             {!canCancel && (
               <p className="text-xs text-muted-foreground mt-2">
-                Your scan is now running and can no longer be cancelled.
+                {t('workspace.noLongerCancellable')}
               </p>
             )}
-            <p className="text-xs text-muted-foreground mt-1">Elapsed: {elapsedSeconds}s</p>
+            <p className="text-xs text-muted-foreground mt-1">{t('workspace.elapsed', { seconds: elapsedSeconds })}</p>
           </div>
         )}
 
@@ -3866,12 +3889,12 @@ const activeResultOption =
         {results && !isAnalyzing && (
           <div className="space-y-5">
             <div className="flex items-center justify-between">
-              <h3 className="font-bold">Analysis Results</h3>
+              <h3 className="font-bold">{t('workspace.resultsTitle')}</h3>
               <button
                 onClick={resetForNewScan}
                 className="px-3 py-1.5 text-sm rounded-lg border border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-colors"
               >
-                New Scan
+                {t('workspace.newScan')}
               </button>
             </div>
 
@@ -3913,18 +3936,14 @@ const activeResultOption =
                 </div>
 
                 <p className="text-xs text-muted-foreground">
-                  {
-                    backgroundScan.batchItems.filter(
+                  {t('workspace.batchSummary', {
+                    done: backgroundScan.batchItems.filter(
                       (item) =>
                         item.status ===
                         'success'
-                    ).length
-                  }{' '}
-                  of{' '}
-                  {
-                    backgroundScan.batchItems.length
-                  }{' '}
-                  creatives completed without errors.
+                    ).length,
+                    total: backgroundScan.batchItems.length,
+                  })}
                 </p>
               </>
             )}
@@ -3934,7 +3953,7 @@ const activeResultOption =
               'error' && (
               <div className="p-3 rounded-lg border border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-900/20 text-sm text-red-800 dark:text-red-400">
                 {activeResultOption.error ||
-                  'One or more scans for this creative could not be completed.'}
+                  t('workspace.creativeIncomplete')}
               </div>
             )}
             
@@ -3973,7 +3992,7 @@ const activeResultOption =
                   <div className="flex items-center justify-between mb-3">
                     <span className="font-semibold uppercase text-sm">{r.platform}</span>
                     <span className={`px-2.5 py-1 rounded-full text-xs font-semibold ${riskColorClass}`}>
-                      {r.riskLevel}
+                      {riskLabel(t, r.riskClass)}
                     </span>
                   </div>
 
@@ -3986,18 +4005,18 @@ const activeResultOption =
                   {r.processedViolations.length === 0 ? (
                     <div className="flex items-center gap-2 text-green-700 dark:text-green-400 text-sm font-medium">
                       <span>✓</span>
-                      <span>No violations detected for this platform!</span>
+                      <span>{t('common.noViolationsPlatform')}</span>
                     </div>
                   ) : visualViolations.length === 0 ? (
                     <div className="flex items-center gap-2 text-green-700 dark:text-green-400 text-sm font-medium">
                       <span>✓</span>
-                      <span>No visual violations detected.</span>
+                      <span>{t('workspace.noVisual')}</span>
                     </div>
                   ) : (
                     <div className="space-y-4">
                       {Object.entries(grouped).map(([type, violations]) => (
                         <div key={type}>
-                          <p className="text-sm font-semibold mb-2">{type}</p>
+                          <p className="text-sm font-semibold mb-2">{groupLabel(t, type)}</p>
                           <div className="space-y-2">
                             {violations.map((v, idx) => renderViolationCard(r, v, idx, true))}
                           </div>
@@ -4008,7 +4027,7 @@ const activeResultOption =
 
                   {showAudioBox && (
                     <section
-                      aria-label="Audio analysis"
+                      aria-label={t('workspace.audioRegion')}
                       className="mt-4 border border-border rounded-lg p-4"
                     >
                       <div className="flex items-center gap-1.5 text-sm font-semibold">
@@ -4026,10 +4045,10 @@ const activeResultOption =
                           <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
                           <line x1="12" x2="12" y1="19" y2="22" />
                         </svg>
-                        <span>Audio</span>
+                        <span>{t('workspace.audioTitle')}</span>
                       </div>
                       <p className="text-xs text-muted-foreground mt-0.5 mb-3">
-                        What&apos;s said in your ad, checked against the same policies.
+                        {t('workspace.audioHelp')}
                       </p>
 
                       {r.audioNote && (
@@ -4042,14 +4061,14 @@ const activeResultOption =
                         !r.audioNote && (
                           <div className="flex items-center gap-2 text-green-700 dark:text-green-400 text-sm font-medium">
                             <span>✓</span>
-                            <span>No audio violations detected.</span>
+                            <span>{t('workspace.noAudio')}</span>
                           </div>
                         )
                       ) : (
                         <div className="space-y-4">
                           {Object.entries(groupedAudio).map(([type, violations]) => (
                             <div key={type}>
-                              <p className="text-sm font-semibold mb-2">{type}</p>
+                              <p className="text-sm font-semibold mb-2">{groupLabel(t, type)}</p>
                               <div className="space-y-2">
                                 {violations.map((v, idx) => renderViolationCard(r, v, idx, false))}
                               </div>

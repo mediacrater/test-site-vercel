@@ -18,6 +18,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { useTrialState } from '@/lib/mediacrater/useTrialState';
+import { useI18n } from '@/lib/i18n/use-i18n';
 
 const DISMISS_KEY = 'mc_trial_ended_dialog_dismissed';
 const QUIET_PATHS = ['/buy-scans', '/settings'];
@@ -42,6 +43,7 @@ export function TrialEndedDialog() {
   const trial = useTrialState();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const { t } = useI18n();
 
   const eligible =
     trial.phase === 'ended' && trial.endedAtLoad && !QUIET_PATHS.includes(pathname || '');
@@ -62,12 +64,10 @@ export function TrialEndedDialog() {
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle>
-            {linked ? 'A free trial was already used here' : 'Your free trial has ended'}
+            {linked ? t('trial.dialogLinkedTitle') : t('trial.dialogEndedTitle')}
           </DialogTitle>
           <DialogDescription>
-            {linked
-              ? 'Free trials are limited to one per person. Our automated systems found that this device or network has already used one. Subscribe to continue, or contact support from Settings if you think this is a mistake.'
-              : 'Subscribe to keep scanning your ads against platform policies.'}
+            {linked ? t('trial.dialogLinkedBody') : t('trial.dialogEndedBody')}
           </DialogDescription>
         </DialogHeader>
         <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2 pt-2">
@@ -76,14 +76,14 @@ export function TrialEndedDialog() {
             onClick={close}
             className="px-4 py-2 rounded-lg border border-border text-sm font-semibold hover:bg-secondary transition-colors"
           >
-            Not now
+            {t('common.notNow')}
           </button>
           <Link
             href="/buy-scans"
             onClick={rememberDismissed}
             className="px-4 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-semibold text-center hover:opacity-90 transition-opacity"
           >
-            See plans
+            {t('common.seePlans')}
           </Link>
         </div>
       </DialogContent>

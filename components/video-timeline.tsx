@@ -14,6 +14,8 @@ import {
   violationTimestamps,
 } from '@/lib/mediacrater/evidenceFrames';
 import type { Violation } from '@/lib/mediacrater/scoreCalculator';
+import { useI18n } from '@/lib/i18n/use-i18n';
+import { severityLabel } from '@/lib/i18n/scan-labels';
 
 // Seconds before a marker's timestamp to land on when it is clicked.
 // 0 = exactly the cited moment. Set to 1 for a short lead-in.
@@ -122,6 +124,7 @@ export function VideoTimeline({
   violations: Violation[];
   onSelectViolation: (violationIndex: number) => void;
 }) {
+  const { t } = useI18n();
   const wrapperRef = useRef<HTMLDivElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const trackRef = useRef<HTMLDivElement | null>(null);
@@ -309,7 +312,7 @@ export function VideoTimeline({
         <button
           type="button"
           onClick={togglePlay}
-          aria-label={playing ? 'Pause' : 'Play'}
+          aria-label={playing ? t('timeline.pause') : t('timeline.play')}
           className="shrink-0 rounded-full p-1.5 hover:bg-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         >
           {playing ? <Pause className="size-5" /> : <Play className="size-5" />}
@@ -324,7 +327,7 @@ export function VideoTimeline({
             ref={trackRef}
             role="slider"
             tabIndex={0}
-            aria-label="Video timeline"
+            aria-label={t('timeline.track')}
             aria-valuemin={0}
             aria-valuemax={Math.round(duration)}
             aria-valuenow={Math.round(currentTime)}
@@ -378,7 +381,7 @@ export function VideoTimeline({
           {markers.map((marker, markerIndex) => {
             const percent = (marker.time / duration) * 100;
             const titles = marker.violationIndexes
-              .map((index) => violations[index].type || 'Violation')
+              .map((index) => violations[index].type || t('common.violation'))
               .join(', ');
 
             return (
@@ -386,7 +389,7 @@ export function VideoTimeline({
                 key={`${marker.time}-${markerIndex}`}
                 type="button"
                 onClick={() => handleMarkerClick(markerIndex)}
-                aria-label={`Violation at ${formatClock(marker.time)}: ${titles}`}
+                aria-label={t('timeline.markerLabel', { time: formatClock(marker.time), titles })}
                 aria-expanded={openMarker === markerIndex}
                 className="group absolute top-1/2 z-10 flex h-8 w-4 -translate-x-1/2 -translate-y-1/2 items-center justify-center focus:outline-none"
                 style={{ left: `${percent}%` }}
@@ -425,10 +428,10 @@ export function VideoTimeline({
                     />
                     <span className="min-w-0 p-2">
                       <span className="block text-xs font-semibold leading-snug">
-                        {violation.type || 'Violation'}
+                        {violation.type || t('common.violation')}
                       </span>
-                      <span className="block text-[10px] capitalize text-muted-foreground">
-                        {severity} severity · {formatClock(open.time)}
+                      <span className="block text-[10px] text-muted-foreground first-letter:uppercase">
+                        {t('timeline.markerSeverity', { severity: severityLabel(t, severity), time: formatClock(open.time) })}
                       </span>
                     </span>
                   </button>
@@ -442,7 +445,7 @@ export function VideoTimeline({
           <button
             type="button"
             onClick={toggleMute}
-            aria-label={soundOff ? 'Unmute' : 'Mute'}
+            aria-label={soundOff ? t('timeline.unmute') : t('timeline.mute')}
             className="rounded-full p-1.5 hover:bg-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             {soundOff ? <VolumeX className="size-5" /> : <Volume2 className="size-5" />}
@@ -456,7 +459,7 @@ export function VideoTimeline({
               step={0.05}
               value={sliderValue}
               onChange={(event) => handleVolumeChange(Number(event.target.value))}
-              aria-label="Volume"
+              aria-label={t('timeline.volume')}
               aria-valuetext={`${Math.round(sliderValue * 100)}%`}
               className="hidden h-1.5 w-20 cursor-pointer accent-primary sm:block"
             />
@@ -465,14 +468,14 @@ export function VideoTimeline({
       </div>
 
       <p className="text-xs italic text-muted-foreground">
-        Refreshing the page after receiving your results will result in loss of video playback features and cannot be recovered. Scan results below will persist until you close this tab or click &quot;New Scan&quot; in the top right.{' '}
+        {t('timeline.refreshNote')}{' '}
         <a
           href="/privacy"
           target="_blank"
           rel="noopener noreferrer"
           className="font-medium underline underline-offset-2 hover:text-foreground"
         >
-          Why do we do this? ↗
+          {t('timeline.whyLink')}
         </a>
       </p>
     </div>

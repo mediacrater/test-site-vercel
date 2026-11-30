@@ -11,6 +11,9 @@
 //     tour can point at them. No visual change.
 //   - the Video tutorial link's address had "&t?utm_source=dashboard", which
 //     is not a valid parameter. Now "&utm_source=dashboard".
+//
+// CHANGES (language): labels come from lib/i18n (labelKey). The onboarding
+// item is placed by its message key now, not by matching the English label.
 
 import Link from 'next/link';
 import Image from 'next/image';
@@ -48,9 +51,12 @@ import {
   type BackgroundScanState,
 } from '@/lib/mediacrater/backgroundScanStore';
 
+import { useI18n } from '@/lib/i18n/use-i18n';
+import type { MessageKey } from '@/lib/i18n/translate';
+
 interface NavItem {
   href: string;
-  label: string;
+  labelKey: MessageKey;
   icon: LucideIcon;
   /** Opens in a new tab. */
   external?: boolean;
@@ -61,24 +67,24 @@ interface NavItem {
 const NAV_ITEMS: NavItem[] = [
   {
     href: '/dashboard',
-    label: 'Dashboard',
+    labelKey: 'nav.dashboard',
     icon: LayoutDashboard,
   },
   {
     href: '/scan-history',
-    label: 'Scan History',
+    labelKey: 'nav.scanHistory',
     icon: History,
     tour: 'nav-history',
   },
   {
     href: 'https://www.youtube.com/watch?v=t8k6-XgiBig&utm_source=dashboard',
-    label: 'Video tutorial',
+    labelKey: 'nav.videoTutorial',
     icon: Play,
     external: true,
   },
   {
     href: '/settings',
-    label: 'Settings',
+    labelKey: 'nav.settings',
     icon: SettingsIcon,
     tour: 'nav-settings',
   },
@@ -87,7 +93,7 @@ const NAV_ITEMS: NavItem[] = [
 // Shown only until onboarding is completed. Sits right after "Video tutorial".
 const ONBOARDING_NAV_ITEM: NavItem = {
   href: '/onboarding',
-  label: 'Onboarding',
+  labelKey: 'nav.onboarding',
   icon: ClipboardList,
 };
 
@@ -96,11 +102,13 @@ function DashboardScanStatus({
 }: {
   scan: BackgroundScanState;
 }) {
+  const { t } = useI18n();
+
   if ((scan.batchItems?.length ?? 0) > 1) {
     return (
       <span
         className="ml-auto inline-flex items-center gap-1.5"
-        aria-label="Batch scan status"
+        aria-label={t('sidebar.batchStatus')}
       >
         {(scan.batchItems ?? []).map((item) => {
           if (item.status === 'processing') {
@@ -108,7 +116,7 @@ function DashboardScanStatus({
               <Loader2
                 key={item.creativeId}
                 className="w-3.5 h-3.5 animate-spin text-primary"
-                aria-label={`Batch position ${item.batchPosition} processing`}
+                aria-label={t('sidebar.batchProcessing', { position: item.batchPosition })}
               />
             );
           }
@@ -118,7 +126,7 @@ function DashboardScanStatus({
               <CheckCircle2
                 key={item.creativeId}
                 className="w-3.5 h-3.5 text-green-600 dark:text-green-400"
-                aria-label={`Batch position ${item.batchPosition} complete`}
+                aria-label={t('sidebar.batchComplete', { position: item.batchPosition })}
               />
             );
           }
@@ -128,7 +136,7 @@ function DashboardScanStatus({
               <XCircle
                 key={item.creativeId}
                 className="w-3.5 h-3.5 text-red-600 dark:text-red-400"
-                aria-label={`Batch position ${item.batchPosition} failed`}
+                aria-label={t('sidebar.batchFailed', { position: item.batchPosition })}
               />
             );
           }
@@ -143,8 +151,8 @@ function DashboardScanStatus({
               }
               aria-label={
                 item.status === 'cooldown'
-                  ? `Batch position ${item.batchPosition} waiting for cooldown`
-                  : `Batch position ${item.batchPosition} queued`
+                  ? t('sidebar.batchCooldown', { position: item.batchPosition })
+                  : t('sidebar.batchQueued', { position: item.batchPosition })
               }
             />
           );
@@ -160,8 +168,8 @@ function DashboardScanStatus({
     return (
       <span
         className="ml-auto inline-flex items-center text-primary"
-        title="Scan in progress"
-        aria-label="Scan in progress"
+        title={t('sidebar.scanInProgress')}
+        aria-label={t('sidebar.scanInProgress')}
       >
         <Loader2
           className="w-4 h-4 animate-spin"
@@ -175,8 +183,8 @@ function DashboardScanStatus({
     return (
       <span
         className="ml-auto inline-flex items-center text-green-600 dark:text-green-400"
-        title="Scan complete"
-        aria-label="Scan complete"
+        title={t('sidebar.scanComplete')}
+        aria-label={t('sidebar.scanComplete')}
       >
         <CheckCircle2
           className="w-4 h-4"
@@ -190,8 +198,8 @@ function DashboardScanStatus({
     return (
       <span
         className="ml-auto inline-flex items-center text-red-600 dark:text-red-400"
-        title="Scan failed"
-        aria-label="Scan failed"
+        title={t('sidebar.scanFailed')}
+        aria-label={t('sidebar.scanFailed')}
       >
         <XCircle
           className="w-4 h-4"
@@ -225,10 +233,12 @@ export function AppSidebar() {
   const onboarding =
     useOnboardingRow();
 
+  const { t } = useI18n();
+
   const navItems: NavItem[] =
     shouldShowOnboardingNavItem(onboarding)
       ? NAV_ITEMS.flatMap((item) =>
-          item.label === 'Video tutorial'
+          item.labelKey === 'nav.videoTutorial'
             ? [item, ONBOARDING_NAV_ITEM]
             : [item]
         )
@@ -295,7 +305,7 @@ export function AppSidebar() {
                     aria-hidden="true"
                   />
                   <span>
-                    {item.label}
+                    {t(item.labelKey)}
                   </span>
                 </a>
               );
@@ -314,7 +324,7 @@ export function AppSidebar() {
                 />
 
                 <span>
-                  {item.label}
+                  {t(item.labelKey)}
                 </span>
 
                 {item.href ===

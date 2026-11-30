@@ -4,6 +4,9 @@
 // whose response is cut off (Cloudflare's 100-second limit, while a deep scan
 // is still thinking) is recovered from the saved scan instead of failing with
 // "Failed to fetch". See scanRecovery.ts.
+//
+// LANGUAGE: URL scans send `language` like the upload scans (scanApi.ts), so
+// AI results come back in the language picked in the app.
 
 import { supabase } from '@/lib/mediacrater/supabaseClient';
 import {
@@ -13,6 +16,7 @@ import {
   SCAN_LOST_MESSAGE,
   waitForSavedScan,
 } from './scanRecovery';
+import { getLanguage } from '@/lib/i18n/language-store';
 
 const API_BASE_URL =
   process.env.NEXT_PUBLIC_VPS_API_URL || '';
@@ -169,6 +173,7 @@ export async function scanVideoUrl(
       fileName,
       analyzeAudio:
         Boolean(analyzeAudio),
+      language: getLanguage(),
       ...batchMeta,
     },
     signal,
@@ -195,6 +200,7 @@ export async function scanImageUrl(
       scanId,
       thumbnailUrl,
       fileName,
+      language: getLanguage(),
       ...batchMeta,
     },
     signal,

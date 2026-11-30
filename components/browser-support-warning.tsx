@@ -21,6 +21,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
+import { useI18n } from '@/lib/i18n/use-i18n';
 
 const DISMISS_KEY = 'mc_browser_warning_dismissed_v1';
 
@@ -95,6 +96,7 @@ function rememberDismissal() {
 }
 
 export function BrowserSupportWarning() {
+  const { t } = useI18n();
   const [open, setOpen] = useState(false);
   const [missingApis, setMissingApis] = useState(false);
   const [hiddenIcons, setHiddenIcons] = useState<Set<string>>(() => new Set());
@@ -119,12 +121,10 @@ export function BrowserSupportWarning() {
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Your browser may not be fully supported</DialogTitle>
+          <DialogTitle>{t('browser.title')}</DialogTitle>
           <DialogDescription className="pt-1 text-sm">
-            {missingApis
-              ? "Scans are processed in your browser, and this browser is missing features they need (Canvas or Web Audio). Scans may fail or skip audio."
-              : "Scans are processed in your browser, and we haven't tested them on this one. Scans may fail or results may be incomplete."}{' '}
-            For the most reliable results, use one of these browsers:
+            {missingApis ? t('browser.missingApis') : t('browser.untested')}{' '}
+            {t('browser.useThese')}
           </DialogDescription>
         </DialogHeader>
 
@@ -156,7 +156,7 @@ export function BrowserSupportWarning() {
         </ul>
 
         <p className="text-xs text-muted-foreground">
-          Edge, Opera, Vivaldi, Samsung Internet and Arc are supported too.
+          {t('browser.alsoSupported')}
         </p>
 
         <button
@@ -164,7 +164,7 @@ export function BrowserSupportWarning() {
           onClick={() => handleOpenChange(false)}
           className="w-full bg-primary text-primary-foreground py-2.5 rounded-lg font-semibold text-sm hover:bg-primary/90 transition-colors"
         >
-          Continue anyway
+          {t('browser.continueAnyway')}
         </button>
       </DialogContent>
     </Dialog>

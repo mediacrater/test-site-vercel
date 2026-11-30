@@ -15,12 +15,17 @@
 //
 // CHANGES (onboarding): data-tour="account-menu" on the email button, so the
 // interactive tour can point at it. No visual or behavior change.
+//
+// CHANGES (language): EN / FR / ES toggle next to the theme toggle; labels
+// come from lib/i18n.
 
 import { useState, useRef, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { ChevronDown } from 'lucide-react';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { supabase } from '@/lib/mediacrater/supabaseClient';
+import { LanguageToggle } from '@/components/language-toggle';
+import { useI18n } from '@/lib/i18n/use-i18n';
 
 const EXTENSION_LINK =
   'https://chromewebstore.google.com/detail/mediacrater-ad-compliance/fgekklkpomdcadiaekpigidkimnkjpnf?utm_medium=app_topbar';
@@ -37,6 +42,7 @@ export function AppTopBar({
   accountLocked?: boolean;
 }) {
   const router = useRouter();
+  const { t } = useI18n();
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
@@ -60,22 +66,24 @@ export function AppTopBar({
     <div className="hidden lg:flex items-center justify-end gap-3 h-16 px-8 border-b border-border bg-background/80 backdrop-blur-sm sticky top-0 z-30">
       {plan && (
         <div className="px-3 py-1.5 rounded-full border border-border text-xs font-medium text-foreground capitalize">
-          {plan}
+          {plan === 'free' ? t('settings.planFree') : plan}
         </div>
       )}
 
       {scansRemaining !== null && (
         accountLocked ? (
           <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300">
-            <span className="text-xs font-semibold">Action required</span>
+            <span className="text-xs font-semibold">{t('common.actionRequired')}</span>
           </div>
         ) : (
           <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary/10 text-primary">
             <span className="font-mono text-xs tabular-nums font-semibold">{scansRemaining}</span>
-            <span className="text-xs text-primary/80">scans left</span>
+            <span className="text-xs text-primary/80">{t('topbar.scansLeftLabel', { count: scansRemaining })}</span>
           </div>
         )
       )}
+
+      <LanguageToggle />
 
       <ThemeToggle />
 
@@ -99,7 +107,7 @@ export function AppTopBar({
                 onClick={() => setDropdownOpen(false)}
                 className="block px-4 py-2 text-sm text-foreground hover:bg-secondary transition-colors"
               >
-                Get the Chrome extension ↗
+                {t('common.getExtension')}
               </a>
               <div className="my-1 border-t border-border" />
               <button
@@ -107,7 +115,7 @@ export function AppTopBar({
                 onClick={handleSignOut}
                 className="block w-full text-left px-4 py-2 text-sm text-red-600 dark:text-red-400 hover:bg-secondary transition-colors"
               >
-                Sign Out
+                {t('common.signOut')}
               </button>
             </div>
           )}

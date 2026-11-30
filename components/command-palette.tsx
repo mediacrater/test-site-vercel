@@ -12,32 +12,41 @@
 // way back to the tour after the first-run popup. Listed only when onboarding
 // is switched on, and the tour itself only runs on screens wide enough to have
 // the sidebar.
+//
+// CHANGES (language): labels come from lib/i18n, and there is one command per
+// other language ("Switch language to Français"), so the language can be
+// changed from the keyboard. Search matches the label in the current language.
 
 import { useEffect, useState, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import { LayoutDashboard, History, Settings as SettingsIcon, LogOut, ExternalLink, MousePointerClick } from 'lucide-react';
 import { supabase } from '@/lib/mediacrater/supabaseClient';
 import { ONBOARDING_ENABLED } from '@/lib/onboarding/config';
+import { Languages } from 'lucide-react';
+import { LANGUAGES, LANGUAGE_NATIVE_NAMES } from '@/lib/i18n/config';
+import { useI18n } from '@/lib/i18n/use-i18n';
+import type { MessageKey } from '@/lib/i18n/translate';
 
 const EXTENSION_LINK =
   'https://chromewebstore.google.com/detail/mediacrater-ad-compliance/fgekklkpomdcadiaekpigidkimnkjpnf?utm_medium=command_palette';
 
 interface Command {
   id: string;
-  label: string;
+  labelKey: MessageKey;
+  labelVars?: Record<string, string>;
   icon: React.ComponentType<{ className?: string }>;
   run: (router: ReturnType<typeof useRouter>) => void;
 }
 
 const COMMANDS: Command[] = [
-  { id: 'dashboard', label: 'Go to Dashboard', icon: LayoutDashboard, run: (r) => r.push('/dashboard') },
-  { id: 'history', label: 'Go to Scan History', icon: History, run: (r) => r.push('/scan-history') },
-  { id: 'settings', label: 'Go to Settings', icon: SettingsIcon, run: (r) => r.push('/settings') },
+  { id: 'dashboard', labelKey: 'palette.goDashboard', icon: LayoutDashboard, run: (r) => r.push('/dashboard') },
+  { id: 'history', labelKey: 'palette.goHistory', icon: History, run: (r) => r.push('/scan-history') },
+  { id: 'settings', labelKey: 'palette.goSettings', icon: SettingsIcon, run: (r) => r.push('/settings') },
   ...(ONBOARDING_ENABLED
     ? [
         {
           id: 'tour',
-          label: 'Take the interactive tour',
+          labelKey: 'palette.tour' as MessageKey,
           icon: MousePointerClick,
           run: (r: ReturnType<typeof useRouter>) => r.push('/dashboard?tour=1'),
         },
@@ -45,13 +54,13 @@ const COMMANDS: Command[] = [
     : []),
   {
     id: 'extension',
-    label: 'Get the Chrome extension',
+    labelKey: 'palette.extension',
     icon: ExternalLink,
     run: () => window.open(EXTENSION_LINK, '_blank', 'noopener,noreferrer'),
   },
   {
     id: 'signout',
-    label: 'Sign Out',
+    labelKey: 'palette.signOut',
     icon: LogOut,
     run: async (r) => {
       await supabase.auth.signOut();
@@ -66,8 +75,20 @@ export function CommandPalette() {
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
+  const { t, language, setLanguage } = useI18n();
 
-  const filtered = COMMANDS.filter((c) => c.label.toLowerCase().includes(query.toLowerCase()));
+  const languageCommands: Command[] = LANGUAGES.filter((code) => code !== language).map((code) => ({
+    id: `language-${code}`,
+    labelKey: 'palette.language',
+    labelVars: { language: LANGUAGE_NATIVE_NAMES[code] },
+    icon: Languages,
+    run: () => setLanguage(code),
+  }));
+
+  const label = (cmd: Command) => t(cmd.labelKey, cmd.labelVars);
+  const filtered = [...COMMANDS.slice(0, -2), ...languageCommands, ...COMMANDS.slice(-2)].filter((c) =>
+    label(c).toLowerCase().includes(query.toLowerCase())
+  );
 
   useEffect(() => {
     function handleKeyDown(e: KeyboardEvent) {
@@ -121,12 +142,12 @@ export function CommandPalette() {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           onKeyDown={handleInputKeyDown}
-          placeholder="Jump to a page or action..."
+          placeholder={t('palette.placeholder')}
           className="w-full px-4 py-3.5 bg-transparent text-sm focus:outline-none border-b border-border"
         />
         <div className="max-h-72 overflow-y-auto py-1.5">
           {filtered.length === 0 && (
-            <p className="px-4 py-6 text-sm text-muted-foreground text-center">No matches</p>
+            <p className="px-4 py-6 text-sm text-muted-foreground text-center">{t('palette.noMatches')}</p>
           )}
           {filtered.map((cmd, i) => {
             const Icon = cmd.icon;
@@ -140,7 +161,7 @@ export function CommandPalette() {
                 }`}
               >
                 <Icon className="w-4 h-4" />
-                {cmd.label}
+                {label(cmd)}
               </button>
             );
           })}
