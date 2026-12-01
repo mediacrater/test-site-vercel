@@ -18,17 +18,10 @@
 // VPS issues, and scanned by reference ({ uploadId }). The AI downloads the
 // file from R2. WebM, bigger files, and any storage failure use the frame
 // path ({ frames }) instead.
-//
-// LANGUAGE: scan requests carry `language` ("en" | "fr" | "es"), the app
-// language picked in the toggle (lib/i18n/language-store.ts). The VPS checks
-// it against its own allowlist (utils/outputLanguage.js) and asks the model to
-// write the human-readable fields in that language. It is read at request
-// time, so a queued scan that is re-sent uses the current choice.
 
 import type { ExtractedFrame, ScanType } from './dissector';
 import { supabase } from './supabaseClient';
 import { isGatewayTimeout, isLostConnection, SCAN_LOST_MESSAGE, waitForSavedScan } from './scanRecovery';
-import { getLanguage } from '@/lib/i18n/language-store';
 
 const VPS_URL = process.env.NEXT_PUBLIC_VPS_API_URL || '';
 
@@ -302,7 +295,6 @@ export async function scanVideo(
       scanId: scanId || null,
       thumbnailUrl: thumbnailUrl || null,
       fileName: fileName || null,
-      language: getLanguage(),
       batchedByClient:
         batchMeta?.batchedByClient === true,
       batchId:
@@ -376,7 +368,6 @@ export async function scanImage(
       scanId: scanId || null,
       thumbnailUrl: thumbnailUrl || null,
       fileName: fileName || null,
-      language: getLanguage(),
       batchedByClient:
         batchMeta?.batchedByClient === true,
       batchId:

@@ -21,26 +21,19 @@
 // Security note: driver.js writes each step's title and description into the
 // page as HTML. The texts below are fixed strings, which is safe. Never build
 // a step from anything a user typed (an email address, a file name).
-//
-// CHANGES (language): the texts come from lib/i18n in the language that is
-// active when the tour starts. They are still fixed strings from this repo
-// (messages/*.ts), never user input, and they are HTML-escaped before being
-// handed to driver.js as a second safeguard.
 
 import { driver, type DriveStep } from 'driver.js';
 import 'driver.js/dist/driver.css';
 import './tour.css';
 
 import { TOUR_MIN_WIDTH_PX } from './config';
-import { getLanguage } from '@/lib/i18n/language-store';
-import { translate, type MessageKey } from '@/lib/i18n/translate';
 
 export type TourOutcome = 'completed' | 'skipped';
 
 interface TourStep {
   target: string;
-  title: MessageKey;
-  description: MessageKey;
+  title: string;
+  description: string;
   side: 'top' | 'right' | 'bottom' | 'left';
   align: 'start' | 'center' | 'end';
 }
@@ -48,29 +41,29 @@ interface TourStep {
 const TOUR_STEPS: TourStep[] = [
   {
     target: 'scan-box',
-    title: 'onboarding.tour.scanTitle',
-    description: 'onboarding.tour.scanBody',
+    title: 'Scan your creatives here',
+    description: 'Drop a video or image ad here, or paste a link to one.',
     side: 'top',
     align: 'center',
   },
   {
     target: 'nav-history',
-    title: 'onboarding.tour.historyTitle',
-    description: 'onboarding.tour.historyBody',
+    title: 'Scan History',
+    description: 'Keeps a history of all your scans. Needs a paid plan.',
     side: 'right',
     align: 'start',
   },
   {
     target: 'nav-settings',
-    title: 'onboarding.tour.settingsTitle',
-    description: 'onboarding.tour.settingsBody',
+    title: 'Settings',
+    description: 'Manage your plan, contact support and view the shortcut keys.',
     side: 'right',
     align: 'start',
   },
   {
     target: 'account-menu',
-    title: 'onboarding.tour.accountTitle',
-    description: 'onboarding.tour.accountBody',
+    title: 'Your account',
+    description: 'The email you signed up with. Click it to get the Chrome extension or sign out.',
     side: 'bottom',
     align: 'end',
   },
@@ -95,20 +88,8 @@ function findVisible(target: string): HTMLElement | null {
  *   'completed'  the person reached the last step and pressed Done
  *   'skipped'    anything else (X, Esc, "Skip tour", leaving the page)
  */
-function escapeHtml(text: string): string {
-  return text
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
-}
-
 export function startTour(onEnd: (outcome: TourOutcome) => void): boolean {
   if (!canRunTour()) return false;
-
-  const language = getLanguage();
-  const text = (key: MessageKey) => translate(language, key);
 
   const steps: DriveStep[] = [];
   for (const step of TOUR_STEPS) {
@@ -117,8 +98,8 @@ export function startTour(onEnd: (outcome: TourOutcome) => void): boolean {
     steps.push({
       element,
       popover: {
-        title: escapeHtml(text(step.title)),
-        description: escapeHtml(text(step.description)),
+        title: step.title,
+        description: step.description,
         side: step.side,
         align: step.align,
       },
@@ -135,11 +116,11 @@ export function startTour(onEnd: (outcome: TourOutcome) => void): boolean {
     animate: !reduceMotion,
     smoothScroll: !reduceMotion,
     showProgress: true,
-    progressText: escapeHtml(text('onboarding.tour.progress')),
-    nextBtnText: escapeHtml(text('onboarding.tour.next')),
-    prevBtnText: escapeHtml(text('onboarding.tour.prev')),
-    doneBtnText: escapeHtml(text('onboarding.tour.done')),
-    closeBtnLabel: text('onboarding.tour.close'),
+    progressText: '{{current}} of {{total}}',
+    nextBtnText: 'Next',
+    prevBtnText: 'Back',
+    doneBtnText: 'Done',
+    closeBtnLabel: 'Close the tour',
     allowClose: true,
     // A stray click on the dimmed page should not end the tour. The X, Esc and
     // "Skip tour" do.
@@ -156,7 +137,7 @@ export function startTour(onEnd: (outcome: TourOutcome) => void): boolean {
       const skip = document.createElement('button');
       skip.type = 'button';
       skip.className = 'mc-tour-skip';
-      skip.textContent = text('onboarding.tour.skip');
+      skip.textContent = 'Skip tour';
       skip.addEventListener('click', () => active.destroy());
       popover.footer.insertBefore(skip, popover.footerButtons);
     },

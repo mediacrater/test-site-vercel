@@ -45,18 +45,8 @@ const ADS_PER_CLIENT_MIDPOINT: Record<string, number> = {
   '251_1000': 625,
 };
 
-/**
- * What the estimate was built from, so the plan screen can write the reason
- * in the app language (components/onboarding/plan-screen.tsx). `reason`
- * below stays the English version.
- */
-export type RecommendationBasis =
-  | { kind: 'volume'; answer: string }
-  | { kind: 'agency'; clients: number; adsEach: number };
-
 export interface Recommendation {
   plan: Plan;
-  basis: RecommendationBasis;
   /** New ads per month the recommendation is based on. */
   estimatedMonthlyAds: number;
   /** True when the estimate is higher than the largest plan covers. */
@@ -104,7 +94,6 @@ export function recommendPlan(answers: Answers): Recommendation | null {
 
     return {
       plan,
-      basis: { kind: 'agency', clients, adsEach },
       estimatedMonthlyAds: estimate,
       overCapacity,
       reason: `${sum} ${overCapacity ? OVER_CAPACITY_SENTENCE : coverSentence(plan)}`,
@@ -121,7 +110,6 @@ export function recommendPlan(answers: Answers): Recommendation | null {
 
   return {
     plan,
-    basis: { kind: 'volume', answer: answers.monthly_ads ?? '' },
     estimatedMonthlyAds: upper,
     overCapacity,
     reason: `You run ${range} new ads a month. ${overCapacity ? OVER_CAPACITY_SENTENCE : coverSentence(plan)}`,
