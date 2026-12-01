@@ -7,7 +7,7 @@
 import { Suspense, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 // CHANGE THIS IMPORT so it points at the browser Supabase client the rest of the web app uses.
-import { supabase } from "@/lib/supabase";
+import { SupabaseClient } from '@supabase/supabase-js';
 
 // CHANGE if your sign-in page lives elsewhere. It must send the user back to the
 // "redirect" query value after signing in, or the connection flow will stall.
