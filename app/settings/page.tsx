@@ -57,6 +57,12 @@ export default function SettingsPage() {
       <SettingsPanel userId={userId} email={email} profile={profile}
         onManagePlan={getBillingPortalUrl}
       />
+      <McpConnectorCard
+        supabase={supabase}
+        userId={user.id}
+        isPaid={profile.plan !== "free"}
+        connectorUrl="https://mcp-test.mediacrater.com/mcp"
+      />
     </AppShell>
   );
 }
