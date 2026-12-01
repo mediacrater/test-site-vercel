@@ -16,16 +16,12 @@
 //
 // This component only shows things and reports clicks. Saving the decision
 // and opening Stripe happen in onboarding-flow.tsx.
-//
-// CHANGES (language): text, numbers and the reasoning follow the app
-// language; the reasoning is rebuilt from recommendation.basis.
 
 import { useState } from 'react';
 import { ArrowLeft, Check, Loader2 } from 'lucide-react';
 import {
   CURRENCY,
   DEEP_SCAN_COST,
-  PLANS,
   deepScans,
   intervalFor,
   yearlyPerMonth,
@@ -34,7 +30,6 @@ import {
 } from '@/lib/mediacrater/plans';
 import type { Recommendation } from '@/lib/onboarding/recommend';
 import type { TrialPhase } from '@/lib/mediacrater/useTrialState';
-import { useI18n, type TFunction } from '@/lib/i18n/use-i18n';
 
 export type PlanScreenAction = 'buy' | 'decline' | 'compare';
 
@@ -55,10 +50,10 @@ interface PlanScreenProps {
 }
 
 // The decline button says what will actually happen to this account.
-function declineLabel(phase: TrialPhase, t: TFunction): string {
-  if (phase === 'trial') return t('onboarding.plan.declineTrial');
-  if (phase === 'none') return t('onboarding.plan.declineFree');
-  return t('onboarding.plan.declineOther');
+function declineLabel(phase: TrialPhase): string {
+  if (phase === 'trial') return "I'll stick with the free trial first";
+  if (phase === 'none') return "I'll stay on the free plan for now";
+  return 'Not now';
 }
 
 export function PlanScreen({
@@ -73,39 +68,21 @@ export function PlanScreen({
   onBack,
   headingRef,
 }: PlanScreenProps) {
-  const { plan, overCapacity, basis } = recommendation;
-  const { t, tOptional, formatNumber } = useI18n();
+  const { plan, reason, overCapacity } = recommendation;
   const [wanted, setWanted] = useState<Interval>('month');
-
-  const largest = PLANS[PLANS.length - 1];
-  const firstSentence =
-    basis.kind === 'agency'
-      ? t('onboarding.plan.reasonAgency', {
-          clients: basis.clients,
-          ads: basis.adsEach,
-          estimate: basis.clients * basis.adsEach,
-        })
-      : t('onboarding.plan.reasonVolume', {
-          range: tOptional(`onboarding.questions.volumeInline.${basis.answer}`) ?? basis.answer,
-        });
-  const reason = `${firstSentence} ${
-    overCapacity
-      ? t('onboarding.plan.overCapacity', { plan: largest.name, scans: largest.scans })
-      : t('onboarding.plan.covers', { plan: plan.name, scans: plan.scans })
-  }`;
   const interval = intervalFor(plan, wanted);
   const yearly = interval === 'year';
   const locked = busy !== null;
 
   return (
     <div>
-      <p className="text-sm font-bold uppercase tracking-wide text-primary">{t('onboarding.plan.recommended')}</p>
+      <p className="text-sm font-bold uppercase tracking-wide text-primary">Recommended for you</p>
       <h1
         ref={headingRef}
         tabIndex={-1}
         className="mt-2 font-display text-3xl font-extrabold tracking-tight text-foreground focus:outline-none sm:text-4xl"
       >
-        {t('onboarding.plan.heading', { plan: plan.name })}
+        The {plan.name} plan
       </h1>
       <p className="mt-3 text-base leading-relaxed text-muted-foreground">{reason}</p>
 
@@ -114,7 +91,7 @@ export function PlanScreen({
           role="status"
           className="mt-5 rounded-lg border border-border bg-secondary px-4 py-3 text-sm text-foreground"
         >
-          {t('onboarding.plan.returned')}
+          Your checkout was not completed, so nothing was charged. You can try again or carry on without a plan.
         </p>
       )}
 
@@ -122,7 +99,7 @@ export function PlanScreen({
         {!plan.monthlyOnly && (
           <div
             role="group"
-            aria-label={t('onboarding.plan.billingPeriod')}
+            aria-label="Billing period"
             className="mb-5 inline-flex rounded-full border border-border bg-background p-1"
           >
             {(['month', 'year'] as Interval[]).map((option) => (
@@ -138,11 +115,9 @@ export function PlanScreen({
                     : 'text-foreground/70 hover:text-foreground'
                 }`}
               >
-                {option === 'month' ? t('onboarding.plan.monthly') : t('onboarding.plan.yearly')}
+                {option === 'month' ? 'Monthly' : 'Yearly'}
                 {option === 'year' && (
-                  <span className="ml-2 text-[11px] font-bold uppercase tracking-wide opacity-90">
-                    {t('onboarding.plan.twoMonthsFree')}
-                  </span>
+                  <span className="ml-2 text-[11px] font-bold uppercase tracking-wide opacity-90">2 months free</span>
                 )}
               </button>
             ))}
@@ -151,22 +126,18 @@ export function PlanScreen({
 
         <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
           <span className="font-display text-4xl font-extrabold text-foreground">
-            {t('onboarding.plan.price', { price: yearly ? yearlyPrice(plan) : plan.price })}
+            ${yearly ? yearlyPrice(plan) : plan.price}
           </span>
           <span className="text-sm text-muted-foreground">
-            {yearly
-              ? t('onboarding.plan.perYear', { currency: CURRENCY })
-              : t('onboarding.plan.perMonth', { currency: CURRENCY })}
+            {yearly ? '/yr' : '/mo'} {CURRENCY}
           </span>
         </div>
         <p className="mt-1 text-sm text-muted-foreground">
           {yearly
-            ? t('onboarding.plan.yearlyBilled', {
-                price: formatNumber(Number(yearlyPerMonth(plan)), { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
-              })
+            ? `$${yearlyPerMonth(plan)}/mo, billed once a year`
             : plan.monthlyOnly
-              ? t('onboarding.plan.monthlyNoYearly')
-              : t('onboarding.plan.monthlyBilled')}
+              ? 'Billed monthly. This plan has no yearly option.'
+              : 'Billed monthly'}
         </p>
 
         <ul className="mt-5 space-y-2.5 text-sm text-foreground">
@@ -175,36 +146,37 @@ export function PlanScreen({
             <span>
               {yearly ? (
                 <>
-                  <span className="font-semibold">{t('onboarding.plan.scansEveryMonth', { count: plan.scans })}</span>.{' '}
-                  {t('onboarding.plan.carryOver')}
+                  <span className="font-semibold">{plan.scans.toLocaleString('en-US')} scans added every month</span>.
+                  Unused scans carry over until your year ends.
                 </>
               ) : (
-                <span className="font-semibold">{t('onboarding.plan.scansMonth', { count: plan.scans })}</span>
+                <span className="font-semibold">{plan.scans.toLocaleString('en-US')} scans a month</span>
               )}
             </span>
           </li>
           <li className="flex items-start gap-2.5">
             <Check className="mt-0.5 h-4 w-4 shrink-0 text-sev-low" strokeWidth={2.5} aria-hidden="true" />
             <span>
-              {t('onboarding.plan.deepScans', { count: deepScans(plan), cost: DEEP_SCAN_COST })}
+              Regular and deep scans (up to {deepScans(plan).toLocaleString('en-US')} deep scans, {DEEP_SCAN_COST} scans
+              each)
             </span>
           </li>
           <li className="flex items-start gap-2.5">
             <Check className="mt-0.5 h-4 w-4 shrink-0 text-sev-low" strokeWidth={2.5} aria-hidden="true" />
-            <span>{t('onboarding.plan.extras')}</span>
+            <span>Scan history, audio analysis and priority processing</span>
           </li>
         </ul>
 
         {overCapacity && (
           <p className="mt-5 rounded-lg border border-border bg-secondary px-4 py-3 text-sm text-foreground">
-            {t('onboarding.plan.needMore', { count: plan.scans })}{' '}
+            Need more than {plan.scans.toLocaleString('en-US')} scans a month?{' '}
             <a
               href="/solutions"
               target="_blank"
               rel="noopener noreferrer"
               className="font-semibold text-primary underline underline-offset-2"
             >
-              {t('onboarding.plan.talkToUs')}
+              Talk to us about higher volume
             </a>
             .
           </p>
@@ -227,9 +199,7 @@ export function PlanScreen({
             className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-60 motion-reduce:transition-none"
           >
             {busy === 'buy' && <Loader2 className="h-4 w-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />}
-            {busy === 'buy'
-              ? t('onboarding.plan.opening')
-              : t(yearly ? 'onboarding.plan.getPlanYearly' : 'onboarding.plan.getPlan', { plan: plan.name })}
+            {busy === 'buy' ? 'Opening secure checkout…' : `Get ${plan.name}${yearly ? ' yearly' : ''}`}
           </button>
 
           <button
@@ -241,17 +211,18 @@ export function PlanScreen({
             {busy === 'decline' && (
               <Loader2 className="h-4 w-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />
             )}
-            {declineLabel(trialPhase, t)}
+            {declineLabel(trialPhase)}
           </button>
         </div>
 
         <p className="mt-4 text-center text-xs text-muted-foreground">
-          {t('onboarding.plan.checkoutNote')}
+          Secure checkout via Stripe. Taxes, if any, are shown before you pay. Cancel anytime.
         </p>
       </div>
 
       <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
-        {t('onboarding.plan.scanExplain')}
+        A regular scan checks one ad against one platform and uses 1 scan. Checking the same ad for several platforms,
+        or using deep scans, uses more.
       </p>
 
       <div className="mt-6 flex items-center justify-between gap-4">
@@ -263,7 +234,7 @@ export function PlanScreen({
             className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg px-2 text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground disabled:opacity-60 motion-reduce:transition-none"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            {t('common.back')}
+            Back
           </button>
         ) : (
           <span />
@@ -278,7 +249,7 @@ export function PlanScreen({
           {busy === 'compare' && (
             <Loader2 className="h-4 w-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />
           )}
-          {t('onboarding.plan.compare')}
+          Compare all plans
         </button>
       </div>
     </div>

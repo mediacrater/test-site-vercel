@@ -20,10 +20,6 @@
 // CHANGES (onboarding): the mobile menu gets the same "Onboarding questions"
 // item the desktop sidebar has (components/app-sidebar.tsx), under the same
 // rule: shown until onboarding is completed.
-//
-// CHANGES (language): every app page renders inside this shell, so it sets
-// <html lang> to the chosen app language (useDocumentLanguage) and the mobile
-// menu gets the EN / FR / ES toggle next to the theme toggle.
 
 import { useState } from 'react';
 import Link from 'next/link';
@@ -41,20 +37,17 @@ import { useScanLeaveGuard } from '@/hooks/use-scan-leave-guard';
 import { TrialBanner } from '@/components/trial-banner';
 import { TrialEndedDialog } from '@/components/trial-ended-dialog';
 import { shouldShowOnboardingNavItem, useOnboardingRow } from '@/lib/onboarding/useOnboardingRow';
-import { LanguageToggle } from '@/components/language-toggle';
-import { useDocumentLanguage, useI18n } from '@/lib/i18n/use-i18n';
-import type { MessageKey } from '@/lib/i18n/translate';
 
 const EXTENSION_LINK =
   'https://chromewebstore.google.com/detail/mediacrater-ad-compliance/fgekklkpomdcadiaekpigidkimnkjpnf?utm_medium=app_mobile_nav';
 
-const NAV_ITEMS: { href: string; labelKey: MessageKey; icon: typeof LayoutDashboard }[] = [
-  { href: '/dashboard', labelKey: 'nav.dashboard', icon: LayoutDashboard },
-  { href: '/scan-history', labelKey: 'nav.scanHistory', icon: History },
-  { href: '/settings', labelKey: 'nav.settings', icon: SettingsIcon },
+const NAV_ITEMS = [
+  { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
+  { href: '/scan-history', label: 'Scan History', icon: History },
+  { href: '/settings', label: 'Settings', icon: SettingsIcon },
 ];
 
-const ONBOARDING_NAV_ITEM = { href: '/onboarding', labelKey: 'nav.onboardingQuestions' as MessageKey, icon: ClipboardList };
+const ONBOARDING_NAV_ITEM = { href: '/onboarding', label: 'Onboarding questions', icon: ClipboardList };
 
 export function AppShell({
   userEmail,
@@ -70,9 +63,7 @@ export function AppShell({
   const pathname = usePathname();
   const router = useRouter();
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
-  const { t } = useI18n();
 
-  useDocumentLanguage();
   useScanLeaveGuard();
   const accountLocked = useAccountLocked();
   const onboarding = useOnboardingRow();
@@ -106,17 +97,17 @@ export function AppShell({
           <div className="flex items-center gap-2">
             {plan && (
               <span className="text-xs font-medium text-foreground border border-border rounded-full px-2 py-1 capitalize">
-                {plan === 'free' ? t('settings.planFree') : plan}
+                {plan}
               </span>
             )}
             {scansRemaining !== null && (
               accountLocked ? (
                 <span className="text-xs font-semibold px-2 py-1 rounded-full bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300">
-                  {t('common.actionRequired')}
+                  Action required
                 </span>
               ) : (
                 <span className="font-mono text-xs tabular-nums px-2 py-1 rounded-full bg-primary/10 text-primary">
-                  {t('topbar.mobileLeft', { count: scansRemaining })}
+                  {scansRemaining} left
                 </span>
               )
             )}
@@ -124,7 +115,7 @@ export function AppShell({
               type="button"
               onClick={() => setMobileNavOpen(!mobileNavOpen)}
               className="p-2 text-muted-foreground hover:text-foreground"
-              aria-label={mobileNavOpen ? t('nav.closeMenu') : t('nav.openMenu')}
+              aria-label={mobileNavOpen ? 'Close menu' : 'Open menu'}
             >
               {mobileNavOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -146,7 +137,7 @@ export function AppShell({
                   }`}
                 >
                   <Icon className="w-4 h-4" />
-                  {t(item.labelKey)}
+                  {item.label}
                 </Link>
               );
             })}
@@ -155,24 +146,20 @@ export function AppShell({
                 {userEmail && <p className="text-xs text-muted-foreground truncate">{userEmail}</p>}
                 <ThemeToggle />
               </div>
-              <div className="flex items-center justify-between px-3 py-1">
-                <span className="text-xs text-muted-foreground">{t('language.label')}</span>
-                <LanguageToggle />
-              </div>
               <a
                 href={EXTENSION_LINK}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="block px-3 py-2 rounded-lg text-sm text-muted-foreground hover:bg-secondary"
               >
-                {t('common.getExtension')}
+                Get the Chrome extension ↗
               </a>
               <button
                 type="button"
                 onClick={handleSignOut}
                 className="block w-full text-left px-3 py-2 rounded-lg text-sm text-red-600 dark:text-red-400 hover:bg-secondary"
               >
-                {t('common.signOut')}
+                Sign Out
               </button>
             </div>
           </div>

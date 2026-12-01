@@ -13,16 +13,17 @@
 //   NEXT_PUBLIC_TRIAL_SCANS        default 5
 // These only change the wording. The real values live in the trial_config
 // table; keep them the same.
-//
-// CHANGES (language): wording and the date follow the app language (lib/i18n).
 
 import Link from 'next/link';
 import { useTrialState } from '@/lib/mediacrater/useTrialState';
-import { useI18n } from '@/lib/i18n/use-i18n';
 
 const TRIAL_DAYS = Number(process.env.NEXT_PUBLIC_TRIAL_DAYS) || 14;
 const TRIAL_SCANS = Number(process.env.NEXT_PUBLIC_TRIAL_SCANS) || 5;
 const CUTOVER_ISO = process.env.NEXT_PUBLIC_TRIAL_CUTOVER_ISO || '';
+
+function plural(n: number, word: string) {
+  return `${n} ${word}${n === 1 ? '' : 's'}`;
+}
 
 const AMBER =
   'bg-amber-100 dark:bg-transparent text-amber-700 dark:text-[#fbbf24] border-b border-[#fde68a] dark:border-[#4d2900]';
@@ -40,19 +41,16 @@ function Bar({ className, children }: { className: string; children: React.React
 
 export function TrialBanner({ scansRemaining }: { scansRemaining?: number | null }) {
   const trial = useTrialState(scansRemaining);
-  const { t, locale } = useI18n();
 
   if (trial.phase === 'trial') {
     return (
       <Bar className={NEUTRAL}>
         <span>
-          {t('trial.running', { days: t('trial.days', { count: trial.daysLeft ?? 0 }) })}
-          {typeof scansRemaining === 'number'
-            ? t('trial.runningScans', { scans: t('trial.scans', { count: scansRemaining }) })
-            : ''}
+          Free trial: {plural(trial.daysLeft ?? 0, 'day')} left
+          {typeof scansRemaining === 'number' ? ` · ${plural(scansRemaining, 'scan')} left` : ''}
         </span>
         <Link href="/buy-scans" className="underline underline-offset-2">
-          {t('common.seePlans')}
+          See plans
         </Link>
       </Bar>
     );
@@ -62,11 +60,13 @@ export function TrialBanner({ scansRemaining }: { scansRemaining?: number | null
     return (
       <Bar className={AMBER}>
         <span>
-          {trial.endReason === 'linked' ? t('trial.linkedUsed') : t('trial.ended')}{' '}
-          {t('trial.subscribe')}
+          {trial.endReason === 'linked'
+            ? 'A free trial has already been used on this device or network.'
+            : 'Your free trial has ended.'}{' '}
+          Subscribe to keep scanning.
         </span>
         <Link href="/buy-scans" className="underline underline-offset-2">
-          {t('common.seePlans')}
+          See plans
         </Link>
       </Bar>
     );
@@ -75,16 +75,19 @@ export function TrialBanner({ scansRemaining }: { scansRemaining?: number | null
   if (trial.phase === 'none' && CUTOVER_ISO) {
     const cutover = new Date(CUTOVER_ISO);
     if (!Number.isNaN(cutover.getTime()) && cutover.getTime() > Date.now()) {
-      const date = cutover.toLocaleDateString(locale, {
+      const date = cutover.toLocaleDateString(undefined, {
         month: 'long',
         day: 'numeric',
         year: 'numeric',
       });
       return (
         <Bar className={NEUTRAL}>
-          <span>{t('trial.announcement', { date, days: TRIAL_DAYS, scans: TRIAL_SCANS })}</span>
+          <span>
+            Starting {date}, the free plan becomes a {TRIAL_DAYS}-day free trial with {TRIAL_SCANS}{' '}
+            scans. Your free plan works as usual until then.
+          </span>
           <Link href="/buy-scans" className="underline underline-offset-2">
-            {t('common.seePlans')}
+            See plans
           </Link>
         </Bar>
       );
