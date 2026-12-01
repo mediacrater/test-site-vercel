@@ -42,6 +42,18 @@ import {
 } from '@/components/ui/dialog';
 const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY!;
 
+// MCP: where to go after signing in. The Claude connector's consent page sends
+// people here with ?redirect=/oauth/consent?authorization_id=... and needs them
+// back afterwards. Only same-site paths are accepted (no "//evil.com" or
+// "https://..." open redirects); anything else falls back to the dashboard.
+function getSafeRedirect(): string {
+  if (typeof window === 'undefined') return '/dashboard';
+  const raw = new URLSearchParams(window.location.search).get('redirect');
+  if (!raw || raw.length > 500) return '/dashboard';
+  if (!raw.startsWith('/') || raw.startsWith('//') || raw.startsWith('/\\')) return '/dashboard';
+  return raw;
+}
+
 type TurnstileAPI = {
   render: (container: HTMLElement, options: Record<string, unknown>) => string;
   reset: (widgetId: string) => void;
@@ -75,7 +87,7 @@ export default function SignInPage() {
 
     supabase.auth.getSession().then(({ data: { session } }) => {
       if (session) {
-        router.replace("/dashboard")
+        router.replace(getSafeRedirect())
         return
       }
 
@@ -155,7 +167,7 @@ export default function SignInPage() {
         setShowWeakPasswordPrompt(true);
         return;
       }
-      router.push('/dashboard');
+      router.push(getSafeRedirect());
     } catch (err: any) {
       setError(err.message || 'Failed to sign in. Please check your credentials.');
       resetTurnstile();
@@ -176,7 +188,7 @@ export default function SignInPage() {
       const { error: updateError } = await supabase.auth.updateUser({ password: newPassword });
       if (updateError) throw updateError;
       setShowWeakPasswordPrompt(false);
-      router.push('/dashboard');
+      router.push(getSafeRedirect());
     } catch (err: any) {
       setUpdatePasswordError(err?.message || 'Could not update your password. Please try again.');
     } finally {
@@ -186,7 +198,7 @@ export default function SignInPage() {
 
   function skipWeakPasswordUpdate() {
     setShowWeakPasswordPrompt(false);
-    router.push('/dashboard');
+    router.push(getSafeRedirect());
   }
 
   if (checkingSession) {
