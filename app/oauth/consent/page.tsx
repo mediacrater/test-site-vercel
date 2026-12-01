@@ -6,18 +6,18 @@
 
 import { Suspense, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-// CHANGE THIS IMPORT so it points at the browser Supabase client the rest of the web app uses.
-import { SupabaseClient } from '@supabase/supabase-js';
+// The shared browser client the rest of the web app uses.
+import { supabase } from "@/lib/mediacrater/supabaseClient";
 
-// CHANGE if your sign-in page lives elsewhere. It must send the user back to the
-// "redirect" query value after signing in, or the connection flow will stall.
-const SIGN_IN_PATH = "/sign-in";
+// app/signin/page.tsx sends the user back to the "redirect" value after signing in.
+const SIGN_IN_PATH = "/signin";
 
+// Shape returned by supabase.auth.oauth.getAuthorizationDetails (auth-js 2.78+).
 type AuthDetails = {
   authorization_id: string;
   redirect_uri?: string;
   scope?: string;
-  client?: { name?: string; client_name?: string; uri?: string };
+  client?: { client_id?: string; client_name?: string; client_uri?: string; name?: string };
 };
 
 function hostOf(url?: string) {
@@ -64,8 +64,8 @@ function ConsentInner() {
         return;
       }
 
-      // Already approved before: Supabase hands back the redirect straight away.
-      if (!("authorization_id" in data)) {
+      // Already approved before: newer Supabase versions hand back the redirect straight away.
+      if ("redirect_url" in data && typeof (data as { redirect_url?: unknown }).redirect_url === "string") {
         window.location.assign((data as { redirect_url: string }).redirect_url);
         return;
       }
@@ -110,8 +110,8 @@ function ConsentInner() {
     );
   }
 
-  const appName = details.client?.name || details.client?.client_name || "An application";
-  const returnHost = hostOf(details.redirect_uri);
+  const appName = details.client?.client_name || details.client?.name || "An application";
+  const returnHost = details.redirect_uri ? hostOf(details.redirect_uri) : hostOf(details.client?.client_uri);
 
   return (
     <Shell>
