@@ -13,13 +13,6 @@ import { AppShell } from '@/components/app-shell';
 import { SettingsPanel, type SettingsProfile } from '@/components/settings-panel';
 import { getBillingPortalUrl } from '@/lib/mediacrater/billing';
 import { supabase } from '@/lib/mediacrater/supabaseClient';
-import { McpConnectorCard } from '@/components/mcp-connector-card';
-
-// MCP: connector address per environment, set in Vercel (Project > Settings >
-// Environment Variables). Test: https://mcp-test.mediacrater.com/mcp
-// Live: https://mcp.mediacrater.com/mcp. Unset = the card is hidden, so a test
-// address can never show up on the live site by accident.
-const MCP_CONNECTOR_URL = process.env.NEXT_PUBLIC_MCP_CONNECTOR_URL ?? '';
 
 export default function SettingsPage() {
   const router = useRouter();
@@ -64,16 +57,6 @@ export default function SettingsPage() {
       <SettingsPanel userId={userId} email={email} profile={profile}
         onManagePlan={getBillingPortalUrl}
       />
-      {MCP_CONNECTOR_URL ? (
-        <div className="mt-6">
-          <McpConnectorCard
-            supabase={supabase}
-            userId={userId}
-            isPaid={Boolean(profile.plan) && profile.plan !== 'free'}
-            connectorUrl={MCP_CONNECTOR_URL}
-          />
-        </div>
-      ) : null}
     </AppShell>
   );
 }
