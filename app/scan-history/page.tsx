@@ -1,6 +1,10 @@
 'use client';
 
 // app/scan-history/page.tsx
+//
+// CHANGES (language): labels, dates and counts follow the app language
+// (lib/i18n). Saved results are shown in the language they were created in;
+// the risk badge and severity are translated on screen from their codes.
 
 import {
   useEffect,
@@ -20,6 +24,9 @@ import {
   severityBorderClass,
   type Violation,
 } from '@/lib/mediacrater/scoreCalculator';
+
+import { useI18n, type TFunction } from '@/lib/i18n/use-i18n';
+import { groupLabel, riskLabel, severityLabel } from '@/lib/i18n/scan-labels';
 
 interface ScanRecord {
   id: string;
@@ -114,7 +121,9 @@ function isScanError(
 
 function scanMatchesSearch(
   scan: ScanRecord,
-  q: string
+  q: string,
+  locale: string,
+  errorWords: string
 ) {
   const violations =
     scan.generated_data
@@ -133,7 +142,7 @@ function scanMatchesSearch(
     new Date(
       scan.created_at
     )
-      .toLocaleDateString()
+      .toLocaleDateString(locale)
       .toLowerCase();
 
   return (
@@ -154,18 +163,19 @@ function scanMatchesSearch(
       .includes(q) ||
 
     (isScanError(scan) &&
-      'error failed scan'
-        .includes(q))
+      ('error failed scan'.includes(q) ||
+        errorWords.toLowerCase().includes(q)))
   );
 }
 
 function formattedShortDate(
-  value: string
+  value: string,
+  locale: string
 ) {
   return new Date(
     value
   ).toLocaleDateString(
-    undefined,
+    locale,
     {
       month: 'short',
       day: 'numeric',
@@ -175,9 +185,21 @@ function formattedShortDate(
   );
 }
 
+function contentTypeLabel(
+  t: TFunction,
+  contentType: string
+) {
+  const value = (contentType || '').toLowerCase();
+  if (value.startsWith('video')) return t('history.contentType.video');
+  if (value.startsWith('image')) return t('history.contentType.image');
+  return contentType;
+}
+
 export default function ScanHistoryPage() {
   const router =
     useRouter();
+
+  const { t, locale } = useI18n();
 
   const [
     loading,
@@ -675,7 +697,9 @@ export default function ScanHistoryPage() {
           ) {
             return scanMatchesSearch(
               entry.scan,
-              trimmed
+              trimmed,
+              locale,
+              t('history.searchErrorWords')
             );
           }
 
@@ -693,7 +717,7 @@ export default function ScanHistoryPage() {
             new Date(
               entry.createdAt
             )
-              .toLocaleDateString()
+              .toLocaleDateString(locale)
               .toLowerCase();
 
           if (
@@ -710,7 +734,9 @@ export default function ScanHistoryPage() {
             ) =>
               scanMatchesSearch(
                 scan,
-                trimmed
+                trimmed,
+                locale,
+                t('history.searchErrorWords')
               )
           );
         }
@@ -718,6 +744,8 @@ export default function ScanHistoryPage() {
     }, [
       entries,
       search,
+      locale,
+      t,
     ]);
 
   const selectedScan =
@@ -750,7 +778,7 @@ export default function ScanHistoryPage() {
         }
       >
         <p className="text-muted-foreground text-sm">
-          Loading...
+          {t('common.loading')}
         </p>
       </AppShell>
     );
@@ -769,40 +797,23 @@ export default function ScanHistoryPage() {
       {!hasAccess ? (
         <>
           <h1 className="text-2xl font-bold mb-6">
-            Scan History
+            {t('history.title')}
           </h1>
 
           <div className="bg-card border border-border rounded-xl p-10 text-center max-w-md mx-auto">
             <p className="font-semibold mb-2">
-              Scan History
-              is a paid
-              feature
+              {t('history.paidTitle')}
             </p>
 
             <p className="text-sm text-muted-foreground mb-6">
-              Upgrade to
-              any paid
-              plan to
-              automatically
-              save and
-              browse every
-              scan you run,
-              with full
-              results,
-              violation
-              details, and
-              timestamps,
-              kept for as
-              long as
-              you're
-              subscribed.
+              {t('history.paidBody')}
             </p>
 
             <Link
               href="/buy-scans"
               className="inline-block px-5 py-2.5 rounded-lg bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary/90 transition-colors"
             >
-              View Plans
+              {t('common.viewPlans')}
             </Link>
           </div>
         </>
@@ -850,7 +861,7 @@ export default function ScanHistoryPage() {
       ) : (
         <>
           <h1 className="text-2xl font-bold mb-4">
-            Scan History
+            {t('history.title')}
           </h1>
 
           <input
@@ -867,7 +878,7 @@ export default function ScanHistoryPage() {
                   .value
               )
             }
-            placeholder="Search by file name, platform, violation, date..."
+            placeholder={t('history.search')}
             className="w-full px-4 py-2.5 mb-6 bg-card border border-input rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-ring"
           />
 
@@ -876,8 +887,8 @@ export default function ScanHistoryPage() {
             <p className="text-sm text-muted-foreground">
               {history.length ===
               0
-                ? 'No scans yet. Run your first scan from the dashboard.'
-                : 'No scans match your search.'}
+                ? t('history.empty')
+                : t('history.noMatch')}
             </p>
           ) : (
             <div className="space-y-2">
@@ -957,6 +968,8 @@ function BatchFolderRow({
   batch: BatchHistoryEntry;
   onClick: () => void;
 }) {
+  const { t, locale } = useI18n();
+
   const failedCount =
     batch.scans.filter(
       isScanError
@@ -1000,53 +1013,34 @@ function BatchFolderRow({
 
       <div className="flex-1 min-w-0">
         <p className="font-semibold text-sm">
-          Batch scan
+          {t('history.batchScan')}
         </p>
 
         <p className="text-xs text-muted-foreground mt-0.5">
           {formattedShortDate(
-            batch.createdAt
+            batch.createdAt,
+            locale
           )}
           {' · '}
-          {
-            batch.totalCreatives
-          }{' '}
-          creative
-          {batch.totalCreatives ===
-          1
-            ? ''
-            : 's'}
+          {t('history.creatives', { count: batch.totalCreatives })}
         </p>
 
         <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs mt-1">
           <span className="text-muted-foreground">
-            {
-              completedCount
-            }{' '}
-            completed
+            {t('history.completed', { count: completedCount })}
           </span>
 
           {failedCount >
             0 && (
             <span className="text-red-600 dark:text-red-400 font-medium">
-              {
-                failedCount
-              }{' '}
-              error
-              {failedCount ===
-              1
-                ? ''
-                : 's'}
+              {t('history.errors', { count: failedCount })}
             </span>
           )}
 
           {missingCount >
             0 && (
             <span className="text-amber-600 dark:text-amber-400 font-medium">
-              {
-                missingCount
-              }{' '}
-              missing
+              {t('history.missing', { count: missingCount })}
             </span>
           )}
         </div>
@@ -1082,6 +1076,8 @@ function ScanRow({
     | undefined;
   onClick: () => void;
 }) {
+  const { t, locale } = useI18n();
+
   const failed =
     isScanError(
       scan
@@ -1136,10 +1132,8 @@ function ScanRow({
             className="w-full h-full object-cover"
           />
         ) : (
-          <span className="text-[10px] text-muted-foreground capitalize px-1 text-center">
-            {
-              scan.content_type
-            }
+          <span className="text-[10px] text-muted-foreground px-1 text-center">
+            {contentTypeLabel(t, scan.content_type)}
           </span>
         )}
       </div>
@@ -1147,13 +1141,14 @@ function ScanRow({
       <div className="flex-1 min-w-0">
         <p className="font-semibold text-sm truncate">
           {scan.file_name ||
-            'Untitled scan'}
+            t('common.untitledScan')}
         </p>
 
         <div className="flex items-center gap-1.5 text-xs text-muted-foreground mt-0.5">
           <span>
             {formattedShortDate(
-              scan.created_at
+              scan.created_at,
+              locale
             )}
           </span>
 
@@ -1198,17 +1193,17 @@ function ScanRow({
           }`}
         >
           {failed
-            ? 'Scan failed'
+            ? t('history.scanFailed')
             : violations.length ===
               0
-            ? 'No violations found'
-            : `${violations.length} violation${violations.length === 1 ? '' : 's'} found · ${types.join(' + ')}`}
+            ? t('history.noViolations')
+            : t('history.violationsFound', { count: violations.length, types: types.join(' + ') })}
         </p>
       </div>
 
       {failed ? (
         <span className="shrink-0 px-2.5 py-1 rounded-full text-xs font-semibold bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300">
-          Error
+          {t('common.error')}
         </span>
       ) : (
         confidence && (
@@ -1220,9 +1215,7 @@ function ScanRow({
               ]
             }`}
           >
-            {
-              confidence.riskLevel
-            }
+            {riskLabel(t, confidence.riskClass)}
           </span>
         )
       )}
@@ -1246,6 +1239,8 @@ function BatchDetail({
     id: string
   ) => void;
 }) {
+  const { t, locale } = useI18n();
+
   const sortedScans =
     [...batch.scans].sort(
       (
@@ -1317,58 +1312,39 @@ function BatchDetail({
           <polyline points="15 18 9 12 15 6" />
         </svg>
 
-        Back
+        {t('common.back')}
       </button>
 
       <div className="mb-5">
         <h1 className="text-xl font-bold">
-          Batch scan
+          {t('history.batchScan')}
         </h1>
 
         <p className="text-sm text-muted-foreground mt-1">
           {formattedShortDate(
-            batch.createdAt
+            batch.createdAt,
+            locale
           )}
           {' · '}
-          {
-            batch.totalCreatives
-          }{' '}
-          creative
-          {batch.totalCreatives ===
-          1
-            ? ''
-            : 's'}
+          {t('history.creatives', { count: batch.totalCreatives })}
         </p>
 
         <div className="flex flex-wrap items-center gap-2 mt-2 text-xs">
           <span className="text-muted-foreground">
-            {
-              successfulCount
-            }{' '}
-            completed
+            {t('history.completed', { count: successfulCount })}
           </span>
 
           {failedCount >
             0 && (
             <span className="text-red-600 dark:text-red-400 font-medium">
-              {
-                failedCount
-              }{' '}
-              error
-              {failedCount ===
-              1
-                ? ''
-                : 's'}
+              {t('history.errors', { count: failedCount })}
             </span>
           )}
 
           {missingCount >
             0 && (
             <span className="text-amber-600 dark:text-amber-400 font-medium">
-              {
-                missingCount
-              }{' '}
-              missing
+              {t('history.missing', { count: missingCount })}
             </span>
           )}
         </div>
@@ -1419,6 +1395,8 @@ function ScanDetail({
     | undefined;
   onBack: () => void;
 }) {
+  const { t, locale } = useI18n();
+
   const failed =
     isScanError(
       scan
@@ -1469,7 +1447,7 @@ function ScanDetail({
           <polyline points="15 18 9 12 15 6" />
         </svg>
 
-        Back
+        {t('common.back')}
       </button>
 
       <div className="bg-card border border-border rounded-xl overflow-hidden">
@@ -1489,30 +1467,25 @@ function ScanDetail({
           <div className="flex items-start justify-between gap-3 mb-1">
             <h1 className="text-lg font-bold break-all">
               {scan.file_name ||
-                'Untitled scan'}
+                t('common.untitledScan')}
             </h1>
           </div>
 
           <div className="flex flex-wrap items-center gap-2 mb-4">
-            <span className="px-2 py-0.5 rounded text-xs font-medium border border-border capitalize">
-              {scan.scan_type ||
-                'regular'}{' '}
-              scan
+            <span className="px-2 py-0.5 rounded text-xs font-medium border border-border">
+              {scan.scan_type === 'deep'
+                ? t('history.scanTypeBadge.deep')
+                : t('history.scanTypeBadge.regular')}
             </span>
 
-            <span className="px-2 py-0.5 rounded text-xs font-medium border border-border capitalize">
-              {
-                scan.content_type
-              }
+            <span className="px-2 py-0.5 rounded text-xs font-medium border border-border">
+              {contentTypeLabel(t, scan.content_type)}
             </span>
 
             {scan.batch_position !==
               null && (
               <span className="px-2 py-0.5 rounded text-xs font-medium border border-border">
-                Batch #
-                {
-                  scan.batch_position
-                }
+                {t('history.batchBadge', { position: scan.batch_position })}
               </span>
             )}
 
@@ -1520,7 +1493,7 @@ function ScanDetail({
               {new Date(
                 scan.created_at
               ).toLocaleDateString(
-                undefined,
+                locale,
                 {
                   month:
                     'long',
@@ -1564,7 +1537,7 @@ function ScanDetail({
 
             {failed ? (
               <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300">
-                Error
+                {t('common.error')}
               </span>
             ) : (
               confidence && (
@@ -1576,9 +1549,7 @@ function ScanDetail({
                     ]
                   }`}
                 >
-                  {
-                    confidence.riskLevel
-                  }
+                  {riskLabel(t, confidence.riskClass)}
                 </span>
               )
             )}
@@ -1587,17 +1558,11 @@ function ScanDetail({
           {failed ? (
             <div className="rounded-lg border border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-900/20 p-4">
               <p className="text-sm font-semibold text-red-800 dark:text-red-300">
-                Scan failed
+                {t('history.scanFailed')}
               </p>
 
               <p className="text-xs text-red-700 dark:text-red-400 mt-1">
-                This scan
-                could not be
-                completed.
-                Please try
-                scanning this
-                creative
-                again.
+                {t('history.failedBody')}
               </p>
             </div>
           ) : processedViolations.length ===
@@ -1608,10 +1573,7 @@ function ScanDetail({
               </span>
 
               <span>
-                No violations
-                detected for
-                this
-                platform!
+                {t('common.noViolationsPlatform')}
               </span>
             </div>
           ) : (
@@ -1629,9 +1591,7 @@ function ScanDetail({
                     }
                   >
                     <p className="text-sm font-semibold mb-2">
-                      {
-                        type
-                      }
+                      {groupLabel(t, type)}
                     </p>
 
                     <div className="space-y-2">
@@ -1648,7 +1608,7 @@ function ScanDetail({
                               : violation
                                   .frames
                                   ?.length
-                              ? `🎞️ Frames: ${violation.frames.join(', ')}`
+                              ? `🎞️ ${t('common.framesLine', { frames: violation.frames.join(', ') })}`
                               : null;
 
                           return (
@@ -1684,12 +1644,7 @@ function ScanDetail({
                                   {violation.editingWorkaround && (
                                     <details className="mt-1.5">
                                       <summary className="cursor-pointer text-primary font-medium">
-                                        Can't
-                                        reshoot?
-                                        Try these
-                                        editing
-                                        fixes
-                                        instead
+                                        {t('common.canReshoot')}
                                       </summary>
 
                                       <div className="mt-1 text-muted-foreground">
@@ -1703,10 +1658,8 @@ function ScanDetail({
                                 </div>
                               )}
 
-                              <div className="text-xs text-muted-foreground mt-1.5 capitalize">
-                                Severity:{' '}
-                                {violation.severity ||
-                                  'medium'}
+                              <div className="text-xs text-muted-foreground mt-1.5 first-letter:uppercase">
+                                {t('common.severityLine', { level: severityLabel(t, violation.severity) })}
                               </div>
                             </div>
                           );
@@ -1720,13 +1673,7 @@ function ScanDetail({
           )}
 
           <p className="text-xs text-muted-foreground text-center mt-6 pt-4 border-t border-border">
-            ⚠ This
-            analysis
-            provides
-            guidance only
-            and does not
-            guarantee ad
-            approval.
+            ⚠ {t('common.guidanceOnly')}
           </p>
         </div>
       </div>
