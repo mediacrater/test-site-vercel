@@ -31,7 +31,7 @@ export function Features() {
     <section
       id="features"
       aria-labelledby="features-title"
-      className="relative border-y border-border bg-[linear-gradient(180deg,var(--hover),transparent)] py-24 md:py-32"
+      className="relative border-y border-border bg-[linear-gradient(180deg,var(--hover),transparent)] py-16 sm:py-24 md:py-32"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div data-verse="Colossians 3:23" className="max-w-3xl">

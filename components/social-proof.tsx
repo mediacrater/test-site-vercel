@@ -18,9 +18,9 @@ const shots = [
 
 export function SocialProof() {
   return (
-    <section aria-labelledby="proof-title" className="overflow-hidden px-4 py-12 sm:px-6 md:py-16 lg:px-8">
-      <div className="lux-glass mx-auto grid max-w-7xl items-center gap-14 rounded-[32px] px-6 py-14 [background:radial-gradient(70%_90%_at_100%_0%,var(--glow-1),transparent_60%),var(--glass)] sm:px-10 lg:grid-cols-12 lg:gap-10 lg:px-14 lg:py-20">
-        <div className="lg:col-span-5">
+    <section aria-labelledby="proof-title" className="overflow-hidden px-4 py-8 sm:px-6 sm:py-12 md:py-16 lg:px-8">
+      <div className="lux-glass mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 rounded-[32px] px-6 py-10 sm:gap-14 sm:py-14 [background:radial-gradient(70%_90%_at_100%_0%,var(--glow-1),transparent_60%),var(--glass)] sm:px-10 lg:grid-cols-12 lg:gap-10 lg:px-14 lg:py-20">
+        <div className="min-w-0 lg:col-span-5">
           <h2 id="proof-title" className="display-lg text-[clamp(2.1rem,4.4vw,3.4rem)]">
             The people buying the traffic know the problem.
           </h2>
@@ -33,8 +33,8 @@ export function SocialProof() {
           </p>
         </div>
 
-        <div className="lg:col-span-7">
-          <ul className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 [scrollbar-width:none]">
+        <div className="min-w-0 lg:col-span-7">
+          <ul className="-mx-6 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 [scrollbar-width:none]">
             {shots.map((s, i) => (
               <li
                 key={s.src}

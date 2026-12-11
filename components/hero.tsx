@@ -30,7 +30,7 @@ export function Hero() {
   return (
     <section
       data-verse="John 14:6 - Jesus answered: I am the way and the truth and the life. No one comes to the Father except through me."
-      className="relative pb-20 pt-[calc(var(--header-h)+3rem)] md:pb-28 md:pt-[calc(var(--header-h)+4.5rem)]"
+      className="relative pb-12 pt-[calc(var(--header-h)+2rem)] sm:pb-20 sm:pt-[calc(var(--header-h)+3rem)] md:pb-28 md:pt-[calc(var(--header-h)+4.5rem)]"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Luxury tech layout: copy on the left, the example scan on the right
@@ -108,7 +108,7 @@ export function Hero() {
             href={YOUTUBE_DEMO_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-[0.95rem] font-medium text-link hover:underline"
+            className="inline-flex min-h-11 items-center gap-1.5 text-[0.95rem] font-medium text-link hover:underline"
           >
             Watch the demo on YouTube
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

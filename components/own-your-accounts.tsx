@@ -48,7 +48,7 @@ export function OwnYourAccounts() {
   const showPostLink = post.status === "live"
 
   return (
-    <section id="own-your-accounts" aria-labelledby="own-title" className="py-24 md:py-32">
+    <section id="own-your-accounts" aria-labelledby="own-title" className="py-16 sm:py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl">
           <h2 id="own-title" className="display-lg text-[clamp(2.1rem,4.4vw,3.4rem)]">
@@ -61,7 +61,28 @@ export function OwnYourAccounts() {
           </p>
         </div>
 
-        <div className="lux-glass relative mt-14 overflow-x-auto rounded-[22px]">
+        {/* Phones: one card per topic, both answers stacked, so nothing scrolls sideways.
+            The table below replaces it from md up. display:none hides the unused one
+            from screen readers too, so the content is never read twice. */}
+        <ul className="lux-glass mt-10 divide-y divide-border rounded-[22px] md:hidden" aria-label="Renting an agency ad account compared with owning your ad account">
+          {rows.map((row) => (
+            <li key={row.topic} className="px-5 py-4">
+              <p className="font-medium text-strong">{row.topic}</p>
+              <dl className="mt-2 grid gap-2.5 text-[0.95rem] leading-relaxed">
+                <div>
+                  <dt className="text-sm text-subtle">Rented agency account</dt>
+                  <dd className="mt-0.5 text-muted-foreground">{row.rented}</dd>
+                </div>
+                <div className="border-l-2 border-l-primary pl-3">
+                  <dt className="text-sm font-medium text-strong">Your own account</dt>
+                  <dd className="mt-0.5 text-foreground">{row.owned}</dd>
+                </div>
+              </dl>
+            </li>
+          ))}
+        </ul>
+
+        <div className="lux-glass relative mt-14 hidden overflow-x-auto rounded-[22px] md:block">
           <table className="w-full min-w-[680px] border-collapse text-left text-[0.975rem]">
             <caption className="sr-only">Renting an agency ad account compared with owning your ad account</caption>
             <thead>

@@ -20,7 +20,7 @@ const points = [
 
 export function AdAccountInsurance() {
   return (
-    <section aria-labelledby="insurance-title" className="py-24 md:py-32">
+    <section aria-labelledby="insurance-title" className="py-16 sm:py-24 md:py-32">
       <div className="mx-auto grid max-w-7xl gap-14 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-[calc(var(--header-h)+3rem)]">

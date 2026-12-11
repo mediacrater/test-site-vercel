@@ -39,7 +39,7 @@ export function HowItWorks() {
   const { ref, inView } = useInView<HTMLOListElement>({ threshold: 0.4 })
 
   return (
-    <section id="how-it-works" aria-labelledby="how-title" className="py-24 md:py-32">
+    <section id="how-it-works" aria-labelledby="how-title" className="py-16 sm:py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div data-verse="1 Corinthians 10:31">
           <h2 id="how-title" className="display-lg text-[clamp(2.1rem,4.4vw,3.4rem)]">

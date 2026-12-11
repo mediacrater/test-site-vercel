@@ -318,7 +318,7 @@ function Timeline({
           disabled={!done}
           aria-label={`${SEV[f.severity].label} risk at ${fmt(f.t)}: ${f.title}`}
           aria-pressed={active}
-          className="absolute top-1/2 z-20 h-7 w-7 rounded-full disabled:cursor-default"
+          className="absolute top-1/2 z-20 h-7 w-7 rounded-full before:absolute before:-inset-2 before:content-[''] disabled:cursor-default"
           style={{
             left: `${(f.t / DURATION) * 100}%`,
             transform: "translate(-50%, -50%)",
@@ -443,8 +443,10 @@ function Creative({ scene, highlight }: { scene: "a" | "b" | "c" | "d"; highligh
       : undefined
 
   return (
-    <div className="mx-auto w-[min(62vw,250px)] @xl:w-full" aria-hidden="true">
-      <div className="relative aspect-[9/16] overflow-hidden rounded-[22px] bg-[#2a1a24] ring-1 ring-white/10">
+    <div className="mx-auto w-[min(50vw,210px)] @xl:w-full" aria-hidden="true">
+      {/* @container: text inside the mock phone is sized in cqw (percent of the
+          phone's width), so it keeps the same proportions at every phone size. */}
+      <div className="@container relative aspect-[9/16] overflow-hidden rounded-[22px] bg-[#2a1a24] ring-1 ring-white/10">
         {/* Scene backgrounds crossfade */}
         {(["a", "b", "c", "d"] as const).map((s) => (
           <div
@@ -472,7 +474,7 @@ function Creative({ scene, highlight }: { scene: "a" | "b" | "c" | "d"; highligh
           className="absolute inset-x-[9%] top-[16%] flex justify-center transition-opacity duration-300"
           style={{ opacity: scene === "a" ? 1 : 0 }}
         >
-          <span className="rounded-lg bg-white px-3 py-1.5 text-center text-[clamp(0.85rem,3.6vw,1.05rem)] font-semibold leading-tight text-[#111]" style={ring("top")}>
+          <span className="rounded-lg bg-white px-3 py-1.5 text-center text-[clamp(0.8rem,6.6cqw,1.05rem)] font-semibold leading-tight text-[#111]" style={ring("top")}>
             Struggling with acne?
           </span>
         </div>
@@ -483,7 +485,7 @@ function Creative({ scene, highlight }: { scene: "a" | "b" | "c" | "d"; highligh
           style={{ opacity: scene === "b" ? 1 : 0 }}
         >
           <span
-            className="rounded-lg px-2 py-1 text-center font-display text-[clamp(1.05rem,4.6vw,1.45rem)] font-semibold leading-[1.05] text-white"
+            className="rounded-lg px-2 py-1 text-center font-display text-[clamp(0.95rem,8.8cqw,1.45rem)] font-semibold leading-[1.05] text-white"
             style={{ textShadow: "0 2px 0 #000, 0 0 12px rgba(0,0,0,.45)", ...ring("middle") }}
           >
             Clear skin in 3 days. Guaranteed.
@@ -495,7 +497,7 @@ function Creative({ scene, highlight }: { scene: "a" | "b" | "c" | "d"; highligh
           className="absolute inset-x-[7%] bottom-[7%] flex justify-center transition-opacity duration-300"
           style={{ opacity: scene === "c" ? 1 : 0 }}
         >
-          <span className="inline-flex items-start gap-1.5 rounded-md bg-black/70 px-2.5 py-1.5 text-[clamp(0.72rem,3vw,0.85rem)] font-semibold leading-snug text-white" style={ring("subtitle")}>
+          <span className="inline-flex items-start gap-1.5 rounded-md bg-black/70 px-2.5 py-1.5 text-[clamp(0.68rem,5.4cqw,0.85rem)] font-semibold leading-snug text-white" style={ring("subtitle")}>
             <Volume2 className="mt-[2px] h-3.5 w-3.5 shrink-0" />
             Dermatologists don&rsquo;t want you to know this.
           </span>
@@ -506,8 +508,8 @@ function Creative({ scene, highlight }: { scene: "a" | "b" | "c" | "d"; highligh
           className="absolute inset-0 flex flex-col items-center justify-center gap-3 px-[10%] text-center text-white transition-opacity duration-500"
           style={{ opacity: scene === "d" ? 1 : 0 }}
         >
-          <p className="font-display text-[clamp(1.4rem,6vw,1.9rem)] font-semibold leading-none">50% off today</p>
-          <p className="timecode rounded-md px-2 py-0.5 text-[clamp(0.85rem,3.4vw,1rem)] font-semibold text-[#ffd7a8]" style={ring("endcard")}>
+          <p className="font-display text-[clamp(1.2rem,11.5cqw,1.9rem)] font-semibold leading-none">50% off today</p>
+          <p className="timecode rounded-md px-2 py-0.5 text-[clamp(0.8rem,6cqw,1rem)] font-semibold text-[#ffd7a8]" style={ring("endcard")}>
             Ends in 09:59
           </p>
           <span className="mt-2 rounded-full bg-white px-5 py-2 text-sm font-semibold text-[#2a1a24]">Shop now</span>
@@ -519,7 +521,7 @@ function Creative({ scene, highlight }: { scene: "a" | "b" | "c" | "d"; highligh
           <MessageCircle className="h-5 w-5" />
           <Send className="h-5 w-5" />
         </div>
-        <div className="absolute left-[6%] top-[5%] flex items-center gap-1.5 text-[0.7rem] font-semibold text-white/90">
+        <div className="absolute left-[6%] top-[5%] flex items-center gap-1.5 text-[clamp(0.62rem,4.6cqw,0.75rem)] font-semibold text-white/90">
           <span className="h-5 w-5 rounded-full bg-white/80" />
           sample.skincare
           <span className="font-normal text-white/70">Sponsored</span>

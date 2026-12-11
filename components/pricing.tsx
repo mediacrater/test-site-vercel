@@ -96,7 +96,7 @@ export function Pricing() {
   const [showTable, setShowTable] = useState(false)
 
   return (
-    <section id="pricing" aria-labelledby="pricing-title" className="py-24 md:py-32">
+    <section id="pricing" aria-labelledby="pricing-title" className="py-16 sm:py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div data-verse="Matthew 6:33" className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>

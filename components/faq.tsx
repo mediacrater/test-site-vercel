@@ -31,7 +31,7 @@ export function FAQ() {
   const visible = showAll ? faqs : faqs.slice(0, FIRST_VISIBLE)
 
   return (
-    <section id="faq" aria-labelledby="faq-title" className="border-t border-border py-24 md:py-32">
+    <section id="faq" aria-labelledby="faq-title" className="border-t border-border py-16 sm:py-24 md:py-32">
       <JsonLd
         data={{
           "@context": "https://schema.org",
