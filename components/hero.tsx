@@ -5,7 +5,7 @@ import { useEffect, useState } from "react"
 import { MorphWord } from "@/components/home/morph-word"
 import { ScanReel } from "@/components/home/scan-reel"
 import { usePrefersReducedMotion } from "@/hooks/use-in-view"
-import { ArrowUpRight } from "lucide-react"
+import { ArrowUpRight, Check } from "lucide-react"
 import { SIGNIN_URL, SIGNUP_URL, YOUTUBE_DEMO_URL } from "@/lib/site-links"
 
 const PLATFORMS = [
@@ -33,32 +33,34 @@ export function Hero() {
       className="relative pb-20 pt-[calc(var(--header-h)+3rem)] md:pb-28 md:pt-[calc(var(--header-h)+4.5rem)]"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <h1 className="display-xl text-[clamp(2.75rem,11.2vw,4rem)] sm:text-[clamp(3rem,7.6vw,6.5rem)]">
-          <span className="sr-only">Know before you launch.</span>
-          <span aria-hidden="true">
-            <MorphWord from="Question" to="Know" changed={known} reduced={reduced} />
-            <br className="sm:hidden" />
-            <span className="hidden sm:inline"> </span>
-            before
-            <br className="hidden sm:inline" />
-            <span className="sm:hidden"> </span>
-            <span className="hidden sm:inline"> </span>
-            you
-            <br className="sm:hidden" />
-            <span className="hidden sm:inline"> </span>
-            launch
-            <MorphWord from="..?" to="." changed={known} reduced={reduced} />
-          </span>
-        </h1>
+        {/* Luxury tech layout: copy on the left, the example scan on the right
+            from xl (1280px) up (about 1 : 1.35), stacked on smaller screens. */}
+        <div className="grid items-center gap-10 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] xl:gap-12">
+          <div className="min-w-0">
+            <h1 className="display-xl text-[clamp(2.75rem,11.2vw,4rem)] sm:text-[clamp(3rem,7.6vw,5.25rem)] xl:text-[clamp(2.75rem,5vw,4.5rem)]">
+              <span className="sr-only">Know before you launch.</span>
+              <span aria-hidden="true">
+                <MorphWord from="Question" to="Know" changed={known} reduced={reduced} />
+                <br className="sm:hidden" />
+                <span className="hidden sm:inline"> </span>
+                before
+                <br className="hidden sm:inline" />
+                <span className="sm:hidden"> </span>
+                <span className="hidden sm:inline"> </span>
+                you
+                <br className="sm:hidden" />
+                <span className="hidden sm:inline"> </span>
+                launch
+                <MorphWord from="..?" to="." changed={known} reduced={reduced} />
+              </span>
+            </h1>
 
-        <div className="mt-8 grid gap-8 md:mt-10 lg:grid-cols-12 lg:items-end lg:gap-10">
-          <p className="max-w-[40ch] text-lg leading-relaxed text-muted-foreground sm:text-xl lg:col-span-7">
-            Mediacrater scans your video and image ads for likely policy issues, with timestamps and suggested fixes,
-            before you spend money promoting them.
-          </p>
+            <p className="mt-6 max-w-[40ch] text-lg leading-relaxed text-muted-foreground sm:text-xl">
+              Mediacrater scans your video and image ads for likely policy issues, with timestamps and suggested fixes,
+              before you spend money promoting them.
+            </p>
 
-          <div className="flex flex-col gap-3 lg:col-span-5 lg:items-end">
-            <div className="flex flex-wrap gap-3">
+            <div className="mt-7 flex flex-wrap gap-3">
               <a
                 href={SIGNUP_URL}
                 className="lux-cta inline-flex h-14 items-center rounded-2xl px-8 text-base font-semibold active:scale-[0.98]"
@@ -72,15 +74,27 @@ export function Hero() {
                 Log in
               </a>
             </div>
-            <p className="text-sm text-muted-foreground">14-day free trial with 5 scans. No credit card required.</p>
+
+            <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-1.5 text-sm text-muted-foreground">
+              <li className="flex items-center gap-1.5">
+                <Check className="h-4 w-4 text-sev-low" strokeWidth={2.8} aria-hidden="true" />
+                14-day free trial with 5 scans
+              </li>
+              <li className="flex items-center gap-1.5">
+                <Check className="h-4 w-4 text-sev-low" strokeWidth={2.8} aria-hidden="true" />
+                No credit card required
+              </li>
+            </ul>
+          </div>
+
+          {/* @container: the example scan lays itself out by the width of this
+              column, not the screen (see components/home/scan-reel.tsx). */}
+          <div className="@container min-w-0">
+            <ScanReel onComplete={() => setKnown(true)} />
           </div>
         </div>
 
-        <div className="mt-12 md:mt-16">
-          <ScanReel onComplete={() => setKnown(true)} />
-        </div>
-
-        <div className="lux-glass mt-8 flex flex-wrap items-center justify-between gap-x-8 gap-y-4 rounded-[18px] px-6 py-4">
+        <div className="lux-glass mt-10 flex flex-wrap items-center justify-between gap-x-8 gap-y-4 rounded-[18px] px-6 py-4">
           <p className="text-[0.95rem] text-muted-foreground">Checks creatives against the ad policies of</p>
           <ul className="flex flex-wrap items-center gap-x-6 gap-y-3">
             {PLATFORMS.map((p) => (

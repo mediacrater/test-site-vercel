@@ -9,6 +9,11 @@ import { Heart, MessageCircle, Send, Volume2 } from "lucide-react"
  * findings appear as it reaches them, then the visitor can click any marker or
  * finding to jump to it, the same way the real results page works.
  * Everything here is illustrative and labeled as an example in the UI.
+ *
+ * Layout breakpoints are container queries (@xl, @3xl, @4xl): the hero puts
+ * this in a column next to the headline on large screens, so it sizes itself
+ * by that column's width rather than the screen's. Its parent must have the
+ * @container class (components/hero.tsx).
  */
 
 type Severity = "high" | "medium" | "low"
@@ -163,10 +168,10 @@ export function ScanReel({ onComplete }: { onComplete?: () => void }) {
 
   return (
     <figure
-      className="relative overflow-hidden rounded-[28px] border border-ink-line bg-ink bg-[radial-gradient(80%_60%_at_100%_0%,rgba(76,141,255,0.16),transparent_60%)] p-4 text-ink-text shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_40px_90px_-40px_var(--glow-1),0_30px_60px_-34px_rgba(0,0,0,0.6)] sm:p-6 lg:p-8"
+      className="relative overflow-hidden rounded-[28px] border border-ink-line bg-ink bg-[radial-gradient(80%_60%_at_100%_0%,rgba(76,141,255,0.16),transparent_60%)] p-4 text-ink-text shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_40px_90px_-40px_var(--glow-1),0_30px_60px_-34px_rgba(0,0,0,0.6)] @lg:p-6 @3xl:p-8"
       aria-label="Example scan of a sample ad"
     >
-      <div className="grid gap-6 md:grid-cols-[minmax(0,240px)_minmax(0,1fr)] lg:grid-cols-[minmax(0,280px)_minmax(0,1fr)] lg:gap-10">
+      <div className="grid gap-6 @xl:grid-cols-[minmax(0,200px)_minmax(0,1fr)] @3xl:grid-cols-[minmax(0,240px)_minmax(0,1fr)] @4xl:grid-cols-[minmax(0,280px)_minmax(0,1fr)] @4xl:gap-10">
         <Creative scene={scene} highlight={highlight} />
 
         {/* Findings panel */}
@@ -233,11 +238,11 @@ export function ScanReel({ onComplete }: { onComplete?: () => void }) {
           </ul>
 
           {/* Detail pane: fixed minimum height so nothing below it moves. */}
-          <div className="mt-4 min-h-[13.5rem] rounded-2xl border border-ink-line bg-ink-2 p-4 sm:p-5">
+          <div className="mt-4 min-h-[13.5rem] rounded-2xl border border-ink-line bg-ink-2 p-4 @lg:p-5">
             {selected ? (
               <div key={selected.id} className="animate-in fade-in-0 duration-300">
                 <div className="flex items-baseline justify-between gap-4">
-                  <p className="font-display text-lg font-semibold leading-snug sm:text-xl">{selected.title}</p>
+                  <p className="font-display text-lg font-semibold leading-snug @3xl:text-xl">{selected.title}</p>
                   <span
                     className="shrink-0 rounded-full px-2.5 py-0.5 text-xs font-semibold"
                     style={{ color: SEV[selected.severity].color, background: SEV[selected.severity].soft }}
@@ -249,7 +254,7 @@ export function ScanReel({ onComplete }: { onComplete?: () => void }) {
                   {selected.source} at <span className="timecode">{fmt(selected.t)}</span>
                 </p>
                 <p className="mt-1 text-[0.95rem] font-semibold">&ldquo;{selected.quote}&rdquo;</p>
-                <dl className="mt-4 grid gap-3 text-[0.95rem] leading-relaxed sm:grid-cols-2 sm:gap-5">
+                <dl className="mt-4 grid gap-3 text-[0.95rem] leading-relaxed @4xl:grid-cols-2 @4xl:gap-5">
                   <div>
                     <dt className="text-sm text-ink-muted">Why it was flagged</dt>
                     <dd className="mt-0.5">{selected.why}</dd>
@@ -438,7 +443,7 @@ function Creative({ scene, highlight }: { scene: "a" | "b" | "c" | "d"; highligh
       : undefined
 
   return (
-    <div className="mx-auto w-[min(62vw,250px)] md:w-full" aria-hidden="true">
+    <div className="mx-auto w-[min(62vw,250px)] @xl:w-full" aria-hidden="true">
       <div className="relative aspect-[9/16] overflow-hidden rounded-[22px] bg-[#2a1a24] ring-1 ring-white/10">
         {/* Scene backgrounds crossfade */}
         {(["a", "b", "c", "d"] as const).map((s) => (
