@@ -133,7 +133,7 @@ export default function AuthCallbackPage() {
 
         {stage === 'consent' && (
           <div className="text-left">
-            <h2 className="text-2xl font-bold mb-2">One last step</h2>
+            <h2 className="text-2xl font-semibold mb-2">One last step</h2>
             <p className="text-sm text-muted-foreground mb-5">
               Please confirm the following to finish creating your account.
             </p>
@@ -161,7 +161,7 @@ export default function AuthCallbackPage() {
               </span>
             </label>
             {message && (
-              <p className="mt-3 text-sm text-red-600 dark:text-red-400">{message}</p>
+              <p className="mt-3 text-sm text-sev-high">{message}</p>
             )}
             <button
               type="button"
@@ -176,7 +176,7 @@ export default function AuthCallbackPage() {
 
         {stage === 'error' && (
           <>
-            <h2 className="text-xl font-bold mb-2">Sign-in didn&apos;t finish</h2>
+            <h2 className="text-xl font-semibold mb-2">Sign-in didn&apos;t finish</h2>
             <p className="text-sm text-muted-foreground mb-5">{message}</p>
             <button
               type="button"
@@ -191,7 +191,7 @@ export default function AuthCallbackPage() {
 
         {stage === 'restart' && (
           <>
-            <h2 className="text-xl font-bold mb-2">Please start again</h2>
+            <h2 className="text-xl font-semibold mb-2">Please start again</h2>
             <p className="text-sm text-muted-foreground mb-5">{message}</p>
             <div className="flex flex-col gap-2">
               <Link

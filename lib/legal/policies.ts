@@ -2,6 +2,8 @@
 // Single list of policy pages. The policy side nav, the footer's Legal column and
 // app/sitemap.ts all read from here, so a new policy only needs to be added once.
 
+import { SUPPORT_EMAIL } from "@/lib/support-email"
+
 export interface PolicyLink {
   href: string
   /** Full name, used in the footer and as the page title. */
@@ -19,4 +21,5 @@ export const POLICIES: PolicyLink[] = [
   { href: "/ip-rights", label: "IP Rights Policy", navLabel: "IP rights" },
 ]
 
-export const CONTACT_EMAIL = "hello.mediacrater@gmail.com"
+// Comes from NEXT_PUBLIC_SUPPORT_EMAIL (lib/support-email.ts).
+export const CONTACT_EMAIL = SUPPORT_EMAIL

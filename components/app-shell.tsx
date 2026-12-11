@@ -20,13 +20,18 @@
 // CHANGES (onboarding): the mobile menu gets the same "Onboarding questions"
 // item the desktop sidebar has (components/app-sidebar.tsx), under the same
 // rule: shown until onboarding is completed.
+//
+// CHANGES (luxury tech redesign): the desktop top bar is gone. Everything it
+// held (plan, scans left, light/dark switch, account menu with the extension
+// link and Sign out) now sits at the bottom of the sidebar, so app pages keep
+// the full screen height. components/app-topbar.tsx is no longer used.
+// The mobile strip and menu keep the same items, restyled.
 
 import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { Menu, X, LayoutDashboard, History, Settings as SettingsIcon, ClipboardList } from 'lucide-react';
 import { AppSidebar } from '@/components/app-sidebar';
-import { AppTopBar } from '@/components/app-topbar';
 import { useAccountLocked } from '@/lib/mediacrater/useAccountLocked';
 import { CommandPalette } from '@/components/command-palette';
 import { KeyboardShortcuts } from '@/components/keyboard-shortcuts';
@@ -53,11 +58,14 @@ export function AppShell({
   userEmail,
   plan = null,
   scansRemaining = null,
+  scansPerMonth = null,
   children,
 }: {
   userEmail: string | null;
   plan?: string | null;
   scansRemaining?: number | null;
+  /** Monthly allowance, for the meter in the sidebar's plan card. Optional. */
+  scansPerMonth?: number | null;
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
@@ -78,35 +86,40 @@ export function AppShell({
   }
 
   return (
-    <div className="min-h-screen bg-background text-foreground flex">
-      <AppSidebar />
+    <div className="flex min-h-screen text-foreground">
+      <AppSidebar
+        userEmail={userEmail}
+        plan={plan}
+        scansRemaining={scansRemaining}
+        scansPerMonth={scansPerMonth}
+        accountLocked={accountLocked}
+      />
       <CommandPalette />
       <KeyboardShortcuts />
       <ApiHostClearance />
       <TrialEndedDialog />
 
-      <div className="flex-1 min-w-0">
-        <AppTopBar userEmail={userEmail} plan={plan} scansRemaining={scansRemaining} accountLocked={accountLocked} />
+      <div className="min-w-0 flex-1">
         <TrialBanner scansRemaining={scansRemaining} />
 
-        {/* Mobile top bar — sidebar + desktop top bar are both lg:-only */}
-        <div className="lg:hidden sticky top-0 z-40 flex items-center justify-between h-14 px-4 border-b border-border bg-background/95 backdrop-blur-sm">
-          <Link href="/" className="font-bold text-sm">
+        {/* Mobile top bar: the sidebar is lg-only */}
+        <div className="sticky top-0 z-40 flex h-14 items-center justify-between border-b border-border bg-[var(--glass-solid)] px-4 backdrop-blur-xl lg:hidden">
+          <Link href="/" className="text-sm font-semibold text-strong">
             Mediacrater
           </Link>
           <div className="flex items-center gap-2">
             {plan && (
-              <span className="text-xs font-medium text-foreground border border-border rounded-full px-2 py-1 capitalize">
+              <span className="lux-ghost rounded-full px-2.5 py-1 text-xs font-medium capitalize">
                 {plan}
               </span>
             )}
             {scansRemaining !== null && (
               accountLocked ? (
-                <span className="text-xs font-semibold px-2 py-1 rounded-full bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300">
+                <span className="rounded-full bg-sev-high-soft px-2.5 py-1 text-xs font-semibold text-sev-high">
                   Action required
                 </span>
               ) : (
-                <span className="font-mono text-xs tabular-nums px-2 py-1 rounded-full bg-primary/10 text-primary">
+                <span className="rounded-full bg-primary/10 px-2.5 py-1 font-mono text-xs tabular-nums text-primary">
                   {scansRemaining} left
                 </span>
               )
@@ -114,8 +127,9 @@ export function AppShell({
             <button
               type="button"
               onClick={() => setMobileNavOpen(!mobileNavOpen)}
-              className="p-2 text-muted-foreground hover:text-foreground"
+              className="flex h-10 w-10 items-center justify-center rounded-lg text-muted-foreground hover:bg-[var(--hover)] hover:text-foreground"
               aria-label={mobileNavOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={mobileNavOpen}
             >
               {mobileNavOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -123,7 +137,7 @@ export function AppShell({
         </div>
 
         {mobileNavOpen && (
-          <div className="lg:hidden border-b border-border bg-background px-4 py-3 space-y-1">
+          <div className="space-y-1 border-b border-border bg-[var(--glass-solid)] px-4 py-3 backdrop-blur-xl lg:hidden">
             {mobileNavItems.map((item) => {
               const active = pathname === item.href;
               const Icon = item.icon;
@@ -132,40 +146,40 @@ export function AppShell({
                   key={item.href}
                   href={item.href}
                   onClick={() => setMobileNavOpen(false)}
-                  className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium ${
-                    active ? 'bg-primary/10 text-primary' : 'text-muted-foreground hover:bg-secondary'
+                  className={`flex items-center gap-3 rounded-[10px] px-3 py-2.5 text-sm font-medium ${
+                    active ? 'bg-[var(--sel)] text-strong' : 'text-muted-foreground hover:bg-[var(--hover)]'
                   }`}
                 >
-                  <Icon className="w-4 h-4" />
+                  <Icon className="h-4 w-4" />
                   {item.label}
                 </Link>
               );
             })}
-            <div className="pt-2 mt-2 border-t border-border space-y-1">
+            <div className="mt-2 space-y-1 border-t border-border pt-2">
               <div className="flex items-center justify-between px-3 py-1">
-                {userEmail && <p className="text-xs text-muted-foreground truncate">{userEmail}</p>}
+                {userEmail && <p className="truncate text-xs text-muted-foreground">{userEmail}</p>}
                 <ThemeToggle />
               </div>
               <a
                 href={EXTENSION_LINK}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block px-3 py-2 rounded-lg text-sm text-muted-foreground hover:bg-secondary"
+                className="block rounded-[10px] px-3 py-2 text-sm text-muted-foreground hover:bg-[var(--hover)]"
               >
                 Get the Chrome extension ↗
               </a>
               <button
                 type="button"
                 onClick={handleSignOut}
-                className="block w-full text-left px-3 py-2 rounded-lg text-sm text-red-600 dark:text-red-400 hover:bg-secondary"
+                className="block w-full rounded-[10px] px-3 py-2 text-left text-sm font-medium text-destructive hover:bg-[var(--hover)]"
               >
-                Sign Out
+                Sign out
               </button>
             </div>
           </div>
         )}
 
-        <main className="max-w-[1200px] mx-auto px-6 lg:px-10 py-10">{children}</main>
+        <main className="mx-auto max-w-[1200px] px-6 py-10 lg:px-12">{children}</main>
       </div>
     </div>
   );

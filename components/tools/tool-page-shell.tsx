@@ -57,7 +57,7 @@ export function ToolPageShell({ tool, intro, children, method, limits, faqs }: T
           <Link href="/tools" className="hover:underline">Free tools</Link> / {tool.name}
         </nav>
 
-        <h1 className="mt-3 font-[family-name:var(--font-display)] text-3xl font-bold tracking-[-0.03em] sm:text-4xl">
+        <h1 className="lux-silver mt-3 font-[family-name:var(--font-display)] text-3xl font-medium tracking-[-0.03em] sm:text-4xl">
           {tool.name}
         </h1>
         <p className="mt-3 text-muted-foreground">{intro}</p>
@@ -79,7 +79,7 @@ export function ToolPageShell({ tool, intro, children, method, limits, faqs }: T
         </section>
 
         <section className="mt-12">
-          <h2 className="text-xl font-bold">How it works</h2>
+          <h2 className="text-xl font-semibold">How it works</h2>
           <div className="mt-3 space-y-3 text-sm leading-relaxed text-muted-foreground">{method}</div>
           <p className="mt-3 text-xs text-muted-foreground">
             Last checked against official sources: {tool.lastVerified}
@@ -87,14 +87,14 @@ export function ToolPageShell({ tool, intro, children, method, limits, faqs }: T
         </section>
 
         <section className="mt-10">
-          <h2 className="text-xl font-bold">Limitations</h2>
+          <h2 className="text-xl font-semibold">Limitations</h2>
           <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-muted-foreground">
             {limits.map((l) => <li key={l}>{l}</li>)}
           </ul>
         </section>
 
         <section className="mt-10">
-          <h2 className="text-xl font-bold">FAQ</h2>
+          <h2 className="text-xl font-semibold">FAQ</h2>
           <div className="mt-3 divide-y divide-border border-y border-border">
             {faqs.map((f) => (
               <details key={f.q} className="py-3">
@@ -107,7 +107,7 @@ export function ToolPageShell({ tool, intro, children, method, limits, faqs }: T
 
         {related.length > 0 && (
           <section className="mt-10">
-            <h2 className="text-xl font-bold">More free tools</h2>
+            <h2 className="text-xl font-semibold">More free tools</h2>
             <ul className="mt-3 grid gap-2 sm:grid-cols-2">
               {related.map((t) => (
                 <li key={t.slug}>

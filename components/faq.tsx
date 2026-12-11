@@ -1,4 +1,9 @@
 //components/faq.tsx
+// CHANGES (luxury tech redesign): the first 6 questions show, with "Show all"
+// for the rest. All of them stay in the page's FAQ structured data.
+"use client"
+
+import { useState } from "react"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { JsonLd } from "@/components/tools/json-ld"
 import { CONTACT_EMAIL } from "@/lib/legal/policies"
@@ -19,7 +24,12 @@ const faqs: [string, string][] = [
   ["Is Mediacrater affiliated with Meta, TikTok, or Google?", "No. Mediacrater is an independent tool and is not affiliated with, endorsed by, or sponsored by any of the platforms we analyze, including Meta. Platform logos are displayed solely for user experience to indicate which policies are being checked."],
 ]
 
+const FIRST_VISIBLE = 6
+
 export function FAQ() {
+  const [showAll, setShowAll] = useState(false)
+  const visible = showAll ? faqs : faqs.slice(0, FIRST_VISIBLE)
+
   return (
     <section id="faq" aria-labelledby="faq-title" className="border-t border-border py-24 md:py-32">
       <JsonLd
@@ -41,7 +51,7 @@ export function FAQ() {
             </h2>
             <p className="mt-5 max-w-[36ch] text-lg leading-relaxed text-muted-foreground">
               The answers media buyers usually want first. Anything else, email{" "}
-              <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold text-link underline underline-offset-4 [overflow-wrap:anywhere]">
+              <a href={`mailto:${CONTACT_EMAIL}`} className="font-medium text-link underline underline-offset-4 [overflow-wrap:anywhere]">
                 {CONTACT_EMAIL}
               </a>
               .
@@ -49,18 +59,30 @@ export function FAQ() {
           </div>
         </div>
 
-        <Accordion type="single" collapsible className="w-full lg:col-span-7 lg:col-start-6">
-          {faqs.map(([q, a], i) => (
-            <AccordionItem key={q} value={`item-${i}`} className="border-border first:border-t">
-              <AccordionTrigger className="py-6 text-left text-[1.125rem] font-bold leading-snug hover:no-underline [&>svg]:size-5 [&>svg]:text-foreground">
-                {q}
-              </AccordionTrigger>
-              <AccordionContent className="max-w-[62ch] pb-7 text-[1.0625rem] leading-relaxed text-muted-foreground">
-                {a}
-              </AccordionContent>
-            </AccordionItem>
-          ))}
-        </Accordion>
+        <div className="w-full lg:col-span-7 lg:col-start-6">
+          <Accordion type="single" collapsible className="w-full">
+            {visible.map(([q, a], i) => (
+              <AccordionItem key={q} value={`item-${i}`} className="border-[var(--input)] first:border-t">
+                <AccordionTrigger className="py-6 text-left text-[1.125rem] font-medium leading-snug text-strong hover:no-underline [&>svg]:size-5 [&>svg]:text-link">
+                  {q}
+                </AccordionTrigger>
+                <AccordionContent className="max-w-[62ch] pb-7 text-[1.0625rem] leading-relaxed text-muted-foreground">
+                  {a}
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+          {faqs.length > FIRST_VISIBLE && (
+            <button
+              type="button"
+              onClick={() => setShowAll((value) => !value)}
+              aria-expanded={showAll}
+              className="lux-ghost mt-6 h-11 rounded-xl px-5 text-sm font-medium"
+            >
+              {showAll ? "Show fewer questions" : `Show all ${faqs.length} questions`}
+            </button>
+          )}
+        </div>
       </div>
     </section>
   )

@@ -41,7 +41,7 @@ export default function NotFound() {
         </div>
 
         {/* Headline */}
-        <h1 className="text-4xl sm:text-5xl font-bold tracking-tight mb-4 font-[family-name:var(--font-display)]">
+        <h1 className="lux-silver text-4xl sm:text-5xl font-medium tracking-tight mb-4 font-[family-name:var(--font-display)]">
           Campaign Interrupted
         </h1>
 
@@ -58,7 +58,7 @@ export default function NotFound() {
 
         {/* Fun "rejection reason" box */}
         <div className="text-left bg-secondary/50 rounded-lg p-5 mb-8 border-l-4 border-primary shadow-inner">
-          <p className="text-xs text-muted-foreground uppercase font-bold tracking-widest mb-2">
+          <p className="text-xs text-muted-foreground uppercase font-semibold tracking-widest mb-2">
             Policy Violation Found
           </p>
           <p className="text-sm font-medium">
@@ -69,7 +69,7 @@ export default function NotFound() {
             <div className="h-2 w-24 bg-muted rounded-full overflow-hidden">
                 <div className="h-full bg-destructive w-[5%]" />
             </div>
-            <span className="text-xs font-bold text-destructive">0 / 100</span>
+            <span className="text-xs font-semibold text-destructive">0 / 100</span>
           </div>
         </div>
 

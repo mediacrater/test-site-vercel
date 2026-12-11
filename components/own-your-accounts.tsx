@@ -48,10 +48,10 @@ export function OwnYourAccounts() {
   const showPostLink = post.status === "live"
 
   return (
-    <section id="own-your-accounts" aria-labelledby="own-title" className="border-t border-border bg-card py-24 md:py-32">
+    <section id="own-your-accounts" aria-labelledby="own-title" className="py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl">
-          <h2 id="own-title" className="display-lg text-[clamp(2.1rem,4.4vw,3.4rem)] text-foreground">
+          <h2 id="own-title" className="display-lg text-[clamp(2.1rem,4.4vw,3.4rem)]">
             Own your ad accounts. Keep your history.
           </h2>
           <p className="mt-6 max-w-[62ch] text-lg leading-relaxed text-muted-foreground text-pretty">
@@ -61,7 +61,7 @@ export function OwnYourAccounts() {
           </p>
         </div>
 
-        <div className="relative mt-14 overflow-x-auto rounded-2xl border border-border bg-background">
+        <div className="lux-glass relative mt-14 overflow-x-auto rounded-[22px]">
           <table className="w-full min-w-[680px] border-collapse text-left text-[0.975rem]">
             <caption className="sr-only">Renting an agency ad account compared with owning your ad account</caption>
             <thead>
@@ -72,7 +72,7 @@ export function OwnYourAccounts() {
                 <th scope="col" className="w-[38%] px-5 py-4 font-semibold text-muted-foreground">
                   Rented agency account
                 </th>
-                <th scope="col" className="w-[38%] border-l-2 border-l-primary bg-primary/[0.06] px-5 py-4 font-bold text-foreground">
+                <th scope="col" className="w-[38%] border-l-2 border-l-primary bg-primary/[0.06] px-5 py-4 font-semibold text-strong">
                   Your own account
                 </th>
               </tr>
@@ -80,7 +80,7 @@ export function OwnYourAccounts() {
             <tbody>
               {rows.map((row) => (
                 <tr key={row.topic} className="border-b border-border last:border-b-0 align-top">
-                  <th scope="row" className="px-5 py-4 font-semibold text-foreground">
+                  <th scope="row" className="px-5 py-4 font-medium text-strong">
                     {row.topic}
                   </th>
                   <td className="px-5 py-4 leading-relaxed text-muted-foreground">{row.rented}</td>
@@ -93,7 +93,7 @@ export function OwnYourAccounts() {
 
         <div className="mt-12 grid gap-10 md:grid-cols-2 md:gap-12">
           <div>
-            <h3 className="text-lg font-bold text-foreground">When renting makes sense</h3>
+            <h3 className="text-lg font-medium text-strong">When renting makes sense</h3>
             <p className="mt-2 text-[1rem] leading-relaxed text-muted-foreground">
               If you need to spend at scale this week, run in a category that needs extra approval, or want a direct
               platform contact, a reputable agency account provider may suit you better. Vet them carefully and get the
@@ -101,7 +101,7 @@ export function OwnYourAccounts() {
             </p>
           </div>
           <div>
-            <h3 className="text-lg font-bold text-foreground">What Mediacrater does, and doesn&apos;t</h3>
+            <h3 className="text-lg font-medium text-strong">What Mediacrater does, and doesn&apos;t</h3>
             <p className="mt-2 text-[1rem] leading-relaxed text-muted-foreground">
               It scans each video or image for likely Meta, TikTok, YouTube, Pinterest and X policy issues before you upload, with
               timestamps and suggested fixes. It doesn&apos;t guarantee approval, prevent bans, or fix account-level
@@ -113,14 +113,14 @@ export function OwnYourAccounts() {
         <div className="mt-12 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
           <Link
             href={SIGNUP_URL}
-            className="inline-flex h-11 items-center rounded-full bg-primary px-6 text-[0.95rem] font-semibold text-primary-foreground transition-[filter] hover:brightness-110"
+            className="lux-cta inline-flex h-12 items-center rounded-2xl px-6 text-[0.95rem] font-semibold"
           >
             Try Mediacrater free
           </Link>
           {showPostLink && (
             <Link
               href={`/blog/${post.slug}`}
-              className="text-[0.95rem] font-semibold text-link underline underline-offset-4 hover:decoration-2"
+              className="text-[0.95rem] font-medium text-link underline underline-offset-4 hover:decoration-2"
             >
               Read: {post.headline}
             </Link>

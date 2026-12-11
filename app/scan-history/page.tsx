@@ -88,13 +88,13 @@ const riskBadgeClass: Record<
   string
 > = {
   'confidence-low':
-    'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300',
+    'bg-sev-high-soft text-sev-high',
 
   'confidence-medium':
-    'bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-300',
+    'bg-sev-medium-soft text-sev-medium',
 
   'confidence-high':
-    'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300',
+    'bg-sev-low-soft text-sev-low',
 };
 
 function isScanError(
@@ -768,7 +768,7 @@ export default function ScanHistoryPage() {
     >
       {!hasAccess ? (
         <>
-          <h1 className="text-2xl font-bold mb-6">
+          <h1 className="lux-silver text-2xl font-medium mb-6">
             Scan History
           </h1>
 
@@ -849,7 +849,7 @@ export default function ScanHistoryPage() {
         />
       ) : (
         <>
-          <h1 className="text-2xl font-bold mb-4">
+          <h1 className="lux-silver text-2xl font-medium mb-4">
             Scan History
           </h1>
 
@@ -1028,7 +1028,7 @@ function BatchFolderRow({
 
           {failedCount >
             0 && (
-            <span className="text-red-600 dark:text-red-400 font-medium">
+            <span className="text-sev-high font-medium">
               {
                 failedCount
               }{' '}
@@ -1042,7 +1042,7 @@ function BatchFolderRow({
 
           {missingCount >
             0 && (
-            <span className="text-amber-600 dark:text-amber-400 font-medium">
+            <span className="text-sev-medium font-medium">
               {
                 missingCount
               }{' '}
@@ -1193,7 +1193,7 @@ function ScanRow({
         <p
           className={`text-xs mt-0.5 truncate ${
             failed
-              ? 'text-red-600 dark:text-red-400 font-medium'
+              ? 'text-sev-high font-medium'
               : 'text-muted-foreground'
           }`}
         >
@@ -1207,7 +1207,7 @@ function ScanRow({
       </div>
 
       {failed ? (
-        <span className="shrink-0 px-2.5 py-1 rounded-full text-xs font-semibold bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300">
+        <span className="shrink-0 px-2.5 py-1 rounded-full text-xs font-semibold bg-sev-high-soft text-sev-high">
           Error
         </span>
       ) : (
@@ -1321,7 +1321,7 @@ function BatchDetail({
       </button>
 
       <div className="mb-5">
-        <h1 className="text-xl font-bold">
+        <h1 className="lux-silver text-xl font-medium">
           Batch scan
         </h1>
 
@@ -1350,7 +1350,7 @@ function BatchDetail({
 
           {failedCount >
             0 && (
-            <span className="text-red-600 dark:text-red-400 font-medium">
+            <span className="text-sev-high font-medium">
               {
                 failedCount
               }{' '}
@@ -1364,7 +1364,7 @@ function BatchDetail({
 
           {missingCount >
             0 && (
-            <span className="text-amber-600 dark:text-amber-400 font-medium">
+            <span className="text-sev-medium font-medium">
               {
                 missingCount
               }{' '}
@@ -1487,7 +1487,7 @@ function ScanDetail({
 
         <div className="p-5">
           <div className="flex items-start justify-between gap-3 mb-1">
-            <h1 className="text-lg font-bold break-all">
+            <h1 className="lux-silver text-lg font-medium break-all">
               {scan.file_name ||
                 'Untitled scan'}
             </h1>
@@ -1563,7 +1563,7 @@ function ScanDetail({
             </div>
 
             {failed ? (
-              <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300">
+              <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-sev-high-soft text-sev-high">
                 Error
               </span>
             ) : (
@@ -1585,12 +1585,12 @@ function ScanDetail({
           </div>
 
           {failed ? (
-            <div className="rounded-lg border border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-900/20 p-4">
-              <p className="text-sm font-semibold text-red-800 dark:text-red-300">
+            <div className="rounded-lg border border-border bg-sev-high-soft p-4">
+              <p className="text-sm font-semibold text-sev-high">
                 Scan failed
               </p>
 
-              <p className="text-xs text-red-700 dark:text-red-400 mt-1">
+              <p className="text-xs text-sev-high mt-1">
                 This scan
                 could not be
                 completed.
@@ -1602,7 +1602,7 @@ function ScanDetail({
             </div>
           ) : processedViolations.length ===
             0 ? (
-            <div className="flex items-center gap-2 text-green-700 dark:text-green-400 text-sm font-medium">
+            <div className="flex items-center gap-2 text-sev-low text-sm font-medium">
               <span>
                 ✓
               </span>

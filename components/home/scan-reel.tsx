@@ -163,7 +163,7 @@ export function ScanReel({ onComplete }: { onComplete?: () => void }) {
 
   return (
     <figure
-      className="relative overflow-hidden rounded-[28px] border border-ink-line bg-ink p-4 text-ink-text shadow-[0_50px_100px_-50px_rgba(11,22,40,0.65)] sm:p-6 lg:p-8"
+      className="relative overflow-hidden rounded-[28px] border border-ink-line bg-ink bg-[radial-gradient(80%_60%_at_100%_0%,rgba(76,141,255,0.16),transparent_60%)] p-4 text-ink-text shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_40px_90px_-40px_var(--glow-1),0_30px_60px_-34px_rgba(0,0,0,0.6)] sm:p-6 lg:p-8"
       aria-label="Example scan of a sample ad"
     >
       <div className="grid gap-6 md:grid-cols-[minmax(0,240px)_minmax(0,1fr)] lg:grid-cols-[minmax(0,280px)_minmax(0,1fr)] lg:gap-10">
@@ -237,9 +237,9 @@ export function ScanReel({ onComplete }: { onComplete?: () => void }) {
             {selected ? (
               <div key={selected.id} className="animate-in fade-in-0 duration-300">
                 <div className="flex items-baseline justify-between gap-4">
-                  <p className="font-display text-lg font-bold leading-snug sm:text-xl">{selected.title}</p>
+                  <p className="font-display text-lg font-semibold leading-snug sm:text-xl">{selected.title}</p>
                   <span
-                    className="shrink-0 rounded-full px-2.5 py-0.5 text-xs font-bold"
+                    className="shrink-0 rounded-full px-2.5 py-0.5 text-xs font-semibold"
                     style={{ color: SEV[selected.severity].color, background: SEV[selected.severity].soft }}
                   >
                     {SEV[selected.severity].label} risk
@@ -467,7 +467,7 @@ function Creative({ scene, highlight }: { scene: "a" | "b" | "c" | "d"; highligh
           className="absolute inset-x-[9%] top-[16%] flex justify-center transition-opacity duration-300"
           style={{ opacity: scene === "a" ? 1 : 0 }}
         >
-          <span className="rounded-lg bg-white px-3 py-1.5 text-center text-[clamp(0.85rem,3.6vw,1.05rem)] font-extrabold leading-tight text-[#111]" style={ring("top")}>
+          <span className="rounded-lg bg-white px-3 py-1.5 text-center text-[clamp(0.85rem,3.6vw,1.05rem)] font-semibold leading-tight text-[#111]" style={ring("top")}>
             Struggling with acne?
           </span>
         </div>
@@ -478,7 +478,7 @@ function Creative({ scene, highlight }: { scene: "a" | "b" | "c" | "d"; highligh
           style={{ opacity: scene === "b" ? 1 : 0 }}
         >
           <span
-            className="rounded-lg px-2 py-1 text-center font-display text-[clamp(1.05rem,4.6vw,1.45rem)] font-extrabold leading-[1.05] text-white"
+            className="rounded-lg px-2 py-1 text-center font-display text-[clamp(1.05rem,4.6vw,1.45rem)] font-semibold leading-[1.05] text-white"
             style={{ textShadow: "0 2px 0 #000, 0 0 12px rgba(0,0,0,.45)", ...ring("middle") }}
           >
             Clear skin in 3 days. Guaranteed.
@@ -501,11 +501,11 @@ function Creative({ scene, highlight }: { scene: "a" | "b" | "c" | "d"; highligh
           className="absolute inset-0 flex flex-col items-center justify-center gap-3 px-[10%] text-center text-white transition-opacity duration-500"
           style={{ opacity: scene === "d" ? 1 : 0 }}
         >
-          <p className="font-display text-[clamp(1.4rem,6vw,1.9rem)] font-extrabold leading-none">50% off today</p>
-          <p className="timecode rounded-md px-2 py-0.5 text-[clamp(0.85rem,3.4vw,1rem)] font-bold text-[#ffd7a8]" style={ring("endcard")}>
+          <p className="font-display text-[clamp(1.4rem,6vw,1.9rem)] font-semibold leading-none">50% off today</p>
+          <p className="timecode rounded-md px-2 py-0.5 text-[clamp(0.85rem,3.4vw,1rem)] font-semibold text-[#ffd7a8]" style={ring("endcard")}>
             Ends in 09:59
           </p>
-          <span className="mt-2 rounded-full bg-white px-5 py-2 text-sm font-bold text-[#2a1a24]">Shop now</span>
+          <span className="mt-2 rounded-full bg-white px-5 py-2 text-sm font-semibold text-[#2a1a24]">Shop now</span>
         </div>
 
         {/* Social chrome */}
@@ -552,10 +552,10 @@ function Bottle() {
       <rect x="11" y="57" width="68" height="112" rx="17" fill="url(#mc-amber)" />
       <rect x="19" y="66" width="7" height="92" rx="3.5" fill="#fff" opacity="0.22" />
       <rect x="22" y="94" width="46" height="44" rx="4" fill="#f4ece1" />
-      <text x="45" y="114" textAnchor="middle" fontSize="11" fontWeight="800" fill="#3a2418" fontFamily="var(--font-archivo), sans-serif">
+      <text x="45" y="114" textAnchor="middle" fontSize="11" fontWeight="800" fill="#3a2418" fontFamily="var(--font-geist), sans-serif">
         glow
       </text>
-      <text x="45" y="127" textAnchor="middle" fontSize="6.5" fill="#6b5244" fontFamily="var(--font-hyper), sans-serif">
+      <text x="45" y="127" textAnchor="middle" fontSize="6.5" fill="#6b5244" fontFamily="var(--font-geist), sans-serif">
         serum 01
       </text>
     </svg>

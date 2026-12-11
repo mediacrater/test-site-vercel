@@ -179,7 +179,7 @@ function ForgotPasswordForm() {
 
   if (success) {
     return (
-      <div className="min-h-screen bg-background">
+      <div className="min-h-screen">
         <Header />
         <Script
           src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
@@ -188,15 +188,15 @@ function ForgotPasswordForm() {
         />
         <div className="flex items-center justify-center min-h-screen px-4 pt-16">
           <div className="w-full max-w-md">
-            <div className="bg-card border border-border rounded-lg shadow-lg p-8 text-center">
+            <div className="bg-card border border-[var(--glass-border)] rounded-3xl p-8 text-center">
               <div className="mb-6">
-                <div className="w-20 h-20 mx-auto bg-green-100 dark:bg-green-900/20 rounded-full flex items-center justify-center">
-                  <svg className="w-12 h-12 text-green-600 dark:text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div className="w-20 h-20 mx-auto bg-sev-low-soft rounded-full flex items-center justify-center">
+                  <svg className="w-12 h-12 text-sev-low" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                   </svg>
                 </div>
               </div>
-              <h1 className="text-3xl font-bold text-card-foreground mb-4">Check Your Email!</h1>
+              <h1 className="lux-silver text-3xl font-medium mb-4">Check Your Email!</h1>
               <p className="text-muted-foreground mb-6">We've sent a recovery link to:</p>
               <p className="text-lg font-semibold text-foreground mb-6">{email}</p>
               
@@ -228,14 +228,14 @@ function ForgotPasswordForm() {
               </button>
 
               {resendStatus === 'sent' && (
-                <div className="bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg p-3 mb-4">
-                  <p className="text-sm text-green-800 dark:text-green-400">Recovery link resent. Check your inbox.</p>
+                <div className="bg-sev-low-soft border border-border rounded-lg p-3 mb-4">
+                  <p className="text-sm text-sev-low">Recovery link resent. Check your inbox.</p>
                 </div>
               )}
 
               {resendStatus === 'error' && (
-                <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg p-3 mb-4">
-                  <p className="text-sm text-red-800 dark:text-red-400">{resendError}</p>
+                <div className="bg-sev-high-soft border border-border rounded-lg p-3 mb-4">
+                  <p className="text-sm text-sev-high">{resendError}</p>
                 </div>
               )}
 
@@ -250,7 +250,7 @@ function ForgotPasswordForm() {
   }
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen">
       <Header />
       <Script
         src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
@@ -259,8 +259,8 @@ function ForgotPasswordForm() {
       />
       <div className="flex items-center justify-center min-h-screen px-4 pt-16">
         <div className="w-full max-w-md">
-          <div className="bg-card border border-border rounded-lg shadow-lg p-8">
-            <h1 className="text-3xl font-bold text-card-foreground mb-2 text-center">Reset Your Password</h1>
+          <div className="bg-card border border-[var(--glass-border)] rounded-3xl p-8">
+            <h1 className="lux-silver text-3xl font-medium mb-2 text-center">Reset Your Password</h1>
             <p className="text-muted-foreground text-center mb-8">Enter your details to request a secure recovery link</p>
 
             <form onSubmit={handleResetRequest} className="space-y-6">
@@ -272,21 +272,21 @@ function ForgotPasswordForm() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
-                  className="w-full px-4 py-3 bg-background border border-input rounded-lg text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
+                  className="lux-field w-full px-4 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary"
                   placeholder="your.email@example.com"
                 />
               </div>
 
               <div ref={widgetRef} />
               {!TURNSTILE_SITE_KEY && (
-                <p className="text-xs text-red-600 dark:text-red-400">
+                <p className="text-xs text-sev-high">
                   Turnstile site key is missing. Set NEXT_PUBLIC_TURNSTILE_SITE_KEY and redeploy.
                 </p>
               )}
 
               {error && (
-                <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg p-3">
-                  <p className="text-sm text-red-800 dark:text-red-400">{error}</p>
+                <div className="bg-sev-high-soft border border-border rounded-lg p-3">
+                  <p className="text-sm text-sev-high">{error}</p>
                 </div>
               )}
 
@@ -316,7 +316,7 @@ export default function ForgotPasswordPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="min-h-screen flex items-center justify-center">
           <div className="h-8 w-8 animate-spin rounded-full border-4 border-muted border-t-primary" />
         </div>
       }

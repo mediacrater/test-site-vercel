@@ -53,7 +53,7 @@ export default function BlogIndex() {
           }}
         />
 
-        <h1 className="font-[family-name:var(--font-display)] text-4xl font-bold tracking-[-0.035em]">Blog</h1>
+        <h1 className="lux-silver font-[family-name:var(--font-display)] text-4xl font-medium tracking-[-0.035em]">Blog</h1>
         <p className="mt-3 max-w-2xl text-muted-foreground">
           What I&apos;ve learned running paid ads: policies, rejections and keeping ad accounts healthy. No guarantees,
           just what worked and what didn&apos;t.
@@ -73,7 +73,7 @@ export default function BlogIndex() {
             {posts.map((p) => (
               <li key={p.slug} className="py-6">
                 <Link href={`/blog/${p.slug}`} className="group block">
-                  <h2 className="font-[family-name:var(--font-display)] text-xl font-bold text-foreground group-hover:text-primary">
+                  <h2 className="font-[family-name:var(--font-display)] text-xl font-semibold text-foreground group-hover:text-primary">
                     {p.headline}
                   </h2>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p.excerpt}</p>

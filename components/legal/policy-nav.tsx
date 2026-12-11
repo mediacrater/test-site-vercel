@@ -50,7 +50,7 @@ export function PolicyNav() {
                   aria-current={active ? "page" : undefined}
                   className={`group relative -ml-[2px] flex border-l-2 py-2.5 pl-5 text-[1.0625rem] leading-snug transition-colors ${
                     active
-                      ? "border-primary font-bold text-foreground"
+                      ? "border-primary font-semibold text-foreground"
                       : "border-transparent text-muted-foreground hover:border-foreground/30 hover:text-foreground"
                   }`}
                 >

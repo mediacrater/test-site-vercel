@@ -25,14 +25,13 @@ function plural(n: number, word: string) {
   return `${n} ${word}${n === 1 ? '' : 's'}`;
 }
 
-const AMBER =
-  'bg-amber-100 dark:bg-transparent text-amber-700 dark:text-[#fbbf24] border-b border-[#fde68a] dark:border-[#4d2900]';
-const NEUTRAL = 'bg-primary/10 text-primary border-b border-border';
+const AMBER = 'bg-[var(--medium-glow)] text-sev-medium border-b border-border backdrop-blur-xl';
+const NEUTRAL = 'bg-[var(--fix-bg)] text-[var(--fix-fg)] border-b border-border backdrop-blur-xl';
 
 function Bar({ className, children }: { className: string; children: React.ReactNode }) {
   return (
     <div
-      className={`${className} flex flex-wrap items-center justify-center gap-x-3 gap-y-1 py-2 px-5 text-xs font-semibold tracking-[0.2px] text-center`}
+      className={`${className} flex flex-wrap items-center justify-center gap-x-3 gap-y-1 py-2 px-5 text-[13px] font-medium text-center`}
     >
       {children}
     </div>

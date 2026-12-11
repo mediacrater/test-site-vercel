@@ -126,10 +126,10 @@ export function SolutionsClient() {
       <section className="py-24 md:py-32">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
               Custom Solutions
             </p>
-            <h1 className="mt-4 font-[family-name:var(--font-display)] text-4xl font-bold tracking-[-0.035em] sm:text-5xl">
+            <h1 className="lux-silver mt-4 font-[family-name:var(--font-display)] text-4xl font-medium tracking-[-0.035em] sm:text-5xl">
               Built for platforms, agencies, and high-volume teams.
             </h1>
             <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
@@ -145,7 +145,7 @@ export function SolutionsClient() {
       <section className="border-t border-border py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
-            <h2 className="font-[family-name:var(--font-display)] text-3xl font-bold tracking-[-0.03em]">
+            <h2 className="font-[family-name:var(--font-display)] text-3xl font-semibold tracking-[-0.03em]">
               What custom solutions include
             </h2>
             <p className="mt-3 text-muted-foreground">
@@ -202,7 +202,7 @@ export function SolutionsClient() {
       <section className="border-t border-border bg-card/40 py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
-            <h2 className="font-[family-name:var(--font-display)] text-3xl font-bold tracking-[-0.03em]">
+            <h2 className="font-[family-name:var(--font-display)] text-3xl font-semibold tracking-[-0.03em]">
               Who this is for
             </h2>
           </div>
@@ -241,10 +241,10 @@ export function SolutionsClient() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-12 lg:grid-cols-2">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
                 Get in touch
               </p>
-              <h2 className="mt-4 font-[family-name:var(--font-display)] text-3xl font-bold tracking-[-0.03em] sm:text-4xl">
+              <h2 className="mt-4 font-[family-name:var(--font-display)] text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">
                 Tell us what you need
               </h2>
               <p className="mt-4 text-muted-foreground leading-relaxed">
@@ -365,7 +365,7 @@ export function SolutionsClient() {
                   </div>
 
                   {status === "error" && (
-                    <p className="text-sm text-red-500">
+                    <p className="text-sm text-sev-high">
                       {errorMessage ?? "Something went wrong. Please try again."}
                     </p>
                   )}

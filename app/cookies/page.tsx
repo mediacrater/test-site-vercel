@@ -1,4 +1,5 @@
 //app/cookies/page.tsx
+import { SUPPORT_EMAIL, SUPPORT_MAILTO } from '@/lib/support-email';
 import type { Metadata } from 'next'
 import { PolicyShell } from '@/components/legal/policy-shell'
 
@@ -167,8 +168,8 @@ export default function CookiePolicy() {
       <h2>Questions</h2>
       <p>
         If you have questions about this policy, contact us at{' '}
-        <a href="mailto:hello.mediacrater@gmail.com">
-          hello.mediacrater@gmail.com
+        <a href={SUPPORT_MAILTO}>
+          {SUPPORT_EMAIL}
         </a>.
       </p>
     </section>

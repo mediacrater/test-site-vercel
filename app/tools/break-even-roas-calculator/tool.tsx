@@ -176,7 +176,7 @@ export function RoasCalculator() {
         </p>
 
         {result.problem && (
-          <p className="mt-3 rounded-md border border-red-500/40 bg-red-500/10 p-3 text-sm">{result.problem}</p>
+          <p className="mt-3 rounded-md border border-sev-high/40 bg-sev-high-soft p-3 text-sm">{result.problem}</p>
         )}
 
         <div className="mt-4 grid gap-3 sm:grid-cols-2">

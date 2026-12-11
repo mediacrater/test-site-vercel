@@ -1,4 +1,5 @@
 //app/privacy/page.tsx
+import { SUPPORT_EMAIL, SUPPORT_MAILTO } from '@/lib/support-email';
 import type { Metadata } from 'next'
 import { PolicyShell } from '@/components/legal/policy-shell'
 
@@ -18,8 +19,8 @@ export default function PrivacyPolicy() {
         Mediacrater scans video and image ads for policy violations across platforms including
         Meta, TikTok, YouTube, Pinterest, and X, via our Chrome extension or web app. We are
         operated as Mediacrater and can be reached at{' '}
-        <a href="mailto:hello.mediacrater@gmail.com">
-          hello.mediacrater@gmail.com
+        <a href={SUPPORT_MAILTO}>
+          {SUPPORT_EMAIL}
         </a>.
       </p>
     </section>
@@ -346,8 +347,8 @@ export default function PrivacyPolicy() {
       </ul>
       <p>
         To exercise any of these rights, email us at{' '}
-        <a href="mailto:hello.mediacrater@gmail.com">
-          hello.mediacrater@gmail.com
+        <a href={SUPPORT_MAILTO}>
+          {SUPPORT_EMAIL}
         </a>.
       </p>
       <p>
@@ -383,8 +384,8 @@ export default function PrivacyPolicy() {
       <h2>Contact</h2>
       <p>
         Questions about this policy? Email us at{' '}
-        <a href="mailto:hello.mediacrater@gmail.com">
-          hello.mediacrater@gmail.com
+        <a href={SUPPORT_MAILTO}>
+          {SUPPORT_EMAIL}
         </a>.
       </p>
     </section>

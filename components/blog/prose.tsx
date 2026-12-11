@@ -8,7 +8,7 @@ export function H2({ id, children }: { id: string; children: ReactNode }) {
   return (
     <h2
       id={id}
-      className="mt-12 scroll-mt-24 font-[family-name:var(--font-display)] text-2xl font-bold tracking-[-0.02em] text-foreground"
+      className="mt-12 scroll-mt-24 font-[family-name:var(--font-display)] text-2xl font-semibold tracking-[-0.02em] text-foreground"
     >
       {children}
     </h2>
@@ -63,7 +63,7 @@ export function Callout({ title, children }: { title: string; children: ReactNod
  */
 export function Fill({ children }: { children: ReactNode }) {
   return (
-    <mark className="rounded bg-yellow-200 px-1 text-neutral-900" title="Replace before publishing">
+    <mark className="rounded bg-sev-medium-soft px-1 text-neutral-900" title="Replace before publishing">
       [{children}]
     </mark>
   )

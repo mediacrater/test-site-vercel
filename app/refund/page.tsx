@@ -1,4 +1,5 @@
 //app/refund/page.tsx
+import { SUPPORT_EMAIL, SUPPORT_MAILTO } from '@/lib/support-email';
 import type { Metadata } from 'next'
 import { PolicyShell } from '@/components/legal/policy-shell'
 
@@ -85,8 +86,8 @@ export default function RefundPolicy() {
       <h2>How to Request a Refund</h2>
       <p>
         Email us at{' '}
-        <a href="mailto:hello.mediacrater@gmail.com">
-          hello.mediacrater@gmail.com
+        <a href={SUPPORT_MAILTO}>
+          {SUPPORT_EMAIL}
         </a>{' '}
         with the subject line <strong>"Refund Request"</strong> and include the email address
         associated with your account and your reason for requesting a refund. We aim to respond
@@ -98,8 +99,8 @@ export default function RefundPolicy() {
       <h2>Questions?</h2>
       <p>
         Email us at{' '}
-        <a href="mailto:hello.mediacrater@gmail.com">
-          hello.mediacrater@gmail.com
+        <a href={SUPPORT_MAILTO}>
+          {SUPPORT_EMAIL}
         </a>{' '}
         and we'll sort it out.
       </p>

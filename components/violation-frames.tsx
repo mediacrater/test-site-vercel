@@ -58,7 +58,7 @@ export function ViolationFrames({
               <img
                 src={frameData[ts]}
                 alt={`Video frame at ${ts}`}
-                className="h-24 w-auto rounded-md border border-border object-cover"
+                className="h-24 w-auto rounded-[10px] border border-[var(--glass-border)] object-cover"
               />
             </button>
             <figcaption className="mt-1 text-center text-[10px] text-muted-foreground">

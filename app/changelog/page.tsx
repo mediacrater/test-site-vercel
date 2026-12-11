@@ -32,7 +32,7 @@ export default function ChangelogPage() {
           
             <section>
               <div className="mb-1">
-                <h3 className="text-lg font-bold">Alpha 2.1</h3>
+                <h3 className="text-lg font-semibold">Alpha 2.1</h3>
               </div>
               <ul className="mt-3 list-disc space-y-2 pl-5 text-[1rem] leading-relaxed text-muted-foreground">
                 <li>No more account login required: All extension features unlocked at no cost to the client</li>
@@ -42,7 +42,7 @@ export default function ChangelogPage() {
           
             <section>
               <div className="mb-1">
-                <h3 className="text-lg font-bold">Alpha 2.0</h3>
+                <h3 className="text-lg font-semibold">Alpha 2.0</h3>
               </div>
               <ul className="mt-3 list-disc space-y-2 pl-5 text-[1rem] leading-relaxed text-muted-foreground">
                 <li>Pivot to a more local and useful extension. Checking ads now happens on the webapp.</li>
@@ -66,7 +66,7 @@ export default function ChangelogPage() {
           
             <section>
               <div className="mb-1">
-                <h3 className="text-lg font-bold">Alpha 1.6.3.1</h3>
+                <h3 className="text-lg font-semibold">Alpha 1.6.3.1</h3>
               </div>
               <ul className="mt-3 list-disc space-y-2 pl-5 text-[1rem] leading-relaxed text-muted-foreground">
                 <li>Configuration enhancements</li>
@@ -76,7 +76,7 @@ export default function ChangelogPage() {
           
             <section>
               <div className="mb-1">
-                <h3 className="text-lg font-bold">Alpha 1.6.3</h3>
+                <h3 className="text-lg font-semibold">Alpha 1.6.3</h3>
               </div>
               <ul className="mt-3 list-disc space-y-2 pl-5 text-[1rem] leading-relaxed text-muted-foreground">
                 <li>Security enhancements</li>
@@ -96,7 +96,7 @@ export default function ChangelogPage() {
             {/* Version 1.6.2 */}
             <section>
               <div className="mb-1">
-                <h3 className="text-lg font-bold">Alpha 1.6.2</h3>
+                <h3 className="text-lg font-semibold">Alpha 1.6.2</h3>
               </div>
               <ul className="mt-3 list-disc space-y-2 pl-5 text-[1rem] leading-relaxed text-muted-foreground">
                 <li>Extension logs version that the user is on</li>
@@ -108,7 +108,7 @@ export default function ChangelogPage() {
             {/* Version 1.6.1.1 */}
             <section>
               <div className="mb-1">
-                <h3 className="text-lg font-bold">Alpha 1.6.1.1</h3>
+                <h3 className="text-lg font-semibold">Alpha 1.6.1.1</h3>
               </div>
               <ul className="mt-3 list-disc space-y-2 pl-5 text-[1rem] leading-relaxed text-muted-foreground">
                 <li>Updated extension manifest</li>
@@ -119,7 +119,7 @@ export default function ChangelogPage() {
             {/* Version 1.6 */}
             <section>
               <div className="mb-1">
-                <h3 className="text-lg font-bold">Alpha 1.6</h3>
+                <h3 className="text-lg font-semibold">Alpha 1.6</h3>
               </div>
               <ul className="mt-3 list-disc space-y-2 pl-5 text-[1rem] leading-relaxed text-muted-foreground">
                 <li>Web application available</li>
@@ -131,7 +131,7 @@ export default function ChangelogPage() {
             {/* Version 1.5.8 */}
             <section>
               <div className="mb-1">
-                <h3 className="text-lg font-bold">Alpha 1.5.8</h3>
+                <h3 className="text-lg font-semibold">Alpha 1.5.8</h3>
               </div>
               <ul className="mt-3 list-disc space-y-2 pl-5 text-[1rem] leading-relaxed text-muted-foreground">
                 <li>Frontend and backend improvements for the abuse prevention measures</li>
@@ -141,7 +141,7 @@ export default function ChangelogPage() {
             {/* Version 1.5.7 */}
             <section>
               <div className="mb-1">
-                <h3 className="text-lg font-bold">Alpha 1.5.7</h3>
+                <h3 className="text-lg font-semibold">Alpha 1.5.7</h3>
               </div>
               <ul className="mt-3 list-disc space-y-2 pl-5 text-[1rem] leading-relaxed text-muted-foreground">
                 <li>Changed Read and write access to Mediacrater domains instead of Supabase</li>
@@ -162,7 +162,7 @@ export default function ChangelogPage() {
             {/* Version 1.5.6 */}
             <section>
               <div className="mb-1">
-                <h3 className="text-lg font-bold">Alpha 1.5.6</h3>
+                <h3 className="text-lg font-semibold">Alpha 1.5.6</h3>
               </div>
               <ul className="mt-3 list-disc space-y-2 pl-5 text-[1rem] leading-relaxed text-muted-foreground">
                 <li>Security enhancements (automated abuse prevention)</li>
@@ -172,7 +172,7 @@ export default function ChangelogPage() {
             {/* Version 1.5.5 */}
             <section>
               <div className="mb-1">
-                <h3 className="text-lg font-bold">Alpha 1.5.5</h3>
+                <h3 className="text-lg font-semibold">Alpha 1.5.5</h3>
               </div>
               <ul className="mt-3 list-disc space-y-2 pl-5 text-[1rem] leading-relaxed text-muted-foreground">
                 <li>Fixed issue with token display reaching zero</li>
@@ -182,7 +182,7 @@ export default function ChangelogPage() {
             {/* Version 1.5.4 */}
             <section>
               <div className="mb-1">
-                <h3 className="text-lg font-bold">Alpha 1.5.4</h3>
+                <h3 className="text-lg font-semibold">Alpha 1.5.4</h3>
               </div>
               <ul className="mt-3 list-disc space-y-2 pl-5 text-[1rem] leading-relaxed text-muted-foreground">
                 <li>
@@ -195,7 +195,7 @@ export default function ChangelogPage() {
             {/* Version 1.5.3 */}
             <section>
               <div className="mb-1">
-                <h3 className="text-lg font-bold">Alpha 1.5.3</h3>
+                <h3 className="text-lg font-semibold">Alpha 1.5.3</h3>
               </div>
               <ul className="mt-3 list-disc space-y-2 pl-5 text-[1rem] leading-relaxed text-muted-foreground">
                 <li>Allowing bigger file sizes up to 1GB from our previous 700MB limit.</li>
@@ -205,7 +205,7 @@ export default function ChangelogPage() {
             {/* Version 1.5.2 */}
             <section>
               <div className="mb-1">
-                <h3 className="text-lg font-bold">Alpha 1.5.2</h3>
+                <h3 className="text-lg font-semibold">Alpha 1.5.2</h3>
               </div>
               <ul className="mt-3 list-disc space-y-2 pl-5 text-[1rem] leading-relaxed text-muted-foreground">
                 <li>Fixed error with resend verification email</li>
@@ -218,7 +218,7 @@ export default function ChangelogPage() {
             {/* Version 1.5.1 */}
             <section>
               <div className="mb-1">
-                <h3 className="text-lg font-bold">Alpha 1.5.1</h3>
+                <h3 className="text-lg font-semibold">Alpha 1.5.1</h3>
               </div>
               <ul className="mt-3 list-disc space-y-2 pl-5 text-[1rem] leading-relaxed text-muted-foreground">
                 <li>Added advanced error logging for debugging</li>
@@ -234,7 +234,7 @@ export default function ChangelogPage() {
             {/* Version 1.5 */}
             <section>
               <div className="mb-1">
-                <h3 className="text-lg font-bold">Alpha 1.5</h3>
+                <h3 className="text-lg font-semibold">Alpha 1.5</h3>
               </div>
               <ul className="mt-3 list-disc space-y-2 pl-5 text-[1rem] leading-relaxed text-muted-foreground">
                 <li>Added keyboard shortcuts (W / A / S / D) for panel navigation</li>

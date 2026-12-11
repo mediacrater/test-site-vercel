@@ -5,7 +5,8 @@ import { useEffect, useState } from "react"
 import { MorphWord } from "@/components/home/morph-word"
 import { ScanReel } from "@/components/home/scan-reel"
 import { usePrefersReducedMotion } from "@/hooks/use-in-view"
-import { SIGNIN_URL, SIGNUP_URL } from "@/lib/site-links"
+import { ArrowUpRight } from "lucide-react"
+import { SIGNIN_URL, SIGNUP_URL, YOUTUBE_DEMO_URL } from "@/lib/site-links"
 
 const PLATFORMS = [
   { name: "Meta", icon: "/images/platform-icons/meta.png" },
@@ -32,7 +33,7 @@ export function Hero() {
       className="relative pb-20 pt-[calc(var(--header-h)+3rem)] md:pb-28 md:pt-[calc(var(--header-h)+4.5rem)]"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <h1 className="display-xl text-[clamp(2.75rem,11.2vw,4rem)] text-foreground sm:text-[clamp(3rem,7.6vw,6.5rem)]">
+        <h1 className="display-xl text-[clamp(2.75rem,11.2vw,4rem)] sm:text-[clamp(3rem,7.6vw,6.5rem)]">
           <span className="sr-only">Know before you launch.</span>
           <span aria-hidden="true">
             <MorphWord from="Question" to="Know" changed={known} reduced={reduced} />
@@ -60,13 +61,13 @@ export function Hero() {
             <div className="flex flex-wrap gap-3">
               <a
                 href={SIGNUP_URL}
-                className="inline-flex h-12 items-center rounded-full bg-primary px-7 text-base font-semibold text-primary-foreground shadow-[0_10px_24px_-12px_rgba(18,64,138,0.8)] transition-[filter,transform] hover:brightness-110 active:scale-[0.98] dark:shadow-none"
+                className="lux-cta inline-flex h-14 items-center rounded-2xl px-8 text-base font-semibold active:scale-[0.98]"
               >
                 Try it free
               </a>
               <a
                 href={SIGNIN_URL}
-                className="inline-flex h-12 items-center rounded-full border border-border bg-card px-6 text-base font-semibold text-foreground transition-colors hover:border-foreground/40"
+                className="lux-ghost inline-flex h-14 items-center rounded-2xl px-6 text-base font-medium"
               >
                 Log in
               </a>
@@ -79,17 +80,26 @@ export function Hero() {
           <ScanReel onComplete={() => setKnown(true)} />
         </div>
 
-        <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
+        <div className="lux-glass mt-8 flex flex-wrap items-center justify-between gap-x-8 gap-y-4 rounded-[18px] px-6 py-4">
           <p className="text-[0.95rem] text-muted-foreground">Checks creatives against the ad policies of</p>
-          <ul className="flex flex-wrap items-center gap-x-5 gap-y-3">
+          <ul className="flex flex-wrap items-center gap-x-6 gap-y-3">
             {PLATFORMS.map((p) => (
-              <li key={p.name} className="flex items-center gap-2 text-[0.95rem] font-semibold text-foreground">
+              <li key={p.name}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={p.icon} alt="" width={20} height={20} className="h-5 w-5 object-contain" loading="lazy" />
-                {p.name}
+                <img src={p.icon} alt={p.name} title={p.name} width={30} height={30} className="h-[30px] w-[30px] object-contain" loading="lazy" />
               </li>
             ))}
           </ul>
+          <a
+            href={YOUTUBE_DEMO_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 text-[0.95rem] font-medium text-link hover:underline"
+          >
+            Watch the demo on YouTube
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            <span className="sr-only">(opens in a new tab)</span>
+          </a>
         </div>
       </div>
     </section>

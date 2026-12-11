@@ -123,7 +123,7 @@ export default function PromotionPage() {
           <span className="flex items-center gap-2">
             <img src="/images/header-logo.png" alt="" width={36} height={36} className="h-9 w-9 dark:hidden" />
             <img src="/images/header-logo-dark.png" alt="" width={36} height={36} className="hidden h-9 w-9 dark:block" />
-            <span className="font-[family-name:var(--font-display)] text-lg font-bold">Mediacrater</span>
+            <span className="font-[family-name:var(--font-display)] text-lg font-semibold">Mediacrater</span>
           </span>
           <Link
             href="/signin"
@@ -139,7 +139,7 @@ export default function PromotionPage() {
         <section className="border-b border-border pb-20 pt-14 md:pb-28 md:pt-20">
           <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
             <div className="lg:col-span-6">
-              <h1 className="font-[family-name:var(--font-display)] text-4xl font-bold leading-[1.05] tracking-[-0.03em] text-balance sm:text-5xl">
+              <h1 className="lux-silver font-[family-name:var(--font-display)] text-4xl font-medium leading-[1.05] tracking-[-0.03em] text-balance sm:text-5xl">
                 Five ad accounts. All disabled. No clear reason why.
               </h1>
               {/* Says what the product is, above the fold. */}
@@ -184,7 +184,7 @@ export default function PromotionPage() {
         {/* How it works: product first, right after the hero. Demo, then the steps (a real sequence, so it's numbered). */}
         <section id="demo" className="scroll-mt-6 border-b border-border py-20 md:py-28">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <h2 className="max-w-2xl font-[family-name:var(--font-display)] text-3xl font-bold tracking-[-0.03em] text-balance sm:text-4xl">
+            <h2 className="max-w-2xl font-[family-name:var(--font-display)] text-3xl font-semibold tracking-[-0.03em] text-balance sm:text-4xl">
               Check the creative before you put budget behind it
             </h2>
             <div className="mt-10 max-w-4xl">
@@ -202,8 +202,8 @@ export default function PromotionPage() {
             <ol className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
               {STEPS.map((step, i) => (
                 <li key={step.title} className="border-t-2 border-primary pt-5">
-                  <p className="font-[family-name:var(--font-display)] text-sm font-bold text-primary">Step {i + 1}</p>
-                  <h3 className="mt-2 text-xl font-bold">{step.title}</h3>
+                  <p className="font-[family-name:var(--font-display)] text-sm font-semibold text-primary">Step {i + 1}</p>
+                  <h3 className="mt-2 text-xl font-semibold">{step.title}</h3>
                   <p className="mt-2 leading-relaxed text-muted-foreground">{step.body}</p>
                 </li>
               ))}
@@ -218,7 +218,7 @@ export default function PromotionPage() {
         <section className="border-b border-border py-20 md:py-28">
           <div className="mx-auto grid max-w-6xl gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
             <div className="max-w-xl">
-              <h2 className="font-[family-name:var(--font-display)] text-3xl font-bold tracking-[-0.03em] text-balance sm:text-4xl">
+              <h2 className="font-[family-name:var(--font-display)] text-3xl font-semibold tracking-[-0.03em] text-balance sm:text-4xl">
                 A ban is rarely just one bad day
               </h2>
               <div className="mt-8 space-y-6 text-lg leading-relaxed text-muted-foreground">
@@ -260,7 +260,7 @@ export default function PromotionPage() {
         {/* Why I built it */}
         <section className="border-b border-border bg-secondary/40 py-20 md:py-28">
           <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-            <h2 className="font-[family-name:var(--font-display)] text-3xl font-bold tracking-[-0.03em] sm:text-4xl">
+            <h2 className="font-[family-name:var(--font-display)] text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">
               Why I built Mediacrater
             </h2>
             <div className="mt-8 space-y-6 text-lg leading-relaxed text-muted-foreground">
@@ -285,7 +285,7 @@ export default function PromotionPage() {
         {/* Honest scope: builds trust with experienced media buyers. */}
         <section className="border-b border-border py-20 md:py-28">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <h2 className="max-w-2xl font-[family-name:var(--font-display)] text-3xl font-bold tracking-[-0.03em] text-balance sm:text-4xl">
+            <h2 className="max-w-2xl font-[family-name:var(--font-display)] text-3xl font-semibold tracking-[-0.03em] text-balance sm:text-4xl">
               Where Mediacrater helps, and where it can&apos;t
             </h2>
             <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
@@ -294,14 +294,14 @@ export default function PromotionPage() {
             </p>
             <div className="mt-10 grid gap-6 md:grid-cols-2">
               <div className="rounded-2xl border border-primary/30 bg-primary/5 p-6 md:p-8">
-                <h3 className="text-lg font-bold">It checks your creative</h3>
+                <h3 className="text-lg font-semibold">It checks your creative</h3>
                 <p className="mt-3 leading-relaxed text-muted-foreground">
                   On-screen text, visuals and claims in your videos and images, with timestamps and suggested fixes.
                   Paid plans also check spoken audio.
                 </p>
               </div>
               <div className="rounded-2xl border border-border p-6 md:p-8">
-                <h3 className="text-lg font-bold">It can&apos;t fix account-level problems</h3>
+                <h3 className="text-lg font-semibold">It can&apos;t fix account-level problems</h3>
                 <p className="mt-3 leading-relaxed text-muted-foreground">
                   Billing, identity verification, security or &ldquo;unusual activity&rdquo; flags, landing pages and
                   past account history are outside what it checks. It also can&apos;t guarantee approval.
@@ -314,7 +314,7 @@ export default function PromotionPage() {
         {/* Objections */}
         <section className="border-b border-border py-20 md:py-28">
           <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-            <h2 className="font-[family-name:var(--font-display)] text-3xl font-bold tracking-[-0.03em] sm:text-4xl">
+            <h2 className="font-[family-name:var(--font-display)] text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">
               Before you sign up
             </h2>
             <div className="mt-10 divide-y divide-border border-y border-border">
@@ -350,7 +350,7 @@ export default function PromotionPage() {
         {/* Final CTA */}
         <section className="py-20 md:py-28">
           <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
-            <h2 className="font-[family-name:var(--font-display)] text-3xl font-bold tracking-[-0.03em] text-balance sm:text-5xl">
+            <h2 className="font-[family-name:var(--font-display)] text-3xl font-semibold tracking-[-0.03em] text-balance sm:text-5xl">
               Check your next ad before you spend on it
             </h2>
             <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">

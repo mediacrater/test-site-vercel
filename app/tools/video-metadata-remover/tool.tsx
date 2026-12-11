@@ -69,7 +69,7 @@ function Report({ report, openGroups = false }: { report: MetadataReport; openGr
             : `${sensitive.length} privacy-sensitive ${sensitive.length === 1 ? "field" : "fields"}`}
         </p>
         {sensitive.length > 0 && (
-          <ul className="mt-2 divide-y divide-amber-500/20 rounded-lg border border-amber-500/40 bg-amber-500/10">
+          <ul className="mt-2 divide-y divide-amber-500/20 rounded-lg border border-sev-medium/40 bg-sev-medium-soft">
             {sensitive.map((f) => (
               <li key={`${f.group}:${f.tag}`} className="flex flex-col gap-0.5 p-3 sm:flex-row sm:justify-between sm:gap-4">
                 <span className="text-sm font-medium">
@@ -95,7 +95,7 @@ function Report({ report, openGroups = false }: { report: MetadataReport; openGr
                   {fields.map((f) => (
                     <tr key={f.tag} className="border-b border-border last:border-0 align-top">
                       <td className="w-2/5 px-3 py-2 text-muted-foreground">
-                        {f.sensitive && <span className="mr-1.5 inline-block h-2 w-2 rounded-full bg-amber-500" aria-label="Sensitive" />}
+                        {f.sensitive && <span className="mr-1.5 inline-block h-2 w-2 rounded-full bg-sev-medium" aria-label="Sensitive" />}
                         {f.label}
                       </td>
                       <td className="break-all px-3 py-2 font-mono">{f.value}</td>
@@ -219,7 +219,7 @@ export function MetadataCleaner() {
         </p>
       )}
 
-      {error && <p className="mt-4 rounded-md border border-red-500/40 bg-red-500/10 p-3 text-sm">{error}</p>}
+      {error && <p className="mt-4 rounded-md border border-sev-high/40 bg-sev-high-soft p-3 text-sm">{error}</p>}
 
       {file && report && (
         <div aria-live="polite">

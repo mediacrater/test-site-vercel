@@ -8,6 +8,9 @@ import { useEffect, useRef, useState } from "react"
  * the old one leaves below, and the width eases to fit, so the rest of the line
  * slides into place. Widths are measured from the real font, so it works at
  * every breakpoint. Reduced motion: a plain crossfade.
+ *
+ * The moving words carry their own silver gradient (lux-silver): they sit on
+ * their own layers, so a gradient set on the headline does not reach them.
  */
 export function MorphWord({
   from,
@@ -54,7 +57,7 @@ export function MorphWord({
       <span className="invisible">{changed ? to : from}</span>
       <span
         ref={toRef}
-        className="absolute left-0 top-0"
+        className="lux-silver absolute left-0 top-0"
         style={{
           transform: reduced || changed ? "translateY(0)" : "translateY(-145%)",
           opacity: reduced ? (changed ? 1 : 0) : 1,
@@ -65,7 +68,7 @@ export function MorphWord({
       </span>
       <span
         ref={fromRef}
-        className="absolute left-0 top-0"
+        className="lux-silver absolute left-0 top-0"
         style={{
           transform: reduced || !changed ? "translateY(0)" : "translateY(145%)",
           opacity: reduced ? (changed ? 0 : 1) : 1,

@@ -39,29 +39,31 @@ export const OptionCard = forwardRef<HTMLButtonElement, OptionCardProps>(functio
         if (!disabled) onSelect();
       }}
       onKeyDown={onKeyDown}
-      className={`group flex w-full items-center gap-4 rounded-xl border p-4 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none ${
+      className={`group flex w-full items-center gap-4 rounded-2xl border-2 p-4 text-left transition-[transform,box-shadow,background,border-color] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none ${
         selected
-          ? 'border-primary bg-primary/[0.07] ring-1 ring-primary'
-          : 'border-border bg-card hover:border-primary/60 hover:bg-primary/[0.03]'
+          ? 'lux-selected'
+          : 'border-[var(--glass-border)] bg-[var(--tile)] shadow-[var(--glass-shadow)] backdrop-blur-xl hover:-translate-y-0.5 hover:border-[var(--input)]'
       } ${disabled ? 'cursor-default opacity-60' : 'cursor-pointer'}`}
     >
       <span
         aria-hidden="true"
-        className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-lg transition-colors motion-reduce:transition-none ${
-          selected ? 'bg-primary text-primary-foreground' : 'bg-primary/10 text-primary'
+        className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl transition-colors motion-reduce:transition-none ${
+          selected
+            ? 'bg-primary'
+            : 'border border-[var(--input)] bg-[radial-gradient(circle_at_50%_30%,var(--glow-1),var(--hover))] text-strong'
         }`}
       >
         <Icon className="h-5 w-5" strokeWidth={2} />
       </span>
 
       <span className="min-w-0 flex-1">
-        <span className="block text-base font-semibold leading-snug text-foreground">{option.label}</span>
+        <span className="block text-base font-medium leading-snug text-strong">{option.label}</span>
         {option.example && (
           <span className="mt-0.5 block text-sm leading-snug text-muted-foreground">{option.example}</span>
         )}
       </span>
 
-      <span aria-hidden="true" className="flex h-5 w-5 shrink-0 items-center justify-center text-primary">
+      <span aria-hidden="true" className="flex h-5 w-5 shrink-0 items-center justify-center text-[#6f9bff]">
         {saving ? (
           <Loader2 className="h-5 w-5 animate-spin motion-reduce:animate-none" />
         ) : selected ? (

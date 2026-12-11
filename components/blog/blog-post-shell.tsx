@@ -63,7 +63,7 @@ export function BlogPostShell({ post, disclosure, ctaText, children }: BlogPostS
         />
 
         {post.status === "draft" && (
-          <div role="note" className="mb-6 rounded-lg border border-yellow-400 bg-yellow-100 p-4 text-sm text-neutral-900">
+          <div role="note" className="mb-6 rounded-lg border border-sev-medium/40 bg-sev-medium-soft p-4 text-sm text-neutral-900">
             Draft. This page is hidden from search, the blog list and the sitemap. Replace every highlighted
             placeholder, then set the status to &quot;live&quot; in lib/blog/registry.ts.
           </div>
@@ -75,7 +75,7 @@ export function BlogPostShell({ post, disclosure, ctaText, children }: BlogPostS
 
         <article className="mt-3">
           <header>
-            <h1 className="font-[family-name:var(--font-display)] text-3xl font-bold leading-tight tracking-[-0.03em] text-foreground text-balance sm:text-[2.75rem]">
+            <h1 className="lux-silver font-[family-name:var(--font-display)] text-3xl font-medium leading-tight tracking-[-0.03em] text-balance sm:text-[2.75rem]">
               {post.headline}
             </h1>
             <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted-foreground">
@@ -111,7 +111,7 @@ export function BlogPostShell({ post, disclosure, ctaText, children }: BlogPostS
 
         {related.length > 0 && (
           <section className="mt-12">
-            <h2 className="text-xl font-bold">More from the blog</h2>
+            <h2 className="text-xl font-semibold">More from the blog</h2>
             <ul className="mt-3 grid gap-2 sm:grid-cols-2">
               {related.map((p) => (
                 <li key={p.slug}>

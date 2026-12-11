@@ -39,9 +39,9 @@ export function PasswordChecklist({ password, confirmPassword, id }: Props) {
           key={item.key}
           className={`flex items-start gap-1.5 transition-colors ${
             item.passed
-              ? 'text-green-600 dark:text-green-400'
+              ? 'text-sev-low'
               : item.alwaysRed
-              ? 'text-red-600 dark:text-red-400'
+              ? 'text-sev-high'
               : 'text-muted-foreground'
           }`}
         >

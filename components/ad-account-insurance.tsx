@@ -51,7 +51,7 @@ export function AdAccountInsurance() {
             <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
               <Link
                 href={SIGNUP_URL}
-                className="inline-flex h-11 items-center rounded-full bg-lime px-6 text-[0.95rem] font-bold text-[#0b1628] transition-[filter] hover:brightness-105"
+                className="inline-flex h-11 items-center rounded-full bg-lime px-6 text-[0.95rem] font-semibold text-[#0b1628] transition-[filter] hover:brightness-105"
               >
                 Try Mediacrater free
               </Link>

@@ -7,12 +7,12 @@
  */
 
 .driver-popover.mc-tour {
-  --driver-popover-font-family: var(--font-hyper), ui-sans-serif, system-ui, sans-serif;
-  background-color: var(--card);
-  color: var(--card-foreground);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 16px;
+  --driver-popover-font-family: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  background-color: var(--popover);
+  color: var(--popover-foreground);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 18px;
   min-width: 260px;
   max-width: 320px;
   box-shadow: 0 10px 30px rgb(0 0 0 / 0.25);
@@ -20,7 +20,7 @@
 
 .driver-popover.mc-tour .driver-popover-title {
   font-size: 16px;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.35;
   padding-right: 24px; /* room for the close button */
 }
@@ -78,15 +78,17 @@
 
 /* Next / Done is the main action. */
 .driver-popover.mc-tour .driver-popover-next-btn {
-  background-color: var(--primary);
-  color: var(--primary-foreground);
-  border-color: var(--primary);
+  background: var(--cta);
+  color: var(--cta-fg);
+  border-color: transparent;
+  box-shadow: var(--cta-shadow);
+  text-shadow: none;
 }
 
 .driver-popover.mc-tour .driver-popover-next-btn:hover,
 .driver-popover.mc-tour .driver-popover-next-btn:focus-visible {
-  background-color: var(--primary);
-  filter: brightness(1.1);
+  background: var(--cta);
+  box-shadow: var(--cta-shadow-hi);
 }
 
 /* "Skip tour", added by tour.ts on every step but the last. */
@@ -107,14 +109,14 @@
 
 /* The little arrow: only the side that shows takes the bubble's colour. */
 .driver-popover.mc-tour .driver-popover-arrow-side-left {
-  border-left-color: var(--card);
+  border-left-color: var(--popover);
 }
 .driver-popover.mc-tour .driver-popover-arrow-side-right {
-  border-right-color: var(--card);
+  border-right-color: var(--popover);
 }
 .driver-popover.mc-tour .driver-popover-arrow-side-top {
-  border-top-color: var(--card);
+  border-top-color: var(--popover);
 }
 .driver-popover.mc-tour .driver-popover-arrow-side-bottom {
-  border-bottom-color: var(--card);
+  border-bottom-color: var(--popover);
 }

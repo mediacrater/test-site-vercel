@@ -17,7 +17,7 @@ export function BrandMark({ className = "", onClick }: { className?: string; onC
       <img src="/images/logo-mark-96.png" alt="" width={36} height={36} className="h-9 w-9 dark:hidden" />
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/images/logo-mark-dark-96.png" alt="" width={36} height={36} className="hidden h-9 w-9 dark:block" />
-      <span className="font-display text-[1.15rem] font-extrabold tracking-[-0.01em] text-foreground">Mediacrater</span>
+      <span className="font-display text-[1.15rem] font-semibold tracking-[-0.01em] text-foreground">Mediacrater</span>
     </Link>
   )
 }

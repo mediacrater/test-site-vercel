@@ -166,7 +166,7 @@ export function TutorialDialog() {
     <Dialog open={open} onOpenChange={(next) => (next ? setOpen(true) : handleExploring())}>
       <DialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto sm:max-w-2xl">
         <DialogHeader>
-          <DialogTitle className="text-xl">Watch the tutorial</DialogTitle>
+          <DialogTitle className="display-md text-2xl">Watch the tutorial</DialogTitle>
           <DialogDescription>See how Mediacrater works before your first scan.</DialogDescription>
         </DialogHeader>
 
@@ -187,7 +187,7 @@ export function TutorialDialog() {
               aria-label="Play the Mediacrater tutorial"
               className="group absolute inset-0 flex h-full w-full flex-col items-center justify-center gap-4 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-ring"
             >
-              <span className="flex items-center gap-3 rounded-full bg-primary px-6 py-3 text-base font-semibold text-primary-foreground shadow-lg transition-transform group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+              <span className="flex items-center gap-3 rounded-full bg-primary px-6 py-3 text-base font-semibold shadow-lg transition-transform group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
                 <Play aria-hidden="true" className="h-5 w-5 fill-current" />
                 Play the tutorial
               </span>
@@ -200,7 +200,7 @@ export function TutorialDialog() {
           <button
             type="button"
             onClick={handleExploring}
-            className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-border px-4 text-sm font-semibold text-foreground transition-colors hover:bg-secondary motion-reduce:transition-none"
+            className="lux-ghost inline-flex min-h-[44px] items-center justify-center rounded-xl px-4 text-sm font-medium motion-reduce:transition-none"
           >
             I&apos;m just exploring for now
           </button>
@@ -208,7 +208,7 @@ export function TutorialDialog() {
             <button
               type="button"
               onClick={handleStartTour}
-              className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 motion-reduce:transition-none"
+              className="lux-cta inline-flex min-h-[44px] items-center justify-center rounded-xl px-4 text-sm font-semibold motion-reduce:transition-none"
             >
               Start interactive tutorial
             </button>

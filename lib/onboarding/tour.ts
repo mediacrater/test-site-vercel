@@ -12,7 +12,7 @@
 //   scan-box       app/dashboard/page.tsx      the "Run Ad Compliance Scan" block
 //   nav-history    components/app-sidebar.tsx  the Scan History link
 //   nav-settings   components/app-sidebar.tsx  the Settings link
-//   account-menu   components/app-topbar.tsx   the email in the top right
+//   account-menu   components/app-sidebar.tsx  the email at the bottom of the sidebar
 // data-tour attributes exist only for this tour, so restyling those elements
 // cannot break it. A step whose element is not on screen is left out.
 //
@@ -64,12 +64,12 @@ const TOUR_STEPS: TourStep[] = [
     target: 'account-menu',
     title: 'Your account',
     description: 'The email you signed up with. Click it to get the Chrome extension or sign out.',
-    side: 'bottom',
+    side: 'right',
     align: 'end',
   },
 ];
 
-/** True when the screen is wide enough for the sidebar and top bar to exist. */
+/** True when the screen is wide enough for the sidebar to exist. */
 export function canRunTour(): boolean {
   return typeof window !== 'undefined' && window.matchMedia(`(min-width: ${TOUR_MIN_WIDTH_PX}px)`).matches;
 }

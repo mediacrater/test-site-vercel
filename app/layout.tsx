@@ -1,44 +1,31 @@
 //app/layout.tsx
 import React from "react"
 import type { Metadata, Viewport } from "next"
-import { Archivo, Atkinson_Hyperlegible_Next, Atkinson_Hyperlegible_Mono } from "next/font/google"
+import { Geist, Geist_Mono } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import { GoogleTag } from "@/components/google-tag"
 import { ThemeProvider } from "@/components/theme-provider"
 import "./globals.css"
 
-// Display: Archivo with its width axis, used expanded and heavy for headlines.
-const archivo = Archivo({
+// Geist for everything: headlines at a medium weight with tight tracking,
+// body and UI at regular weight.
+const geist = Geist({
   subsets: ["latin"],
-  axes: ["wdth"],
-  variable: "--font-archivo",
+  variable: "--font-geist",
   display: "swap",
-})
-
-// Body and UI: Atkinson Hyperlegible Next, designed by the Braille Institute
-// so letters stay distinct for readers with low vision.
-const hyper = Atkinson_Hyperlegible_Next({
-  subsets: ["latin"],
-  variable: "--font-hyper",
-  display: "swap",
-  // Next has no fallback metrics for this family yet; skip the adjustment instead of logging an error.
-  adjustFontFallback: false,
-  fallback: ["ui-sans-serif", "system-ui", "Segoe UI", "Roboto", "Arial", "sans-serif"],
 })
 
 // Timecodes and other tabular data only.
-const hyperMono = Atkinson_Hyperlegible_Mono({
+const geistMono = Geist_Mono({
   subsets: ["latin"],
-  variable: "--font-hyper-mono",
+  variable: "--font-geist-mono",
   display: "swap",
-  adjustFontFallback: false,
-  fallback: ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
 })
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f4f6fa" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a1424" },
+    { media: "(prefers-color-scheme: light)", color: "#f3f4f6" },
+    { media: "(prefers-color-scheme: dark)", color: "#000000" },
   ],
 }
 
@@ -101,7 +88,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${archivo.variable} ${hyper.variable} ${hyperMono.variable}`}
+      className={`${geist.variable} ${geistMono.variable}`}
     >
       <body className="font-sans antialiased">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>

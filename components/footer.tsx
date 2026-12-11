@@ -41,11 +41,11 @@ const SOCIAL = [
 function Column({ title, links }: { title: string; links: { href: string; label: string }[] }) {
   return (
     <div>
-      <h2 className="text-[0.95rem] font-bold text-ink-text">{title}</h2>
+      <h2 className="text-[0.95rem] font-semibold text-strong">{title}</h2>
       <ul className="mt-4 space-y-3">
         {links.map((l) => (
           <li key={l.href}>
-            <Link href={l.href} className="text-[0.975rem] text-ink-muted transition-colors hover:text-ink-text">
+            <Link href={l.href} className="text-[0.975rem] text-muted-foreground transition-colors hover:text-foreground">
               {l.label}
             </Link>
           </li>
@@ -59,21 +59,24 @@ export function Footer() {
   const currentYear = new Date().getFullYear()
 
   return (
-    <footer className="bg-ink text-ink-text dark:border-t dark:border-ink-line">
+    <footer className="relative border-t border-border text-foreground">
       <div className="mx-auto max-w-7xl px-4 pb-10 pt-16 sm:px-6 md:pt-20 lg:px-8">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-4">
             <Link href="/" className="inline-flex items-center gap-2.5" aria-label="Mediacrater home">
+              {/* Same logo files as the header: CSS shows the right one for the theme. */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/logo-mark-dark-96.png" alt="" width={40} height={40} className="h-10 w-10" />
-              <span className="font-display text-xl font-extrabold">Mediacrater</span>
+              <img src="/images/logo-mark-96.png" alt="" width={40} height={40} className="h-10 w-10 dark:hidden" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/images/logo-mark-dark-96.png" alt="" width={40} height={40} className="hidden h-10 w-10 dark:block" />
+              <span className="font-display text-xl text-strong">Mediacrater</span>
             </Link>
-            <p className="mt-5 max-w-[34ch] text-[1rem] leading-relaxed text-ink-muted">
+            <p className="mt-5 max-w-[34ch] text-[1rem] leading-relaxed text-muted-foreground">
               Scan video and image ads for likely policy issues before you upload. Protect your ad accounts.
             </p>
             <a
               href={`mailto:${CONTACT_EMAIL}`}
-              className="mt-5 inline-block text-[0.975rem] font-semibold text-ink-text underline decoration-ink-muted underline-offset-4 hover:decoration-ink-text"
+              className="mt-5 inline-block text-[0.975rem] font-medium text-link underline decoration-current/40 underline-offset-4 hover:decoration-current"
             >
               {CONTACT_EMAIL}
             </a>
@@ -86,9 +89,9 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-16 border-t border-ink-line pt-8">
-          <p className="max-w-[110ch] text-[0.8125rem] leading-relaxed text-ink-muted">
-            <strong className="font-semibold text-ink-text">Disclaimer:</strong> Mediacrater does not make any promises
+        <div className="mt-16 border-t border-border pt-8">
+          <p className="max-w-[110ch] text-[0.8125rem] leading-relaxed text-subtle">
+            <strong className="font-semibold text-foreground">Disclaimer:</strong> Mediacrater does not make any promises
             or guarantees that a video ad will be approved. Our software provides a general risk assessment based on
             publicly accessible ad policies. Your video is still subject to each platform&rsquo;s detection algorithms.
             Mediacrater does not replace, mirror, or bypass advertising detection algorithms of Facebook and Instagram
@@ -99,7 +102,7 @@ export function Footer() {
         </div>
 
         <div className="mt-8 flex flex-col-reverse items-start justify-between gap-6 sm:flex-row sm:items-center">
-          <p className="text-sm text-ink-muted">&copy; {currentYear} Mediacrater. All rights reserved.</p>
+          <p className="text-sm text-subtle">&copy; {currentYear} Mediacrater. All rights reserved.</p>
           <ul className="flex items-center gap-2">
             {SOCIAL.map((s) => (
               <li key={s.href}>
@@ -108,7 +111,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={s.label}
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-white/[0.06] hover:text-ink-text"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-[var(--hover)] hover:text-foreground"
                 >
                   <svg
                     className="h-5 w-5"

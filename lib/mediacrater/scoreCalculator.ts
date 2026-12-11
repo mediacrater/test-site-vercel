@@ -169,11 +169,11 @@ export function groupViolationsByType(violations: Violation[]): Record<string, V
 export function severityBorderClass(severity: string | undefined): string {
   switch ((severity || '').toLowerCase()) {
     case 'high':
-      return 'border-l-4 border-l-red-500';
+      return 'border-l-[3px] border-l-sev-high';
     case 'low':
-      return 'border-l-4 border-l-green-500';
+      return 'border-l-[3px] border-l-sev-low';
     case 'medium':
     default:
-      return 'border-l-4 border-l-amber-500';
+      return 'border-l-[3px] border-l-sev-medium';
   }
 }

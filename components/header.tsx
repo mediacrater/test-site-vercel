@@ -87,7 +87,7 @@ export function Header() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color] duration-300 ${
-        solid ? "border-border bg-background/90 backdrop-blur-md" : "border-transparent bg-background/0"
+        solid ? "border-border bg-[var(--glass-solid)] backdrop-blur-xl" : "border-transparent bg-transparent"
       }`}
     >
       <a
@@ -132,11 +132,11 @@ export function Header() {
                   aria-expanded={dropdownOpen}
                   aria-haspopup="menu"
                   aria-controls={accountMenuId}
-                  className="flex max-w-[260px] items-center gap-2 rounded-full border border-border bg-card py-1 pl-1 pr-3 text-sm font-medium text-foreground transition-colors hover:border-foreground/30"
+                  className="lux-ghost flex max-w-[260px] items-center gap-2 rounded-full py-1 pl-1 pr-3 text-sm font-medium text-foreground transition-colors hover:border-foreground/30"
                 >
                   <span
                     aria-hidden="true"
-                    className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-[0.8rem] font-bold text-primary-foreground"
+                    className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-[0.8rem] font-semibold text-primary-foreground"
                   >
                     {initial}
                   </span>
@@ -150,7 +150,7 @@ export function Header() {
                   id={accountMenuId}
                   role="menu"
                   hidden={!dropdownOpen}
-                  className="absolute right-0 mt-2 w-64 origin-top-right rounded-xl border border-border bg-popover p-1.5 shadow-[0_16px_40px_-16px_rgba(11,22,40,0.45)] animate-in fade-in-0 zoom-in-95"
+                  className="absolute right-0 mt-2 w-64 origin-top-right rounded-xl border border-border bg-popover p-1.5 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.55)] backdrop-blur-xl animate-in fade-in-0 zoom-in-95"
                 >
                   <p className="truncate px-3 pb-2 pt-1.5 text-xs text-muted-foreground">Signed in as {userEmail}</p>
                   <Link
@@ -196,7 +196,7 @@ export function Header() {
                 </Link>
                 <Link
                   href="/signup"
-                  className="inline-flex h-10 items-center rounded-full bg-primary px-5 text-[0.95rem] font-semibold text-primary-foreground transition-[filter,transform] hover:brightness-110 active:scale-[0.98]"
+                  className="lux-cta inline-flex h-10 items-center rounded-xl px-5 text-[0.95rem] font-semibold active:scale-[0.98]"
                 >
                   Sign up
                 </Link>
@@ -277,14 +277,14 @@ export function Header() {
                 <Link
                   href="/signin"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="inline-flex h-11 items-center justify-center rounded-full border border-border text-base font-semibold text-foreground"
+                  className="lux-ghost inline-flex h-11 items-center justify-center rounded-xl text-base font-medium"
                 >
                   Log in
                 </Link>
                 <Link
                   href="/signup"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="inline-flex h-11 items-center justify-center rounded-full bg-primary text-base font-semibold text-primary-foreground"
+                  className="lux-cta inline-flex h-11 items-center justify-center rounded-xl text-base font-semibold"
                 >
                   Sign up
                 </Link>

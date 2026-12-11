@@ -28,6 +28,7 @@
 //     onboarding, when there is one. Everyone else still sees it on
 //     RECOMMENDED_PLAN_ID.
 
+import { SUPPORT_EMAIL } from '@/lib/support-email';
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Header } from '@/components/header';
@@ -71,7 +72,6 @@ const ADS_PER_CAMPAIGN = 5;
 // recommendation, not a claim about what other people buy.
 const RECOMMENDED_PLAN_ID: string | null = 'established';
 
-const SUPPORT_EMAIL = 'hello.mediacrater@gmail.com';
 
 // Same variables the trial banner uses (set in Vercel).
 const TRIAL_DAYS = Number(process.env.NEXT_PUBLIC_TRIAL_DAYS) || 14;
@@ -266,7 +266,7 @@ function TrialNotice({
     return (
       <div
         role="status"
-        className="max-w-2xl mx-auto rounded-lg border border-[#fde68a] dark:border-[#4d2900] bg-amber-100 dark:bg-transparent px-4 py-3 text-center text-sm text-amber-700 dark:text-[#fbbf24]"
+        className="max-w-2xl mx-auto rounded-xl border border-border bg-[var(--medium-glow)] px-4 py-3 text-center text-sm text-sev-medium"
       >
         {endReason === 'linked'
           ? 'A free trial has already been used on this device or network. Free trials are limited to one per person. Pick a plan to keep scanning.'
@@ -429,7 +429,7 @@ export default function BuyScansPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
+      <div className="min-h-screen flex items-center justify-center">
         <p role="status" className="text-muted-foreground font-medium">
           Loading...
         </p>
@@ -438,11 +438,11 @@ export default function BuyScansPage() {
   }
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen">
       <Header />
       <main id="main-content" className="max-w-6xl mx-auto px-4 pt-32 pb-16 space-y-12">
         <div className="text-center space-y-3 max-w-2xl mx-auto">
-          <h1 className="text-3xl font-bold">Choose your plan</h1>
+          <h1 className="lux-silver text-3xl font-medium">Choose your plan</h1>
           {/* data-verse: Romans 8:28 */}
           <p data-verse="Romans 8:28" className="text-muted-foreground text-sm">
             Pick a plan based on how many ad campaigns you run per month. Pay yearly and get 2 months free. Cancel anytime from this page.
@@ -459,7 +459,7 @@ export default function BuyScansPage() {
         {error && (
           <div
             role="alert"
-            className="max-w-md mx-auto p-3 rounded-lg border border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-900/20 text-sm text-red-800 dark:text-red-400 text-center"
+            className="max-w-md mx-auto p-3 rounded-lg border border-border bg-sev-high-soft text-sm text-sev-high text-center"
           >
             {error}
             {fallbackCheckoutUrl && (
@@ -495,7 +495,7 @@ export default function BuyScansPage() {
               >
                 {option === 'month' ? 'Monthly' : 'Yearly'}
                 {option === 'year' && (
-                  <span className="ml-2 text-[11px] font-bold uppercase tracking-wide opacity-90">
+                  <span className="ml-2 text-[11px] font-semibold uppercase tracking-wide opacity-90">
                     2 months free
                   </span>
                 )}
@@ -549,15 +549,15 @@ export default function BuyScansPage() {
                 }`}
               >
                 {isRecommended && (
-                  <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-primary px-3 py-0.5 text-[11px] font-bold uppercase tracking-wide text-primary-foreground">
+                  <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-primary px-3 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-primary-foreground">
                     Recommended
                   </span>
                 )}
-                <h2 className="text-xs font-bold uppercase tracking-wide text-muted-foreground mb-1">{plan.name}</h2>
+                <h2 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground mb-1">{plan.name}</h2>
                 {planInterval === 'year' ? (
                   <>
                     <div className="flex items-baseline gap-1">
-                      <span className="text-3xl font-bold">${yearlyPrice(plan)}</span>
+                      <span className="text-3xl font-semibold">${yearlyPrice(plan)}</span>
                       <span className="text-xs text-muted-foreground">/yr {CURRENCY}</span>
                     </div>
                     <p className="text-xs text-muted-foreground mt-1">
@@ -568,7 +568,7 @@ export default function BuyScansPage() {
                 ) : (
                   <>
                     <div className="flex items-baseline gap-1">
-                      <span className="text-3xl font-bold">${plan.price}</span>
+                      <span className="text-3xl font-semibold">${plan.price}</span>
                       <span className="text-xs text-muted-foreground">/mo {CURRENCY}</span>
                     </div>
                     <p className="text-xs text-muted-foreground mt-1 mb-3">${perScan(plan)} per scan</p>
@@ -627,7 +627,7 @@ export default function BuyScansPage() {
         )}
 
         <section aria-labelledby="compare-heading" className="space-y-4">
-          <h2 id="compare-heading" className="text-xl font-bold text-center">
+          <h2 id="compare-heading" className="text-xl font-semibold text-center">
             Compare plans
           </h2>
           <div className="rounded-2xl border border-border shadow-sm overflow-hidden">
@@ -676,28 +676,28 @@ export default function BuyScansPage() {
         </section>
 
         <section aria-labelledby="included-heading" className="rounded-2xl border border-border bg-card p-6 sm:p-8">
-          <h2 id="included-heading" className="text-xl font-bold text-center mb-6">
+          <h2 id="included-heading" className="text-xl font-semibold text-center mb-6">
             Included in every plan
           </h2>
           <div className="grid gap-8 sm:grid-cols-2">
             <div>
-              <h3 className="text-xs font-bold uppercase tracking-widest text-primary mb-3">Scanning</h3>
+              <h3 className="text-xs font-semibold uppercase tracking-widest text-primary mb-3">Scanning</h3>
               <ul className="space-y-2">
                 {INCLUDED_IN_EVERY_PLAN.map((item) => (
                   <li key={item} className="flex items-start gap-2 text-sm">
-                    <Check className="w-4 h-4 mt-0.5 flex-shrink-0 text-emerald-500" strokeWidth={2.5} aria-hidden="true" />
+                    <Check className="w-4 h-4 mt-0.5 flex-shrink-0 text-sev-low" strokeWidth={2.5} aria-hidden="true" />
                     <span>{item}</span>
                   </li>
                 ))}
               </ul>
             </div>
             <div>
-              <h3 className="text-xs font-bold uppercase tracking-widest text-primary mb-1">Extension features</h3>
+              <h3 className="text-xs font-semibold uppercase tracking-widest text-primary mb-1">Extension features</h3>
               <p className="text-xs text-muted-foreground mb-3">Included with every paid Mediacrater plan</p>
               <ul className="space-y-2">
                 {EXTENSION_FEATURES.map((item) => (
                   <li key={item} className="flex items-start gap-2 text-sm">
-                    <Check className="w-4 h-4 mt-0.5 flex-shrink-0 text-emerald-500" strokeWidth={2.5} aria-hidden="true" />
+                    <Check className="w-4 h-4 mt-0.5 flex-shrink-0 text-sev-low" strokeWidth={2.5} aria-hidden="true" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -729,7 +729,7 @@ export default function BuyScansPage() {
         </p>
 
         <section aria-labelledby="faq-heading" className="max-w-2xl mx-auto bg-card border border-border rounded-2xl p-8">
-          <h2 id="faq-heading" className="text-xl font-bold mb-2">
+          <h2 id="faq-heading" className="text-xl font-semibold mb-2">
             Frequently Asked Questions
           </h2>
           <div className="mt-4">

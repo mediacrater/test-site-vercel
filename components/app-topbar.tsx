@@ -66,7 +66,7 @@ export function AppTopBar({
 
       {scansRemaining !== null && (
         accountLocked ? (
-          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300">
+          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-sev-high-soft text-sev-high">
             <span className="text-xs font-semibold">Action required</span>
           </div>
         ) : (
@@ -105,7 +105,7 @@ export function AppTopBar({
               <button
                 type="button"
                 onClick={handleSignOut}
-                className="block w-full text-left px-4 py-2 text-sm text-red-600 dark:text-red-400 hover:bg-secondary transition-colors"
+                className="block w-full text-left px-4 py-2 text-sm text-sev-high hover:bg-secondary transition-colors"
               >
                 Sign Out
               </button>

@@ -1,4 +1,5 @@
 //app/terms/page.tsx
+import { SUPPORT_EMAIL, SUPPORT_MAILTO } from '@/lib/support-email';
 import type { Metadata } from 'next'
 import { PolicyShell } from '@/components/legal/policy-shell'
 
@@ -33,8 +34,8 @@ export default function TermsOfService() {
         agree, do not use the service. You must be at least 18 years old, or the age of majority
         where you live, and if you use Mediacrater for a business you confirm you are allowed to
         accept these Terms for it. Questions can be directed to{' '}
-        <a href="mailto:hello.mediacrater@gmail.com">
-          hello.mediacrater@gmail.com
+        <a href={SUPPORT_MAILTO}>
+          {SUPPORT_EMAIL}
         </a>.
       </p>
     </section>
@@ -148,8 +149,8 @@ export default function TermsOfService() {
         If you deliberately create accounts to get more free trials after we have told you the limit, we may
         end free-trial access for those accounts. If you believe your trial was ended or limited in error, for
         example because you share a device or network with someone else, contact us at{' '}
-        <a href="mailto:hello.mediacrater@gmail.com">
-          hello.mediacrater@gmail.com
+        <a href={SUPPORT_MAILTO}>
+          {SUPPORT_EMAIL}
         </a>{' '}
         and we will review it.
       </p>
@@ -228,8 +229,8 @@ export default function TermsOfService() {
       <h2>14. Contact</h2>
       <p>
         For questions about these terms, email{' '}
-        <a href="mailto:hello.mediacrater@gmail.com">
-          hello.mediacrater@gmail.com
+        <a href={SUPPORT_MAILTO}>
+          {SUPPORT_EMAIL}
         </a>.
       </p>
     </section>

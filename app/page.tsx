@@ -1,7 +1,7 @@
 //app/page.tsx
+import { SUPPORT_EMAIL } from '@/lib/support-email';
 import { Header } from "@/components/header"
 import { Hero } from "@/components/hero"
-import { AdAccountInsurance } from "@/components/ad-account-insurance"
 import { SocialProof } from "@/components/social-proof"
 import { Features } from "@/components/features"
 import { HowItWorks } from "@/components/how-it-works"
@@ -30,7 +30,7 @@ const structuredData = {
       name: "Mediacrater",
       url: SITE,
       logo: `${SITE}/images/logo-mark-192.png`,
-      email: "hello.mediacrater@gmail.com",
+      email: SUPPORT_EMAIL,
       sameAs: ["https://x.com/Mediacraterads", "https://www.instagram.com/mediacrater_official", "https://www.youtube.com/@Mediacrater"],
     },
     {
@@ -67,8 +67,10 @@ export default function Home() {
       <VerificationDialog />
       <main id="main-content">
         <JsonLd data={structuredData} />
+        {/* Luxury tech redesign: same sections in the approved order. The
+            insurance points and their "Try Mediacrater free" button now live in
+            <Features />, which shows what a rejection hides and what to fix. */}
         <Hero />
-        <AdAccountInsurance />
         <Features />
         <HowItWorks />
         <SocialProof />

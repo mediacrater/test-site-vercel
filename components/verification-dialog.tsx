@@ -146,14 +146,14 @@ function VerificationDialogContent() {
   // ── Email Verified ──────────────────────────────────────────
   if (dialogType === 'email-verified') {
     return (
-      <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-        <div className="w-full max-w-md rounded-lg bg-card p-6 shadow-xl border border-border">
-          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-green-100 dark:bg-green-900/20">
-            <svg className="h-10 w-10 text-green-600 dark:text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <div className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--overlay)] p-4 backdrop-blur-sm">
+        <div className="w-full max-w-md rounded-2xl bg-popover p-6 shadow-xl border border-[var(--glass-border)]">
+          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-sev-low-soft">
+            <svg className="h-10 w-10 text-sev-low" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
             </svg>
           </div>
-          <h2 className="text-center text-2xl font-bold text-card-foreground">Email Verified!</h2>
+          <h2 className="text-center text-2xl font-semibold text-card-foreground">Email Verified!</h2>
           <p className="text-center text-sm text-muted-foreground mt-1 mb-4">
             Your account has been successfully verified.
           </p>
@@ -193,14 +193,14 @@ function VerificationDialogContent() {
   if (dialogType === 'password-reset') {
     if (resetSuccess) {
       return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-          <div className="w-full max-w-md rounded-lg bg-card p-6 shadow-xl border border-border">
-            <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-green-100 dark:bg-green-900/20">
-              <svg className="h-10 w-10 text-green-600 dark:text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--overlay)] p-4 backdrop-blur-sm">
+          <div className="w-full max-w-md rounded-2xl bg-popover p-6 shadow-xl border border-[var(--glass-border)]">
+            <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-sev-low-soft">
+              <svg className="h-10 w-10 text-sev-low" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
               </svg>
             </div>
-            <h2 className="text-center text-2xl font-bold text-card-foreground">Password Updated!</h2>
+            <h2 className="text-center text-2xl font-semibold text-card-foreground">Password Updated!</h2>
             <p className="text-center text-sm text-muted-foreground mt-1 mb-4">
               Your password has been successfully reset.
             </p>
@@ -219,9 +219,9 @@ function VerificationDialogContent() {
     }
 
     return (
-      <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-        <div className="w-full max-w-md rounded-lg bg-card p-6 shadow-xl border border-border">
-          <h2 className="text-center text-2xl font-bold text-card-foreground">Reset Your Password</h2>
+      <div className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--overlay)] p-4 backdrop-blur-sm">
+        <div className="w-full max-w-md rounded-2xl bg-popover p-6 shadow-xl border border-[var(--glass-border)]">
+          <h2 className="text-center text-2xl font-semibold text-card-foreground">Reset Your Password</h2>
           <p className="text-center text-sm text-muted-foreground mt-1 mb-4">
             Enter your new password below
           </p>
@@ -266,8 +266,8 @@ function VerificationDialogContent() {
             </div>
 
             {errorMessage && (
-              <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg p-3">
-                <p className="text-sm text-red-800 dark:text-red-400">{errorMessage}</p>
+              <div className="bg-sev-high-soft border border-border rounded-lg p-3">
+                <p className="text-sm text-sev-high">{errorMessage}</p>
               </div>
             )}
 
@@ -287,14 +287,14 @@ function VerificationDialogContent() {
   // ── Error ───────────────────────────────────────────────────
   if (dialogType === 'error') {
     return (
-      <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-        <div className="w-full max-w-md rounded-lg bg-card p-6 shadow-xl border border-border">
-          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-red-100 dark:bg-red-900/20">
-            <svg className="h-10 w-10 text-red-600 dark:text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <div className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--overlay)] p-4 backdrop-blur-sm">
+        <div className="w-full max-w-md rounded-2xl bg-popover p-6 shadow-xl border border-[var(--glass-border)]">
+          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-sev-high-soft">
+            <svg className="h-10 w-10 text-sev-high" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
             </svg>
           </div>
-          <h2 className="text-center text-2xl font-bold text-card-foreground">Link Expired</h2>
+          <h2 className="text-center text-2xl font-semibold text-card-foreground">Link Expired</h2>
           <p className="text-center text-sm text-muted-foreground mt-1 mb-4">
             {errorMessage}
           </p>

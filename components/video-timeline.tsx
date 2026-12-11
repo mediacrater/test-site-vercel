@@ -27,9 +27,9 @@ type Severity = 'low' | 'medium' | 'high';
 const SEVERITY_RANK: Record<Severity, number> = { low: 1, medium: 2, high: 3 };
 
 const SEVERITY_BG: Record<Severity, string> = {
-  low: 'bg-green-500',
-  medium: 'bg-amber-500',
-  high: 'bg-red-500',
+  low: 'bg-sev-low shadow-[0_0_8px_var(--sev-low)]',
+  medium: 'bg-sev-medium shadow-[0_0_8px_var(--sev-medium)]',
+  high: 'bg-sev-high shadow-[0_0_8px_var(--sev-high)]',
 };
 
 // Same fallback as scoreCalculator.ts: anything unrecognized counts as medium.
@@ -302,17 +302,17 @@ export function VideoTimeline({
         playsInline
         preload="metadata"
         onClick={togglePlay}
-        className="mx-auto block max-h-[45vh] w-auto max-w-full cursor-pointer rounded-lg bg-black"
+        className="mx-auto block max-h-[500px] w-auto max-w-full cursor-pointer rounded-[18px] bg-black shadow-[0_0_0_1px_var(--border),0_40px_80px_-30px_var(--glow-1)]"
       />
 
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-3 pt-2">
         <button
           type="button"
           onClick={togglePlay}
           aria-label={playing ? 'Pause' : 'Play'}
-          className="shrink-0 rounded-full p-1.5 hover:bg-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          className="lux-cta flex h-11 w-11 shrink-0 items-center justify-center rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         >
-          {playing ? <Pause className="size-5" /> : <Play className="size-5" />}
+          {playing ? <Pause className="size-4" fill="currentColor" strokeWidth={0} /> : <Play className="size-4" fill="currentColor" strokeWidth={0} />}
         </button>
 
         <span className="shrink-0 text-xs tabular-nums text-muted-foreground">
@@ -364,13 +364,13 @@ export function VideoTimeline({
             }}
             className="absolute inset-0 cursor-pointer touch-none rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
-            <div className="absolute inset-x-0 top-1/2 h-1.5 -translate-y-1/2 rounded-full bg-muted" />
+            <div className="absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 rounded-full bg-[var(--track)]" />
             <div
-              className="absolute left-0 top-1/2 h-1.5 -translate-y-1/2 rounded-full bg-primary"
+              className="absolute left-0 top-1/2 h-1 -translate-y-1/2 rounded-full bg-[linear-gradient(90deg,#4c8dff,#9dbbff)] shadow-[0_0_12px_rgba(76,141,255,0.6)]"
               style={{ width: `${progressPercent}%` }}
             />
             <div
-              className="absolute top-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary shadow"
+              className="absolute top-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[var(--fg-strong)] shadow"
               style={{ left: `${progressPercent}%` }}
             />
           </div>
@@ -402,7 +402,7 @@ export function VideoTimeline({
 
           {open && (
             <div
-              className="absolute bottom-full z-20 mb-2 w-60 max-w-[80vw] overflow-hidden rounded-lg border border-border bg-card shadow-lg"
+              className="absolute bottom-full z-20 mb-2 w-60 max-w-[80vw] overflow-hidden rounded-xl border border-[var(--glass-border)] bg-popover shadow-lg"
               style={bubbleStyle(openPercent)}
             >
               {open.violationIndexes.map((violationIndex) => {
@@ -417,7 +417,7 @@ export function VideoTimeline({
                       setOpenMarker(null);
                       onSelectViolation(violationIndex);
                     }}
-                    className="flex w-full text-left hover:bg-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                    className="flex w-full text-left hover:bg-[var(--hover)] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                   >
                     <span
                       className={`w-1.5 shrink-0 ${SEVERITY_BG[severity]}`}
@@ -443,7 +443,7 @@ export function VideoTimeline({
             type="button"
             onClick={toggleMute}
             aria-label={soundOff ? 'Unmute' : 'Mute'}
-            className="rounded-full p-1.5 hover:bg-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            className="rounded-[10px] p-2 text-muted-foreground hover:bg-[var(--hover)] hover:text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             {soundOff ? <VolumeX className="size-5" /> : <Volume2 className="size-5" />}
           </button>
@@ -458,13 +458,13 @@ export function VideoTimeline({
               onChange={(event) => handleVolumeChange(Number(event.target.value))}
               aria-label="Volume"
               aria-valuetext={`${Math.round(sliderValue * 100)}%`}
-              className="hidden h-1.5 w-20 cursor-pointer accent-primary sm:block"
+              className="hidden h-1.5 w-20 cursor-pointer accent-[#6f9bff] sm:block"
             />
           )}
         </div>
       </div>
 
-      <p className="text-xs italic text-muted-foreground">
+      <p className="pt-1 text-[13px] leading-relaxed text-subtle">
         Refreshing the page after receiving your results will result in loss of video playback features and cannot be recovered. Scan results below will persist until you close this tab or click &quot;New Scan&quot; in the top right.{' '}
         <a
           href="/privacy"

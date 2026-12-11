@@ -32,14 +32,14 @@ export default function AboutPage() {
 
         <div className="mx-auto mt-16 grid max-w-7xl gap-12 px-4 sm:px-6 md:mt-24 lg:grid-cols-12 lg:gap-10 lg:px-8">
           <aside className="lg:col-span-4">
-            <div className="rounded-2xl bg-ink p-7 text-ink-text lg:sticky lg:top-[calc(var(--header-h)+3rem)]">
+            <div className="lux-glass rounded-[22px] p-7 [background:radial-gradient(90%_80%_at_0%_0%,var(--glow-1),transparent_60%),var(--glass)] lg:sticky lg:top-[calc(var(--header-h)+3rem)]">
               <p className="display-md text-[1.4rem] leading-snug">
                 If you&rsquo;ve ever stared at an &ldquo;Ad rejected&rdquo; notice with no idea why, this tool was built
                 for you.
               </p>
               <Link
                 href="/signup"
-                className="mt-7 inline-flex h-11 items-center rounded-full bg-lime px-6 text-[0.95rem] font-bold text-[#0b1628] transition-[filter] hover:brightness-105"
+                className="lux-cta mt-7 inline-flex h-12 items-center rounded-2xl px-6 text-[0.95rem] font-semibold"
               >
                 Start your 14-day free trial today
               </Link>

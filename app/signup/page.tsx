@@ -387,9 +387,9 @@ export default function SignUpPage() {
         onReady={() => setScriptReady(true)}
       />
       <AuthShowcasePanel variant="signup" />
-      <div className="w-full lg:w-1/2 flex flex-col min-h-screen bg-background">
+      <div className="w-full lg:w-1/2 flex flex-col min-h-screen">
         <div className="flex items-center justify-between px-6 py-5 lg:hidden">
-          <Link href="/" className="flex items-center gap-2 font-bold text-foreground">
+          <Link href="/" className="flex items-center gap-2 font-semibold text-foreground">
             <img src={logoSrc} alt="Mediacrater" className="h-8 w-8" />
             Mediacrater
           </Link>
@@ -404,7 +404,7 @@ export default function SignUpPage() {
                     <polyline points="22,6 12,13 2,6" />
                   </svg>
                 </div>
-                <h2 className="text-2xl font-bold mb-2">Check your email</h2>
+                <h2 className="lux-silver mb-2 text-[2rem] font-medium tracking-[-0.035em]">Check your email</h2>
                 <p className="text-sm text-muted-foreground mb-5">
                   We sent a confirmation link to <strong>{email}</strong>. Click it to activate your account.
                 </p>
@@ -417,7 +417,7 @@ export default function SignUpPage() {
                 {alreadyConfirmed ? (
                   <div
                     role="status"
-                    className="rounded-md border border-amber-500/40 bg-amber-500/10 p-3 text-left text-sm text-amber-800 dark:text-amber-300"
+                    className="rounded-md border border-sev-medium/40 bg-sev-medium-soft p-3 text-left text-sm text-sev-medium"
                   >
                     Your email has already been confirmed. Please refresh the page to access
                     the dashboard. If you confirmed it on another device,{' '}
@@ -441,20 +441,20 @@ export default function SignUpPage() {
                         : 'Resend Email'}
                     </button>
                     {resendState === 'sent' && (
-                      <p className="text-sm text-green-600 dark:text-green-400 mt-2">✓ Verification email sent!</p>
+                      <p className="text-sm text-sev-low mt-2">✓ Verification email sent!</p>
                     )}
                     {/* Countdown errors disappear when the countdown reaches 0,
                         since a fresh attempt is allowed again. Other errors
                         stay visible until the next attempt. */}
                     {resendError && (!resendErrorTiedToCooldown || resendCooldown > 0) && (
-                      <p className="text-sm text-red-600 dark:text-red-400 mt-2">{resendError}</p>
+                      <p className="text-sm text-sev-high mt-2">{resendError}</p>
                     )}
                   </>
                 )}
               </div>
             ) : (
               <>
-                <h2 className="text-2xl font-bold mb-1">Create your account</h2>
+                <h2 className="lux-silver mb-1.5 text-[2rem] font-medium tracking-[-0.035em]">Create your account</h2>
                 <p className="text-sm text-muted-foreground mb-8">
                   Already have one?{' '}
                   <Link href="/signin" className="text-primary font-medium hover:underline">
@@ -510,7 +510,7 @@ export default function SignUpPage() {
                         type="button"
                         onClick={handleConfirmEmail}
                         disabled={loading}
-                        className="w-full bg-primary text-primary-foreground py-2.5 rounded-lg font-semibold text-sm hover:bg-primary/90 transition-colors disabled:opacity-50"
+                        className="lux-cta w-full py-3 rounded-xl font-semibold text-sm disabled:opacity-50"
                       >
                         That is my email
                       </button>
@@ -529,7 +529,7 @@ export default function SignUpPage() {
                         setEmail(e.target.value);
                         setAccountExists(false);
                       }}
-                      className="w-full px-3.5 py-2.5 bg-card border border-input rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+                      className="w-full px-3.5 py-2.5 lux-field rounded-xl text-sm focus:ring-2 focus:ring-ring/40"
                       placeholder="you@company.com"
                     />
                   </div>
@@ -542,7 +542,7 @@ export default function SignUpPage() {
                       onChange={(e) => setPassword(e.target.value)}
                       aria-describedby="password-requirements"
                       autoComplete="new-password"
-                      className="w-full px-3.5 py-2.5 bg-card border border-input rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+                      className="w-full px-3.5 py-2.5 lux-field rounded-xl text-sm focus:ring-2 focus:ring-ring/40"
                       placeholder="At least 10 characters"
                     />
                     <PasswordChecklist
@@ -559,7 +559,7 @@ export default function SignUpPage() {
                       value={confirmPassword}
                       onChange={(e) => setConfirmPassword(e.target.value)}
                       autoComplete="new-password"
-                      className="w-full px-3.5 py-2.5 bg-card border border-input rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+                      className="w-full px-3.5 py-2.5 lux-field rounded-xl text-sm focus:ring-2 focus:ring-ring/40"
                       placeholder="••••••••"
                     />
                   </div>
@@ -590,14 +590,14 @@ export default function SignUpPage() {
                   </label>
                   <div ref={widgetRef} />
                   {!TURNSTILE_SITE_KEY && (
-                    <p className="text-xs text-red-600 dark:text-red-400">
+                    <p className="text-xs text-sev-high">
                       Turnstile site key is missing. Set NEXT_PUBLIC_TURNSTILE_SITE_KEY and redeploy.
                     </p>
                   )}
                   {accountExists && (
                     <div
                       role="alert"
-                      className="p-3 rounded-lg border border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-900/20 text-sm text-amber-800 dark:text-amber-400"
+                      className="p-3 rounded-lg border border-border bg-sev-medium-soft text-sm text-sev-medium"
                     >
                       <p className="font-semibold">An account with this email already exists.</p>
                       <p className="mt-0.5">
@@ -614,7 +614,7 @@ export default function SignUpPage() {
                     </div>
                   )}
                   {error && (
-                    <div className="p-3 rounded-lg border border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-900/20 text-sm text-red-800 dark:text-red-400">
+                    <div className="p-3 rounded-lg border border-border bg-sev-high-soft text-sm text-sev-high">
                       {error}
                     </div>
                   )}
@@ -626,7 +626,7 @@ export default function SignUpPage() {
                       !isPasswordValid(password) ||
                       password !== confirmPassword
                     }
-                    className="w-full bg-primary text-primary-foreground py-2.5 rounded-lg font-semibold text-sm hover:bg-primary/90 transition-colors disabled:opacity-50"
+                    className="lux-cta w-full py-3 rounded-xl font-semibold text-sm disabled:opacity-50"
                   >
                     {loading ? 'Creating account...' : 'Create Account'}
                   </button>

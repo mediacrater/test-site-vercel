@@ -1,3 +1,4 @@
+import { SUPPORT_EMAIL, SUPPORT_MAILTO } from '@/lib/support-email';
 import type { Metadata } from 'next'
 import { PolicyShell } from '@/components/legal/policy-shell'
 
@@ -18,8 +19,8 @@ export default function ExtensionPrivacyPolicy() {
           Mediacrater provides a free, serverless Chrome extension that helps users navigate, select,
           preview, download, and locally organize image and video advertisements from the Facebook Ads Library.
           We can be reached at{' '}
-          <a href="mailto:hello.mediacrater@gmail.com">
-            hello.mediacrater@gmail.com
+          <a href={SUPPORT_MAILTO}>
+            {SUPPORT_EMAIL}
           </a>.
         </p>
         <p>
@@ -132,8 +133,8 @@ export default function ExtensionPrivacyPolicy() {
         <h2>Contact</h2>
         <p>
           If you have questions about this privacy policy, please contact us at{' '}
-          <a href="mailto:hello.mediacrater@gmail.com">
-            hello.mediacrater@gmail.com
+          <a href={SUPPORT_MAILTO}>
+            {SUPPORT_EMAIL}
           </a>.
         </p>
       </section>

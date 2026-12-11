@@ -76,11 +76,11 @@ export function PlanScreen({
 
   return (
     <div>
-      <p className="text-sm font-bold uppercase tracking-wide text-primary">Recommended for you</p>
+      <p className="text-sm font-medium text-primary">Recommended for you</p>
       <h1
         ref={headingRef}
         tabIndex={-1}
-        className="mt-2 font-display text-3xl font-extrabold tracking-tight text-foreground focus:outline-none sm:text-4xl"
+        className="display-lg mt-2 text-[clamp(2rem,3.4vw,2.75rem)] focus:outline-none"
       >
         The {plan.name} plan
       </h1>
@@ -89,18 +89,18 @@ export function PlanScreen({
       {returnedFromCheckout && (
         <p
           role="status"
-          className="mt-5 rounded-lg border border-border bg-secondary px-4 py-3 text-sm text-foreground"
+          className="mt-5 rounded-xl border border-border bg-[var(--fix-bg)] px-4 py-3 text-sm text-foreground"
         >
           Your checkout was not completed, so nothing was charged. You can try again or carry on without a plan.
         </p>
       )}
 
-      <div className="mt-6 rounded-2xl border border-primary bg-card p-5 shadow-sm ring-1 ring-primary/30 sm:p-6">
+      <div className="lux-selected mt-7 rounded-3xl border-2 p-5 backdrop-blur-xl sm:p-7">
         {!plan.monthlyOnly && (
           <div
             role="group"
             aria-label="Billing period"
-            className="mb-5 inline-flex rounded-full border border-border bg-background p-1"
+            className="mb-5 inline-flex rounded-full border border-[var(--input)] bg-[var(--field)] p-1"
           >
             {(['month', 'year'] as Interval[]).map((option) => (
               <button
@@ -117,7 +117,7 @@ export function PlanScreen({
               >
                 {option === 'month' ? 'Monthly' : 'Yearly'}
                 {option === 'year' && (
-                  <span className="ml-2 text-[11px] font-bold uppercase tracking-wide opacity-90">2 months free</span>
+                  <span className="ml-2 text-[11px] font-semibold opacity-90">2 months free</span>
                 )}
               </button>
             ))}
@@ -125,7 +125,7 @@ export function PlanScreen({
         )}
 
         <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-          <span className="font-display text-4xl font-extrabold text-foreground">
+          <span className="display-md text-[2.75rem] tabular-nums">
             ${yearly ? yearlyPrice(plan) : plan.price}
           </span>
           <span className="text-sm text-muted-foreground">
@@ -168,7 +168,7 @@ export function PlanScreen({
         </ul>
 
         {overCapacity && (
-          <p className="mt-5 rounded-lg border border-border bg-secondary px-4 py-3 text-sm text-foreground">
+          <p className="mt-5 rounded-xl border border-border bg-[var(--fix-bg)] px-4 py-3 text-sm text-foreground">
             Need more than {plan.scans.toLocaleString('en-US')} scans a month?{' '}
             <a
               href="/solutions"
@@ -185,7 +185,7 @@ export function PlanScreen({
         {error && (
           <p
             role="alert"
-            className="mt-5 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800 dark:border-red-800 dark:bg-red-900/20 dark:text-red-400"
+            className="mt-5 rounded-xl border border-border bg-[var(--high-glow)] px-4 py-3 text-sm text-sev-high"
           >
             {error}
           </p>
@@ -196,7 +196,7 @@ export function PlanScreen({
             type="button"
             onClick={() => onBuy(interval)}
             disabled={locked}
-            className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-60 motion-reduce:transition-none"
+            className="lux-cta inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl px-4 text-base font-semibold disabled:cursor-not-allowed disabled:opacity-60 motion-reduce:transition-none"
           >
             {busy === 'buy' && <Loader2 className="h-4 w-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />}
             {busy === 'buy' ? 'Opening secure checkout…' : `Get ${plan.name}${yearly ? ' yearly' : ''}`}
@@ -206,7 +206,7 @@ export function PlanScreen({
             type="button"
             onClick={() => onDecline(interval)}
             disabled={locked}
-            className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-lg border border-border bg-background px-4 text-base font-semibold text-foreground transition-colors hover:bg-secondary disabled:cursor-not-allowed disabled:opacity-60 motion-reduce:transition-none"
+            className="lux-ghost inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl px-4 text-base font-medium hover:bg-secondary disabled:cursor-not-allowed disabled:opacity-60 motion-reduce:transition-none"
           >
             {busy === 'decline' && (
               <Loader2 className="h-4 w-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />
@@ -231,7 +231,7 @@ export function PlanScreen({
             type="button"
             onClick={onBack}
             disabled={locked}
-            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg px-2 text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground disabled:opacity-60 motion-reduce:transition-none"
+            className="lux-ghost inline-flex min-h-[44px] items-center gap-1.5 rounded-xl px-4 text-sm font-medium disabled:opacity-60 motion-reduce:transition-none"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             Back

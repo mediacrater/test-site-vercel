@@ -16,6 +16,11 @@
 //     tutorial" popup and the interactive tour).
 //   - data-tour="scan-box" marks the scan block for the tour. It changes
 //     nothing visually.
+//
+// CHANGES (luxury tech redesign): no page header; the scan workspace's own
+// step titles lead the page ("What are you scanning?"). The checkout banner
+// is a small glass pill, and the Scan History card is a slim glass row.
+// The signed-in email now sits in the sidebar's account button.
 
 'use client';
 
@@ -374,14 +379,25 @@ function DashboardContent() {
           ?.scans_remaining ??
         null
       }
+      scansPerMonth={
+        profile
+          ?.scans_per_month ??
+        null
+      }
     >
       <BrowserSupportWarning />
       <TutorialDialog />
 
+      <h1 className="sr-only">Dashboard</h1>
+
       {showCheckoutSuccess && (
-        <div className="mb-6 flex items-center justify-between gap-4 px-4 py-3 rounded-lg border border-green-200 dark:border-green-800 bg-green-50 dark:bg-green-900/20">
-          <p className="text-sm text-green-800 dark:text-green-400">
-            <span className="font-semibold">
+        <div
+          role="status"
+          className="lux-glass mb-8 flex w-fit max-w-full items-center gap-2 rounded-full py-0.5 pl-4 pr-0.5 text-sm"
+        >
+          <span aria-hidden="true" className="h-[7px] w-[7px] shrink-0 rounded-full bg-sev-low shadow-[0_0_10px_var(--sev-low)]" />
+          <p className="text-foreground">
+            <span className="font-semibold text-strong">
               You're all set!
             </span>
 
@@ -402,7 +418,7 @@ function DashboardContent() {
                 false
               )
             }
-            className="text-green-800 dark:text-green-400 hover:opacity-70 text-sm"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-[var(--hover)] hover:text-strong"
             aria-label="Dismiss"
           >
             ✕
@@ -410,25 +426,10 @@ function DashboardContent() {
         </div>
       )}
 
-      <div className="mb-8">
-        <h1 className="text-2xl font-bold">
-          Dashboard
-        </h1>
-
-        <p className="text-muted-foreground text-sm mt-1">
-          Logged in as{' '}
-          {user?.email}
-        </p>
-      </div>
-
       <div
         className="mb-10"
         data-tour="scan-box"
       >
-        <h2 className="text-lg font-bold mb-4">
-          Run Ad Compliance Scan
-        </h2>
-
         <ScanWorkspace
           profile={
             profile
@@ -463,23 +464,20 @@ function DashboardContent() {
           }
         />
       ) : (
-        <div className="bg-card border border-border rounded-xl p-6 flex items-center justify-between gap-4">
-          <div>
-            <p className="font-semibold text-sm">
-              Scan History
-            </p>
-
-            <p className="text-xs text-muted-foreground mt-0.5">
-              {profile
-                ?.scan_history
-                ? 'Every scan you run is saved automatically.'
-                : 'Available on paid plans. Automatically saves every scan you run.'}
-            </p>
-          </div>
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-5">
+          <p className="text-[13px] text-subtle">
+            <span className="font-medium text-foreground">
+              Scan History.
+            </span>{' '}
+            {profile
+              ?.scan_history
+              ? 'Every scan you run is saved automatically.'
+              : 'Available on paid plans. Automatically saves every scan you run.'}
+          </p>
 
           <Link
             href="/scan-history"
-            className="shrink-0 px-4 py-2 rounded-lg border border-border text-sm font-semibold hover:bg-secondary transition-colors"
+            className="lux-ghost shrink-0 rounded-xl px-4 py-2 text-sm font-medium"
           >
             {profile
               ?.scan_history

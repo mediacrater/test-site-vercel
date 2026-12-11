@@ -78,15 +78,15 @@ function Frame({
   skipping?: boolean;
 }) {
   return (
-    <div className="flex min-h-screen flex-col bg-background text-foreground">
-      <header className="flex h-16 shrink-0 items-center justify-between gap-4 border-b border-border px-4 sm:px-8">
+    <div className="flex min-h-screen flex-col text-foreground">
+      <header className="flex h-16 shrink-0 items-center justify-between gap-4 border-b border-border bg-[var(--glass-solid)] px-4 backdrop-blur-xl sm:px-8">
         {/* Not a link: leaving half-way should be a decision (Skip), not a slip. */}
         <div className="inline-flex items-center gap-2.5">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/images/logo-mark-96.png" alt="" width={32} height={32} className="h-8 w-8 dark:hidden" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/images/logo-mark-dark-96.png" alt="" width={32} height={32} className="hidden h-8 w-8 dark:block" />
-          <span className="font-display text-[1.1rem] font-extrabold tracking-[-0.01em]">Mediacrater</span>
+          <span className="text-[1.05rem] font-semibold tracking-[-0.01em] text-strong">Mediacrater</span>
         </div>
 
         {onSkip && (
@@ -94,15 +94,15 @@ function Frame({
             type="button"
             onClick={onSkip}
             disabled={skipping}
-            className="inline-flex min-h-[44px] items-center rounded-lg px-3 text-sm font-semibold text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground disabled:opacity-60 motion-reduce:transition-none"
+            className="lux-ghost inline-flex min-h-[44px] items-center rounded-xl px-4 text-sm font-medium disabled:opacity-60"
           >
             {skipping ? 'Skipping…' : 'Skip for now'}
           </button>
         )}
       </header>
 
-      <main id="main-content" className="flex-1 px-4 py-8 sm:px-8 sm:py-12">
-        <div className="mx-auto w-full max-w-xl">{children}</div>
+      <main id="main-content" className="flex flex-1 items-center px-4 py-10 sm:px-8 sm:py-16">
+        <div className="lux-step-in mx-auto w-full max-w-2xl">{children}</div>
       </main>
     </div>
   );
@@ -126,15 +126,15 @@ export function OnboardingLoading() {
 function Progress({ current, total }: { current: number; total: number }) {
   return (
     <div className="mb-8">
-      <p className="text-sm font-semibold text-muted-foreground" aria-live="polite">
+      <p className="text-[13px] text-subtle tabular-nums" aria-live="polite">
         Question {current} of {total}
       </p>
-      <div className="mt-2 flex gap-1.5" aria-hidden="true">
+      <div className="mt-2.5 flex max-w-[220px] gap-1.5" aria-hidden="true">
         {Array.from({ length: total }, (_, index) => (
           <span
             key={index}
-            className={`h-1.5 flex-1 rounded-full transition-colors motion-reduce:transition-none ${
-              index < current ? 'bg-primary' : 'bg-border'
+            className={`h-1 flex-1 rounded-full transition-colors motion-reduce:transition-none ${
+              index < current ? 'bg-[var(--fg-strong)]' : 'bg-[var(--track)]'
             }`}
           />
         ))}
@@ -457,14 +457,14 @@ export function OnboardingFlow() {
   if (phase === 'unavailable') {
     return (
       <Frame>
-        <h1 className="font-display text-2xl font-extrabold tracking-tight">These questions are not available right now</h1>
+        <h1 className="display-lg text-[clamp(1.75rem,3vw,2.25rem)]">These questions are not available right now</h1>
         <p className="mt-3 text-muted-foreground">
           Nothing is wrong with your account. You can go straight to your dashboard and scan your ads.
         </p>
         <button
           type="button"
           onClick={() => router.replace('/dashboard')}
-          className="mt-6 inline-flex min-h-[48px] items-center justify-center rounded-lg bg-primary px-5 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+          className="lux-cta mt-6 inline-flex min-h-[48px] items-center justify-center rounded-xl px-5 text-base font-semibold"
         >
           Go to dashboard
         </button>
@@ -479,13 +479,13 @@ export function OnboardingFlow() {
       <Frame>
         {error ? (
           <>
-            <p role="alert" className="text-sm text-red-700 dark:text-red-400">
+            <p role="alert" className="text-sm text-sev-high">
               {error}
             </p>
             <button
               type="button"
               onClick={() => router.replace('/dashboard')}
-              className="mt-5 inline-flex min-h-[44px] items-center rounded-lg border border-border px-4 text-sm font-semibold hover:bg-secondary"
+              className="lux-ghost mt-5 inline-flex min-h-[44px] items-center rounded-xl px-4 text-sm font-medium"
             >
               Go to dashboard
             </button>
@@ -559,7 +559,7 @@ export function OnboardingFlow() {
       {/* Intro line above the progress counter. Hidden for paid accounts:
           they are never shown a plan to pick, so the promise would be untrue. */}
       {!isPaid && (
-        <p className="mb-4 text-base font-semibold text-foreground">
+        <p className="mb-5 text-base font-medium text-foreground">
           Tell us about yourself and we&apos;ll help you pick the right plan
         </p>
       )}
@@ -570,16 +570,16 @@ export function OnboardingFlow() {
         id={titleId}
         ref={headingRef}
         tabIndex={-1}
-        className="font-display text-2xl font-extrabold leading-tight tracking-tight text-foreground focus:outline-none sm:text-3xl"
+        className="display-lg text-[clamp(2rem,3.4vw,2.75rem)] focus:outline-none"
       >
         {question.title}
       </h1>
-      {question.helper && <p className="mt-2 text-base text-muted-foreground">{question.helper}</p>}
+      {question.helper && <p className="mt-2.5 text-base leading-relaxed text-muted-foreground">{question.helper}</p>}
 
       <div
         role="radiogroup"
         aria-labelledby={titleId}
-        className={`mt-6 grid gap-3 ${hasExamples ? 'grid-cols-1' : 'grid-cols-1 sm:grid-cols-2'}`}
+        className={`mt-8 grid gap-3 ${hasExamples ? 'grid-cols-1' : 'grid-cols-1 sm:grid-cols-2'}`}
       >
         {question.options.map((option, index) => (
           <OptionCard
@@ -601,7 +601,7 @@ export function OnboardingFlow() {
       {error && (
         <p
           role="alert"
-          className="mt-5 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800 dark:border-red-800 dark:bg-red-900/20 dark:text-red-400"
+          className="mt-5 rounded-xl border border-border bg-[var(--high-glow)] px-4 py-3 text-sm text-sev-high"
         >
           {error}
         </p>
@@ -613,7 +613,7 @@ export function OnboardingFlow() {
             type="button"
             onClick={() => goToStep(previousStep)}
             disabled={busy}
-            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg px-2 text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground disabled:opacity-60 motion-reduce:transition-none"
+            className="lux-ghost inline-flex min-h-[44px] items-center gap-1.5 rounded-xl px-4 text-sm font-medium disabled:opacity-60"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             Back
@@ -628,7 +628,7 @@ export function OnboardingFlow() {
             type="button"
             onClick={() => goToStep(nextStep)}
             disabled={busy}
-            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-border bg-card px-4 text-sm font-semibold text-foreground transition-colors hover:bg-secondary disabled:opacity-60 motion-reduce:transition-none"
+            className="lux-cta inline-flex min-h-[48px] items-center gap-1.5 rounded-xl px-5 text-sm font-semibold"
           >
             Continue
             <ArrowRight className="h-4 w-4" aria-hidden="true" />

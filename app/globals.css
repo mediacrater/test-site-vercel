@@ -1,10 +1,11 @@
 /* app/globals.css
  *
- * Mediacrater design tokens.
- * Brand colors come from the logo: navy #12408A + lime #9AD12A (light logo),
- * cyan #3AB8F5 + lime #B8F23F (dark logo). Severity colors are data, not decoration:
- * green = low, orange = medium, red = high, same as the results page.
- * Every text/background pair below passes WCAG AA (most pass AAA).
+ * Mediacrater design tokens: "luxury tech".
+ * Dark: pure black, frosted glass panels, silver gradient headings, white-to-silver
+ * metal buttons. Light: pearl background, white glass, graphite metal buttons.
+ * The theme follows the visitor's device setting (see app/layout.tsx).
+ * Severity colors are data, not decoration: green = low, orange = medium, red = high.
+ * Every text/background pair below passes WCAG AA.
  */
 @import 'tailwindcss';
 @import 'tw-animate-css';
@@ -12,121 +13,186 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* Font stacks. next/font sets --font-archivo, --font-hyper, --font-hyper-mono on <html>. */
-  --font-display: var(--font-archivo), var(--font-hyper), ui-sans-serif, system-ui, sans-serif;
+  /* Font stacks. next/font sets --font-geist and --font-geist-mono on <html>. */
+  --font-display: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
 
-  --background: #f4f6fa;
-  --foreground: #0b1628;
-  --card: #ffffff;
-  --card-foreground: #0b1628;
+  /* Light theme: pearl background, white glass, graphite metal buttons. */
+  --background: #f3f4f6;
+  --foreground: #1b1d22;
+  --card: rgba(255, 255, 255, 0.78);
+  --card-foreground: #1b1d22;
   --popover: #ffffff;
-  --popover-foreground: #0b1628;
-  --primary: #12408a;
+  --popover-foreground: #1b1d22;
+  --primary: #2b55c9;
   --primary-foreground: #ffffff;
-  --secondary: #e7ecf4;
-  --secondary-foreground: #0b1628;
-  --muted: #e9edf3;
-  --muted-foreground: #4a5970;
-  --accent: #e3eaf6;
-  --accent-foreground: #0b1628;
-  --destructive: #c4321f;
+  --secondary: #e8eaee;
+  --secondary-foreground: #1b1d22;
+  --muted: #eceef1;
+  --muted-foreground: #50576a;
+  --accent: #e6e9ef;
+  --accent-foreground: #0a0b0d;
+  --destructive: #bf3428;
   --destructive-foreground: #ffffff;
-  --border: #d3dae5;
-  --input: #c9d2df;
-  --ring: #12408a;
+  --border: rgba(12, 14, 20, 0.1);
+  --input: rgba(12, 14, 20, 0.16);
+  --ring: #2b55c9;
 
-  /* Brand extras */
-  --ink: #0b1628;
-  --ink-2: #101d31;
-  --ink-line: #1f3049;
-  --ink-text: #e7edf5;
-  --ink-muted: #93a3ba;
-  --lime: #9ad12a;
-  --lime-bright: #b8f23f;
-  --link: #12408a;
+  /* Dark "device" surfaces (product screens) stay dark in both themes. */
+  --ink: #0b0c10;
+  --ink-2: #121318;
+  --ink-line: #24262c;
+  --ink-text: #e9ebee;
+  --ink-muted: #9aa1ad;
+  --lime: #8fb4ff;
+  --lime-bright: #8fb4ff;
+  --link: #2b55c9;
 
   /* Severity (text-safe on light surfaces) */
-  --sev-high: #b42318;
-  --sev-medium: #a35200;
-  --sev-low: #1f7a45;
-  --sev-high-soft: #fdecea;
-  --sev-medium-soft: #fdf1e3;
-  --sev-low-soft: #e6f4ec;
+  --sev-high: #bf3428;
+  --sev-medium: #935600;
+  --sev-low: #1a7140;
+  --sev-high-soft: #fbeae8;
+  --sev-medium-soft: #fbf0e1;
+  --sev-low-soft: #e4f2ea;
 
-  --chart-1: #12408a;
-  --chart-2: #9ad12a;
-  --chart-3: #3ab8f5;
-  --chart-4: #e07b12;
-  --chart-5: #b42318;
-  --radius: 0.625rem;
-  --sidebar: #ffffff;
-  --sidebar-foreground: #0b1628;
-  --sidebar-primary: #12408a;
+  --chart-1: #2b55c9;
+  --chart-2: #8fb4ff;
+  --chart-3: #0a0b0d;
+  --chart-4: #935600;
+  --chart-5: #bf3428;
+  --radius: 0.875rem;
+  --sidebar: rgba(255, 255, 255, 0.72);
+  --sidebar-foreground: #1b1d22;
+  --sidebar-primary: #2b55c9;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #e7ecf4;
-  --sidebar-accent-foreground: #0b1628;
-  --sidebar-border: #d3dae5;
-  --sidebar-ring: #12408a;
+  --sidebar-accent: rgba(12, 14, 20, 0.06);
+  --sidebar-accent-foreground: #0a0b0d;
+  --sidebar-border: rgba(12, 14, 20, 0.08);
+  --sidebar-ring: #2b55c9;
+
+  /* Luxury layer: glass, metal, light. */
+  --fg-strong: #0a0b0d;
+  --subtle: #5d6474;
+  --glass: linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(255, 255, 255, 0.7));
+  --glass-border: rgba(12, 14, 20, 0.08);
+  --glass-shadow: inset 0 1px 0 #ffffff, 0 1px 2px rgba(12, 14, 20, 0.05), 0 18px 40px -24px rgba(30, 45, 90, 0.25);
+  --glass-solid: rgba(255, 255, 255, 0.9);
+  --head: linear-gradient(180deg, #0a0b0d 0%, #5b6271 100%);
+  --cta: linear-gradient(180deg, #363a42 0%, #050506 100%);
+  --cta-fg: #ffffff;
+  --cta-shadow: 0 0 0 1px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 12px 30px -10px rgba(20, 30, 70, 0.45);
+  --cta-shadow-hi: 0 0 0 1px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 16px 40px -10px rgba(20, 30, 70, 0.55);
+  --glow-1: rgba(76, 141, 255, 0.22);
+  --glow-2: rgba(255, 196, 176, 0.3);
+  --glow-3: rgba(255, 107, 94, 0.12);
+  --hover: rgba(12, 14, 20, 0.05);
+  --sel: rgba(12, 14, 20, 0.06);
+  --track: rgba(12, 14, 20, 0.12);
+  --field: rgba(255, 255, 255, 0.85);
+  --tile: rgba(255, 255, 255, 0.75);
+  --tile-sel: #ffffff;
+  --ring-gradient: linear-gradient(140deg, #0a0b0d 0%, #4c78f0 55%, #9dbbff 100%);
+  --ring-glow: 0 0 0 4px rgba(76, 120, 240, 0.1), 0 12px 30px -10px rgba(43, 85, 201, 0.45);
+  --fix-bg: rgba(43, 85, 201, 0.06);
+  --fix-line: rgba(43, 85, 201, 0.18);
+  --fix-fg: #2b55c9;
+  --high-glow: rgba(191, 52, 40, 0.09);
+  --medium-glow: rgba(147, 86, 0, 0.08);
+  --low-glow: rgba(26, 113, 64, 0.08);
+  --knob: linear-gradient(180deg, #ffffff, #e9ecf1);
+  --overlay: rgba(18, 20, 26, 0.72);
 
   --header-h: 4rem;
 }
 
 .dark {
-  --background: #0a1424;
-  --foreground: #e7edf5;
-  --card: #101d31;
-  --card-foreground: #e7edf5;
-  --popover: #101d31;
-  --popover-foreground: #e7edf5;
-  --primary: #3ab8f5;
-  --primary-foreground: #06111f;
-  --secondary: #16263d;
-  --secondary-foreground: #e7edf5;
-  --muted: #15243a;
-  --muted-foreground: #9dacc2;
-  --accent: #1a2c46;
-  --accent-foreground: #e7edf5;
+  /* Dark theme: pure black, frosted glass, silver metal buttons. */
+  --background: #000000;
+  --foreground: #f4f5f7;
+  --card: rgba(255, 255, 255, 0.04);
+  --card-foreground: #f4f5f7;
+  --popover: #111216;
+  --popover-foreground: #f4f5f7;
+  --primary: #c9d6ff;
+  --primary-foreground: #000000;
+  --secondary: #16171b;
+  --secondary-foreground: #f4f5f7;
+  --muted: #121316;
+  --muted-foreground: #a3aab5;
+  --accent: #1a1b20;
+  --accent-foreground: #ffffff;
   --destructive: #e5533f;
   --destructive-foreground: #ffffff;
-  --border: #22344f;
-  --input: #2a3f5e;
-  --ring: #3ab8f5;
+  --border: rgba(255, 255, 255, 0.1);
+  --input: rgba(255, 255, 255, 0.16);
+  --ring: #c9d6ff;
 
-  --ink: #070f1c;
-  --ink-2: #0e1a2d;
-  --ink-line: #1c2c44;
-  --ink-text: #e7edf5;
-  --ink-muted: #93a3ba;
-  --lime: #b8f23f;
-  --lime-bright: #b8f23f;
-  --link: #6cc9f7;
+  --ink: #0b0c10;
+  --ink-2: #121318;
+  --ink-line: #24262c;
+  --ink-text: #e9ebee;
+  --ink-muted: #9aa1ad;
+  --lime: #8fb4ff;
+  --lime-bright: #8fb4ff;
+  --link: #c9d6ff;
 
-  --sev-high: #ff7a66;
-  --sev-medium: #ffb054;
-  --sev-low: #5bd28e;
-  --sev-high-soft: #3a1a1a;
-  --sev-medium-soft: #3a2a14;
-  --sev-low-soft: #12301f;
+  --sev-high: #ff7b6e;
+  --sev-medium: #ffb547;
+  --sev-low: #46d68c;
+  --sev-high-soft: #2a1513;
+  --sev-medium-soft: #2a2010;
+  --sev-low-soft: #0f2419;
 
-  --chart-1: #3ab8f5;
-  --chart-2: #b8f23f;
-  --chart-3: #6cc9f7;
-  --chart-4: #ffb054;
-  --chart-5: #ff7a66;
-  --sidebar: #0e1a2d;
-  --sidebar-foreground: #e7edf5;
-  --sidebar-primary: #3ab8f5;
-  --sidebar-primary-foreground: #06111f;
-  --sidebar-accent: #16263d;
-  --sidebar-accent-foreground: #e7edf5;
-  --sidebar-border: #22344f;
-  --sidebar-ring: #3ab8f5;
+  --chart-1: #c9d6ff;
+  --chart-2: #6f9bff;
+  --chart-3: #ffffff;
+  --chart-4: #ffb547;
+  --chart-5: #ff7b6e;
+  --sidebar: rgba(255, 255, 255, 0.025);
+  --sidebar-foreground: #f4f5f7;
+  --sidebar-primary: #c9d6ff;
+  --sidebar-primary-foreground: #000000;
+  --sidebar-accent: rgba(255, 255, 255, 0.07);
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgba(255, 255, 255, 0.07);
+  --sidebar-ring: #c9d6ff;
+
+  --fg-strong: #ffffff;
+  --subtle: #8a919d;
+  --glass: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.02));
+  --glass-border: rgba(255, 255, 255, 0.09);
+  --glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --glass-solid: rgba(14, 15, 18, 0.88);
+  --head: linear-gradient(180deg, #ffffff 0%, #b9bfc9 100%);
+  --cta: linear-gradient(180deg, #ffffff 0%, #c9ced6 100%);
+  --cta-fg: #000000;
+  --cta-shadow: 0 0 0 1px rgba(255, 255, 255, 0.3), 0 10px 40px -8px rgba(201, 214, 255, 0.45);
+  --cta-shadow-hi: 0 0 0 1px rgba(255, 255, 255, 0.4), 0 14px 50px -8px rgba(201, 214, 255, 0.6);
+  --glow-1: rgba(76, 141, 255, 0.28);
+  --glow-2: rgba(200, 210, 230, 0.1);
+  --glow-3: rgba(255, 107, 94, 0.16);
+  --hover: rgba(255, 255, 255, 0.06);
+  --sel: rgba(255, 255, 255, 0.07);
+  --track: rgba(255, 255, 255, 0.12);
+  --field: rgba(255, 255, 255, 0.03);
+  --tile: rgba(255, 255, 255, 0.035);
+  --tile-sel: #0e1015;
+  --ring-gradient: linear-gradient(140deg, #ffffff 0%, #8fb4ff 45%, #3d6bff 100%);
+  --ring-glow: 0 0 0 4px rgba(111, 160, 255, 0.1), 0 12px 34px -8px rgba(76, 141, 255, 0.65);
+  --fix-bg: rgba(76, 141, 255, 0.1);
+  --fix-line: rgba(120, 160, 255, 0.22);
+  --fix-fg: #c9d6ff;
+  --high-glow: rgba(255, 107, 94, 0.16);
+  --medium-glow: rgba(255, 181, 71, 0.13);
+  --low-glow: rgba(70, 214, 140, 0.12);
+  --knob: linear-gradient(180deg, #ffffff, #d7dce3);
+  --overlay: rgba(4, 5, 8, 0.86);
 }
 
 @theme inline {
-  --font-sans: var(--font-hyper), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-archivo), var(--font-hyper), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-hyper-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -185,15 +251,32 @@
   html {
     scroll-padding-top: calc(var(--header-h) + 1.5rem);
     -webkit-text-size-adjust: 100%;
+    background: var(--background);
   }
   body {
-    @apply bg-background text-foreground;
+    @apply text-foreground;
+    position: relative;
+    min-height: 100vh;
+    background: transparent;
     font-feature-settings: 'kern' 1;
     text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    transition: color 0.35s;
+  }
+  /* Soft ambient light behind every page. Decorative, never in front of content. */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(60vw 48vw at 92% -12%, var(--glow-1), transparent 62%),
+      radial-gradient(52vw 40vw at -10% 105%, var(--glow-2), transparent 62%);
   }
   ::selection {
-    background: color-mix(in srgb, var(--lime) 55%, transparent);
-    color: var(--foreground);
+    background: color-mix(in srgb, var(--lime) 45%, transparent);
+    color: var(--fg-strong);
   }
   :focus-visible {
     outline: 2px solid var(--ring);
@@ -207,42 +290,46 @@
   }
 }
 
-/* Archivo is loaded with its width axis. Expanded width gives headlines their
-   broadcast-graphics feel while keeping thick, easy-to-read strokes.
-   The attribute selector also covers older pages that use the arbitrary class. */
+/* Headlines: Geist at a medium weight with tight tracking and a silver
+   gradient fill (graphite in light mode). The attribute selector also covers
+   older pages that use the arbitrary font-display class. */
 .font-display,
 [class*='font-[family-name:var(--font-display)]'] {
   font-family: var(--font-display);
-  font-stretch: 112%;
-  font-variation-settings: 'wdth' 112;
+  font-weight: 560;
+  letter-spacing: -0.03em;
 }
 
 @utility display-xl {
   font-family: var(--font-display);
-  font-stretch: 114%;
-  font-variation-settings: 'wdth' 114;
-  font-weight: 800;
-  line-height: 0.98;
-  letter-spacing: -0.025em;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.05em;
 }
 
 @utility display-lg {
   font-family: var(--font-display);
-  font-stretch: 112%;
-  font-variation-settings: 'wdth' 112;
-  font-weight: 800;
-  line-height: 1.04;
-  letter-spacing: -0.02em;
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.045em;
   text-wrap: balance;
 }
 
 @utility display-md {
   font-family: var(--font-display);
-  font-stretch: 108%;
-  font-variation-settings: 'wdth' 108;
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.15;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.03em;
+}
+
+.display-xl,
+.display-lg,
+.display-md,
+.lux-silver {
+  background-image: var(--head);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 @utility timecode {
@@ -268,9 +355,7 @@
 }
 .legal h2 {
   font-family: var(--font-display);
-  font-stretch: 106%;
-  font-variation-settings: 'wdth' 106;
-  font-weight: 700;
+  font-weight: 560;
   font-size: 1.5rem;
   line-height: 1.25;
   letter-spacing: -0.01em;
@@ -278,7 +363,7 @@
   scroll-margin-top: calc(var(--header-h) + 2rem);
 }
 .legal h3 {
-  font-weight: 700;
+  font-weight: 600;
   font-size: 1.125rem;
   line-height: 1.4;
   margin: 2rem 0 0.75rem;
@@ -330,9 +415,10 @@
   position: relative; /* keeps screen-reader-only text inside the scroller */
   overflow-x: auto;
   margin: 0 0 1.5rem;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--card);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  background: var(--glass);
+  box-shadow: var(--glass-shadow);
 }
 .legal table {
   width: 100%;
@@ -358,11 +444,128 @@
 }
 .legal .callout {
   border-left: 3px solid var(--primary);
-  background: var(--card);
-  border-radius: 0 12px 12px 0;
+  background: var(--fix-bg);
+  border-radius: 0 14px 14px 0;
   padding: 1rem 1.25rem;
   margin: 1.25rem 0 0;
 }
+
+
+/* ---------- Luxury layer ---------- */
+/* Cards everywhere become frosted glass: a light sheen, a blur and a fine top
+   highlight on top of the translucent --card colour. */
+.bg-card {
+  background-image: var(--glass);
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+  box-shadow: var(--glass-shadow);
+}
+/* Solid primary fills become the metal button: white-to-silver on dark,
+   graphite-to-black on light. Tints (bg-primary/10 etc.) are untouched. */
+.bg-primary {
+  background-image: var(--cta);
+  color: var(--cta-fg);
+  box-shadow: var(--cta-shadow);
+}
+
+@utility lux-glass {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+  box-shadow: var(--glass-shadow);
+}
+
+@utility lux-cta {
+  background: var(--cta);
+  color: var(--cta-fg);
+  box-shadow: var(--cta-shadow);
+  transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+  &:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: var(--cta-shadow-hi);
+  }
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+}
+
+@utility lux-ghost {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  color: var(--foreground);
+  box-shadow: var(--glass-shadow);
+  transition: background 0.2s, border-color 0.2s;
+  &:hover:not(:disabled) {
+    background: var(--hover);
+    border-color: var(--input);
+  }
+}
+
+/* The selected state for big choice tiles: a gradient edge and a soft glow. */
+@utility lux-selected {
+  border-color: transparent;
+  background: linear-gradient(var(--tile-sel), var(--tile-sel)) padding-box, var(--ring-gradient) border-box;
+  box-shadow: var(--ring-glow);
+}
+
+@utility lux-field {
+  background: var(--field);
+  border: 1px solid var(--input);
+  color: var(--foreground);
+  &::placeholder {
+    color: var(--subtle);
+  }
+  &:focus {
+    outline: none;
+    border-color: var(--primary);
+  }
+}
+
+@utility text-subtle {
+  color: var(--subtle);
+}
+
+@utility text-strong {
+  color: var(--fg-strong);
+}
+
+@keyframes lux-breathe {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 0.95; }
+}
+@keyframes lux-step-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes lux-row-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes lux-fill {
+  from { width: 0; }
+  to { width: 100%; }
+}
+@keyframes lux-shimmer {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+@keyframes lux-beam {
+  0% { top: -30%; }
+  100% { top: 100%; }
+}
+@keyframes lux-ring {
+  0% { transform: scale(0.6); opacity: 0.9; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
+@keyframes lux-pop {
+  0% { transform: scale(0.6); opacity: 0; }
+  70% { transform: scale(1.08); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.lux-step-in { animation: lux-step-in 0.45s cubic-bezier(0.22, 0.8, 0.24, 1); }
+.lux-row-in { animation: lux-row-in 0.3s ease-out; }
 
 /* ---------- Motion ---------- */
 @keyframes mc-pop {

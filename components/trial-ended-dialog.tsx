@@ -74,14 +74,14 @@ export function TrialEndedDialog() {
           <button
             type="button"
             onClick={close}
-            className="px-4 py-2 rounded-lg border border-border text-sm font-semibold hover:bg-secondary transition-colors"
+            className="lux-ghost px-4 py-2.5 rounded-xl text-sm font-medium"
           >
             Not now
           </button>
           <Link
             href="/buy-scans"
             onClick={rememberDismissed}
-            className="px-4 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-semibold text-center hover:opacity-90 transition-opacity"
+            className="lux-cta px-4 py-2.5 rounded-xl text-sm font-semibold text-center"
           >
             See plans
           </Link>

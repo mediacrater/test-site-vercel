@@ -26,6 +26,7 @@
 //                  Web Store link) swapped for "Get the Chrome extension"
 //                  as a natural cross-promotion in the other direction
 
+import { SUPPORT_EMAIL, SUPPORT_MAILTO } from '@/lib/support-email';
 import React, { useState } from 'react';
 import { useAccountLocked } from '@/lib/mediacrater/useAccountLocked';
 
@@ -106,12 +107,12 @@ export function SettingsPanel({
 
   return (
     <div className="max-w-2xl mx-auto p-4 font-sans text-foreground">
-      <h1 className="text-2xl font-bold mb-6">Settings</h1>
+      <h1 className="lux-silver text-2xl font-medium mb-6">Settings</h1>
 
       <div className="bg-card border border-border rounded-xl shadow-sm overflow-hidden">
         {/* Account Section */}
         <div className="p-5 border-b border-border">
-          <h3 className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground mb-2.5">
+          <h3 className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground mb-2.5">
             Account
           </h3>
 
@@ -126,7 +127,7 @@ export function SettingsPanel({
             <div className="flex flex-col gap-0.5">
               <span className="text-sm font-medium">Scans remaining</span>
               {accountLocked ? (
-                <span className="text-xs font-semibold text-red-700 dark:text-red-400">
+                <span className="text-xs font-semibold text-sev-high">
                   Action required
                 </span>
               ) : (
@@ -164,14 +165,14 @@ export function SettingsPanel({
           <div className="flex justify-between items-center py-2.5">
             <div className="flex flex-col gap-0.5">
               <span className="text-sm font-medium">Session</span>
-              <span className="text-xs text-green-600 dark:text-green-400 font-medium">
+              <span className="text-xs text-sev-low font-medium">
                 Active
               </span>
             </div>
           </div>
 
           {error && (
-            <p className="text-xs text-red-600 dark:text-red-400 mt-2">
+            <p className="text-xs text-sev-high mt-2">
               {error}
             </p>
           )}
@@ -180,7 +181,7 @@ export function SettingsPanel({
         {}
         {/* Shortcuts Section */}
         <div className="p-5 border-b border-border">
-          <h3 className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground mb-2.5">
+          <h3 className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground mb-2.5">
             Shortcuts
           </h3>
 
@@ -225,17 +226,17 @@ export function SettingsPanel({
         {}
         {/* About Section */}
         <div className="p-5">
-          <h3 className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground mb-2.5">
+          <h3 className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground mb-2.5">
             About
           </h3>
 
           <div className="flex justify-between items-center py-2.5 border-b border-border">
             <span className="text-sm font-medium">Contact support</span>
             <a
-              href="mailto:hello.mediacrater@gmail.com"
+              href={SUPPORT_MAILTO}
               className="text-[13px] font-medium text-primary hover:underline"
             >
-              hello.mediacrater@gmail.com
+              {SUPPORT_EMAIL}
             </a>
           </div>
 

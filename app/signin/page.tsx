@@ -226,7 +226,7 @@ export default function SignInPage() {
                 onChange={(e) => setNewPassword(e.target.value)}
                 autoComplete="new-password"
                 aria-describedby="new-password-requirements"
-                className="w-full px-3.5 py-2.5 bg-card border border-input rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+                className="w-full px-3.5 py-2.5 lux-field rounded-xl text-sm focus:ring-2 focus:ring-ring/40"
                 placeholder="At least 10 characters"
               />
               <PasswordChecklist
@@ -245,12 +245,12 @@ export default function SignInPage() {
                 value={confirmNewPassword}
                 onChange={(e) => setConfirmNewPassword(e.target.value)}
                 autoComplete="new-password"
-                className="w-full px-3.5 py-2.5 bg-card border border-input rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+                className="w-full px-3.5 py-2.5 lux-field rounded-xl text-sm focus:ring-2 focus:ring-ring/40"
                 placeholder="••••••••"
               />
             </div>
             {updatePasswordError && (
-              <div className="p-3 rounded-lg border border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-900/20 text-sm text-red-800 dark:text-red-400">
+              <div className="p-3 rounded-lg border border-border bg-sev-high-soft text-sm text-sev-high">
                 {updatePasswordError}
               </div>
             )}
@@ -262,7 +262,7 @@ export default function SignInPage() {
                   !isPasswordValid(newPassword) ||
                   newPassword !== confirmNewPassword
                 }
-                className="w-full bg-primary text-primary-foreground py-2.5 rounded-lg font-semibold text-sm hover:bg-primary/90 transition-colors disabled:opacity-50"
+                className="lux-cta w-full py-3 rounded-xl font-semibold text-sm disabled:opacity-50"
               >
                 {updatingPassword ? 'Updating...' : 'Update password'}
               </button>
@@ -277,15 +277,15 @@ export default function SignInPage() {
           </form>
         </DialogContent>
       </Dialog>
-      <div className="w-full lg:w-1/2 flex flex-col min-h-screen bg-background">
+      <div className="w-full lg:w-1/2 flex flex-col min-h-screen">
         <div className="flex items-center justify-between px-6 py-5 lg:hidden">
-          <Link href="/" className="font-bold text-foreground">
+          <Link href="/" className="font-semibold text-foreground">
             Mediacrater
           </Link>
         </div>
         <div className="flex-1 flex items-center justify-center px-6 py-12">
           <div className="w-full max-w-sm">
-            <h2 className="text-2xl font-bold mb-1">Sign in</h2>
+            <h2 className="lux-silver mb-1.5 text-[2rem] font-medium tracking-[-0.035em]">Sign in</h2>
             <p className="text-sm text-muted-foreground mb-8">
               New here?{' '}
               <Link href="/signup" className="text-primary font-medium hover:underline">
@@ -293,7 +293,7 @@ export default function SignInPage() {
               </Link>
             </p>
             {loginNotice && (
-              <div className="mb-5 p-3 rounded-lg border border-orange-200 dark:border-orange-800 bg-orange-50 dark:bg-orange-900/20 text-sm text-orange-800 dark:text-orange-300">
+              <div className="mb-5 p-3 rounded-lg border border-border bg-sev-medium-soft text-sm text-sev-medium">
                 {loginNotice}
               </div>
             )}
@@ -305,7 +305,7 @@ export default function SignInPage() {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full px-3.5 py-2.5 bg-card border border-input rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+                  className="w-full px-3.5 py-2.5 lux-field rounded-xl text-sm focus:ring-2 focus:ring-ring/40"
                   placeholder="you@company.com"
                 />
               </div>
@@ -321,25 +321,25 @@ export default function SignInPage() {
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full px-3.5 py-2.5 bg-card border border-input rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+                  className="w-full px-3.5 py-2.5 lux-field rounded-xl text-sm focus:ring-2 focus:ring-ring/40"
                   placeholder="••••••••"
                 />
               </div>
               <div ref={widgetRef} />
               {!TURNSTILE_SITE_KEY && (
-                <p className="text-xs text-red-600 dark:text-red-400">
+                <p className="text-xs text-sev-high">
                   Turnstile site key is missing. Set NEXT_PUBLIC_TURNSTILE_SITE_KEY and redeploy.
                 </p>
               )}
               {error && (
-                <div className="p-3 rounded-lg border border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-900/20 text-sm text-red-800 dark:text-red-400">
+                <div className="p-3 rounded-lg border border-border bg-sev-high-soft text-sm text-sev-high">
                   {error}
                 </div>
               )}
               <button
                 type="submit"
                 disabled={loading || !turnstileToken}
-                className="w-full bg-primary text-primary-foreground py-2.5 rounded-lg font-semibold text-sm hover:bg-primary/90 transition-colors disabled:opacity-50"
+                className="lux-cta w-full py-3 rounded-xl font-semibold text-sm disabled:opacity-50"
               >
                 {loading ? 'Signing in...' : 'Sign In'}
               </button>

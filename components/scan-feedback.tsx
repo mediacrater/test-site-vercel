@@ -244,12 +244,12 @@ export function ScanFeedback({
   if (allSubmitted) {
     return (
       <div
-        className="bg-card border border-border rounded-xl p-6"
+        className="lux-glass rounded-2xl px-5 py-4"
         role="status"
         aria-live="polite"
       >
         <div className="flex items-start gap-3">
-          <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-300">
+          <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-sev-low-soft text-sev-low">
             <Check
               className="h-4 w-4"
               aria-hidden="true"
@@ -274,7 +274,7 @@ export function ScanFeedback({
 
   return (
     <div
-      className="bg-card border border-border rounded-xl p-6"
+      className="lux-glass rounded-2xl px-5 py-4"
       aria-labelledby="scan-feedback-title"
     >
       <div className="flex flex-col gap-5">
@@ -282,7 +282,7 @@ export function ScanFeedback({
         {currentState?.stage ===
           'submitted' && (
           <div
-            className="rounded-lg border border-green-200 dark:border-green-800 bg-green-50 dark:bg-green-900/20 p-3 text-sm text-green-800 dark:text-green-400"
+            className="rounded-xl border border-border bg-[var(--low-glow)] p-3 text-sm text-sev-low"
             role="status"
           >
             Feedback saved for this creative.
@@ -366,7 +366,7 @@ export function ScanFeedback({
                   )
                 }
                 disabled={submitting}
-                className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-border px-4 py-2 text-sm font-semibold transition-colors hover:border-primary/60 hover:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex min-h-10 items-center justify-center gap-2 lux-ghost rounded-xl px-5 py-2 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {submitting ? (
                   <Loader2
@@ -387,7 +387,7 @@ export function ScanFeedback({
                 type="button"
                 onClick={handleNo}
                 disabled={submitting}
-                className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-border px-4 py-2 text-sm font-semibold transition-colors hover:border-primary/60 hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex min-h-10 items-center justify-center gap-2 lux-ghost rounded-xl px-5 py-2 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <ThumbsDown
                   className="h-4 w-4"
@@ -430,7 +430,7 @@ export function ScanFeedback({
                 rows={4}
                 autoFocus
                 placeholder="For example: a violation was incorrect, something was missed, or the suggested fix wasn't useful."
-                className="w-full resize-y rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/20 disabled:cursor-not-allowed disabled:opacity-50"
+                className="lux-field w-full resize-y rounded-xl px-3.5 py-2.5 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/20 disabled:cursor-not-allowed disabled:opacity-50"
                 disabled={submitting}
               />
 
@@ -463,7 +463,7 @@ export function ScanFeedback({
                       handleSubmitNegative
                     }
                     disabled={submitting}
-                    className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50"
+                    className="inline-flex min-h-10 items-center justify-center gap-2 lux-cta rounded-xl px-4 py-2 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     {submitting && (
                       <Loader2
@@ -482,7 +482,7 @@ export function ScanFeedback({
 
         {error && (
           <p
-            className="text-xs text-red-700 dark:text-red-400"
+            className="text-xs text-sev-high"
             role="alert"
           >
             {error}

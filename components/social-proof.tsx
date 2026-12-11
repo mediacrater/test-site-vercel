@@ -18,8 +18,8 @@ const shots = [
 
 export function SocialProof() {
   return (
-    <section aria-labelledby="proof-title" className="overflow-hidden border-t border-border py-24 md:py-32">
-      <div className="mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
+    <section aria-labelledby="proof-title" className="overflow-hidden px-4 py-12 sm:px-6 md:py-16 lg:px-8">
+      <div className="lux-glass mx-auto grid max-w-7xl items-center gap-14 rounded-[32px] px-6 py-14 [background:radial-gradient(70%_90%_at_100%_0%,var(--glow-1),transparent_60%),var(--glass)] sm:px-10 lg:grid-cols-12 lg:gap-10 lg:px-14 lg:py-20">
         <div className="lg:col-span-5">
           <h2 id="proof-title" className="display-lg text-[clamp(2.1rem,4.4vw,3.4rem)]">
             The people buying the traffic know the problem.
@@ -28,7 +28,7 @@ export function SocialProof() {
             Policy issues are not theoretical when your campaigns are live. These conversations with media buyers are
             what led us to build a better way to review creatives before submission.
           </p>
-          <p className="mt-6 text-[0.95rem] text-muted-foreground">
+          <p className="mt-6 text-[0.95rem] text-subtle">
             Direct messages from July 2025, when Mediacrater was still an idea.
           </p>
         </div>
@@ -48,7 +48,7 @@ export function SocialProof() {
                   height={1792}
                   loading="lazy"
                   decoding="async"
-                  className="h-auto w-full rounded-[22px] border border-border bg-black shadow-[0_30px_60px_-36px_rgba(11,22,40,0.55)]"
+                  className="h-auto w-full rounded-[22px] border border-[var(--glass-border)] bg-black shadow-[0_30px_60px_-30px_rgba(0,0,0,0.6)]"
                 />
               </li>
             ))}
